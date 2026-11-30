@@ -8,7 +8,7 @@ attribution: 'A personal report by Scott Sauyet · <a href="mailto:scott@sauyet.
 banner:
   left: '<a href="http://andoverct.info/">Town of Andover, CT</a> · Scott Sauyet''s Reports'
   right: Budget · FY 2020–21 through FY 2026–27
-footerNote: 'Compiled April 9, 2026; updated June 2, 2026 · Data from official Town of Andover budget documents and CT SDE.'
+footerNote: 'Compiled April 9, 2026; updated November 29, 2026 · Data from official Town of Andover budget documents and CT SDE.'
 pdf:
   author: Personal work of Scott Sauyet · scott@sauyet.com
   footer: andoverct.info/reports/budget/2026/
@@ -61,11 +61,12 @@ per-pupil cost analysis*
 
 *Report originally compiled April 9, 2026 ([archived version available](04-09/));
 updated June 2, 2026 to reflect two failed referendums and revised budget
-figures. Data for FY 2020-21 through FY 2025-26 is drawn directly from official
-Town of Andover budget documents (PDF workbooks and BOF-approved budget files).
-FY 2026-27 figures are drawn from the Board of Finance's revised budget
-workbook dated May 27, 2026, prepared following the failure of two referendums
-(May 5 and May 26, 2026).*
+figures, and updated again November 29, 2026 with the final FY 2026-27 budget
+adopted at the third referendum on June 16, 2026. Data for FY 2020-21 through
+FY 2025-26 is drawn directly from official Town of Andover budget documents
+(PDF workbooks and BOF-approved budget files). FY 2026-27 figures are drawn from
+the Board of Finance's budget workbook dated June 2, 2026 and RHAM's final levy
+sheet for the budget approved June 16, 2026.*
 
 ---
 
@@ -240,8 +241,8 @@ FY 2025–2026 ✓ *Confirmed*
 
 ---
 
-FY 2026–2027 ⚠️ *Two referendums failed — third referendum pending*
--------------------------------------------------------------------
+FY 2026–2027 ✓ *Adopted at the third referendum, June 16, 2026*
+----------------------------------------------------------------
 
 ### Town Meeting Budget (April 9, 2026) — Forwarded to First Referendum ###
 
@@ -292,40 +293,47 @@ General Government budget by $16,783 and the AES budget by $50,000.
 Advisory question responses indicated 556 voters thought the AES budget was too
 high, 120 thought it too low, and 172 considered it just right.
 
-A third referendum is required for the AES and RHAM portions. The General
-Government budget ($4,345,704) is now locked in as approved.
+A third referendum was required for the AES and RHAM portions. The General
+Government budget ($4,345,704) was locked in as approved.
 
 ---
 
-### Proposed Third Referendum Budget (BOF revised budget, as of May 27, 2026) ###
+### Third Referendum (June 16, 2026) — APPROVED: Final Adopted Budget ###
 
-Following the second referendum defeat, the Board of Finance has prepared a
-further revised budget. General Government is already approved; the figures
-below reflect revised AES and RHAM figures being advanced to a third vote.
+Following the second referendum defeat, the Board of Finance reduced the AES
+budget again and carried the RHAM levy at its revised assessment. On June 16,
+2026, Andover voters approved the AES budget 420–317, and RHAM's operating
+budget passed across the three member towns, 1,767–1,048. RHAM's capital
+improvement plan had already passed on May 26.
 
 | Section                              | Amount          | vs. FY 2025-26 | % Change |
 | ------------------------------------ | --------------- | -------------- | -------- |
 | General Government (operating)       | $3,346,954      | +$177,270      | +5.59%   |
 | Capital Budget                       | $998,750        | −$30,000       | −2.92%   |
-| **General Govt + Capital (approved)**| **$4,345,704**  | +$147,272      | +3.51%   |
-| Andover Elementary School (AES)      | $4,839,390      | +$273,928      | +6.00%   |
-| RHAM Levy (gross)                    | $4,079,221      | −$56,311       | −1.36%   |
-| RHAM Accounting Error Correction     | −$258,876       | —              | —        |
-| **RHAM Levy (net revised)**          | **$3,820,345**  | −$315,187      | −7.62%   |
-| **Grand Total (gross RHAM)**         | **$13,264,315** | +$364,890      | +2.83%   |
-| **Grand Total (net RHAM)**           | **$13,005,439** | +$106,014      | +0.82%   |
+| **General Govt + Capital**           | **$4,345,704**  | +$147,272      | +3.51%   |
+| Andover Elementary School (AES)      | $4,839,390      | +$273,929      | +6.00%   |
+| RHAM Levy — operating                | $4,079,221      |                |          |
+| RHAM Levy — capital (CIP)            | $41,876         |                |          |
+| **RHAM Levy (full)**                 | **$4,121,097**  | −$14,435       | −0.35%   |
+| RHAM Accounting Error Credit         | −$258,876       | —              | —        |
+| **RHAM Levy (net of credit)**        | **$3,862,221**  | −$273,311      | −6.61%   |
+| **Grand Total (full RHAM levy)**     | **$13,306,191** | +$406,766      | +3.15%   |
+| **Grand Total (net of RHAM credit)** | **$13,047,315** | +$147,890      | +1.15%   |
 
-> **Notes:** AES has been reduced from $5,013,651 (second referendum) to
+> **Notes:** AES was reduced from $5,013,651 (second referendum) to
 > $4,839,390 — a further cut of $174,261, bringing the AES budget to +6.0%
 > above FY 2025-26 (compared with +10.91% in the original Town Meeting budget).
-> The RHAM levy reflects an updated assessment of $4,079,221 gross — a decrease
-> of $56,311 from the prior year — compared with the $4,258,178 gross figure in
-> the original Town Meeting budget. With the one-time RHAM accounting error
-> correction of $258,876 applied, the net RHAM assessment would be $3,820,345,
-> a decrease of 7.62% from FY 2025-26. The estimated mill rate is approximately
-> **31.45 mills** — essentially flat with FY 2025-26's 31.59 mills, and well
-> below the 33.38 mills originally proposed at Town Meeting. Source: Town of
-> Andover FY 2026-27 BOF Budget Workbook (5/27/2026).
+> The full RHAM levy of $4,121,097 is Andover's 12.65% share of RHAM's operating
+> budget ($4,079,221) plus its share of the capital improvement plan ($41,876),
+> the same basis as the prior-year levy of $4,135,532. Earlier versions of this
+> report showed the operating portion alone. RHAM also credited Andover a
+> one-time $258,876 to correct a prior-year accounting error, so Andover's net
+> RHAM payment for the year is $3,862,221. The Board's levy calculation of June
+> 2, 2026 estimated the mill rate at **31.58 mills** — essentially flat with FY
+> 2025-26's 31.59 mills, and well below the 33.38 mills originally proposed at
+> Town Meeting. Sources: Town of Andover FY 2026-27 Board budget with mill
+> proposal (6/2/2026); RHAM levy sheet (6/1/2026) and June 16, 2026 referendum
+> results.
 
 ---
 
@@ -341,29 +349,35 @@ Summary Table
 | 2024–25 ✓                             | $4,343,347   | $4,348,058 | $4,150,106   | **$12,841,511**   |
 | 2025–26 ✓                             | $4,198,432   | $4,565,461 | $4,135,532   | **$12,899,425**   |
 | *Nominal change, 2020-21 → 2025-26*   | *+23.3%*     | *+17.0%*   | *−20.9%*     | *+2.9%*           |
-| *Real change vs. inflation (−23.1%)*  | *+0.2%*      | *−6.1%*    | *−44.0%*     | *−20.2%*          |
-| 2026–27 (proposed 3rd ref.) ⚠️        | $4,345,704 † | $4,839,390 | $4,079,221 ‡ | **$13,264,315 ‡** |
-| *Nominal change, 2020-21 → 2026-27*   | *+27.6%*     | *+24.0%*   | *−21.9%*     | *+5.8%*           |
-| *Real change vs. inflation (−23.1%)*  | *+4.5%*      | *+0.9%*    | *−45.0%*     | *−17.3%*          |
+| *Real change (CPI-U +23.1%)*          | *+0.1%*      | *−5.0%*    | *−35.8%*     | *−16.4%*          |
+| 2026–27 ✓                             | $4,345,704 † | $4,839,390 | $4,121,097 ‡ | **$13,306,191 ‡** |
+| *Nominal change, 2020-21 → 2026-27*   | *+27.6%*     | *+24.0%*   | *−21.2%*     | *+6.1%*           |
+| *Real change (CPI-U +26.1%)*          | *+1.2%*      | *−1.6%*    | *−37.5%*     | *−15.8%*          |
 
 † General Government approved at second referendum May 26, 2026; includes
-capital budget of $998,750. ‡ Gross RHAM; net RHAM after accounting error
-correction = $3,820,345, revised total $13,005,439 (+0.82% vs. FY 2025-26).
+capital budget of $998,750. ‡ Full RHAM levy (operating + capital), adopted June
+16, 2026; net of the one-time $258,876 accounting error credit, RHAM =
+$3,862,221 and the total = $13,047,315 (+1.15% vs. FY 2025-26).
 
-*Inflation benchmark: CPI-U January 2020 → January 2026, +23.1% (BLS index:
-257.971 → 317.671). Real change = nominal change minus 23.1 percentage points.*
+*Inflation benchmark: BLS CPI-U (U.S. city average, not seasonally adjusted) for
+January of the year each budget was drafted — January 2020 (257.971) for FY
+2020-21, January 2025 (317.671, +23.1%) for FY 2025-26, and January 2026
+(325.252, +26.1%) for FY 2026-27. Real change = (1 + nominal change) ÷ (1 +
+inflation) − 1. Earlier versions of this report labeled the 317.671 index as
+January 2026 and subtracted percentage points instead of deflating, which
+overstated real declines — most visibly for RHAM, shown before as −44%.*
 
-**What the table shows.** The proposed third-referendum budget represents a
-significant retreat from the original Town Meeting proposal. The grand total of
-$13,264,315 (+2.83% over FY 2025-26) is $420,001 below the original Town
-Meeting budget of $13,684,316 and $131,801 below the second-referendum budget.
-With the RHAM accounting error correction applied, the net total of $13,005,439
-is only 0.82% above FY 2025-26 — nearly flat in nominal terms and a meaningful
-real decrease relative to inflation. General Government has now been locked in at
-+3.51% over FY 2025-26 via the approved second referendum vote. AES at $4,839,390
-represents a +6.0% increase — far below the original +10.91%, but still a
-meaningful step up from recent years. The RHAM levy is now projected to
-decrease slightly year over year (gross basis) due to updated assessment figures.
+**What the table shows.** The adopted FY 2026-27 budget is a significant
+retreat from the original Town Meeting proposal. The grand total of
+$13,306,191 (+3.15% over FY 2025-26) is $378,125 below the original Town
+Meeting budget of $13,684,316 and $311,342 below the second-referendum budget.
+With the one-time RHAM accounting error credit applied, the net total of
+$13,047,315 is only 1.15% above FY 2025-26 — nearly flat in nominal terms and a
+real decrease relative to inflation. General Government rose 3.51%, locked in
+at the second referendum. AES at $4,839,390 represents a +6.0% increase — far
+below the original +10.91%, but still a meaningful step up from recent years.
+The RHAM levy fell slightly year over year (−0.35%), as Andover's enrollment
+share dropped again, from 13.43% to 12.65%.
 
 ---
 
@@ -387,42 +401,31 @@ in January.
 | 2024                  | +3.2%            | +22.3%                     |
 | 2025                  | +2.5%            | +25.3%                     |
 | 2026                  | +2.8%            | **+28.8%**                 |
-| 2027                  | +3.9–4.2% (est.) | **+33.8–34.2%** (est.)     |
+| 2027                  | +3.6%            | **+33.5%**                 |
 
-*Cumulative figures are compound, not simple sums. The 2027 COLA estimate has
-risen sharply from the +2.8% forecast published at the time of the April 2026
-report: as of late May 2026, The Senior Citizens League projects 3.9% and
-independent analyst Mary Johnson projects 4.2%, driven by surging energy prices
-(CPI-W up 3.9% year-over-year in April 2026, the highest reading in three
-years) tied to oil supply disruptions. The official 2027 COLA announcement is
-expected in October 2026.*
+*Cumulative figures are compound, not simple sums. The 2027 COLA of 3.6% was
+announced by the Social Security Administration on October 14, 2026, and takes
+effect in January 2027; it is the largest since 2023.*
 
 
 ### Comparison Against Andover's Budget Growth ###
 
-| Benchmark                         | Jan. 2020 → Jan. 2026     | Jan. 2020 → Jan. 2027 (est.) |
+| Benchmark                         | Jan. 2020 → Jan. 2026     | Jan. 2020 → Jan. 2027        |
 | --------------------------------- | ------------------------- | ---------------------------- |
-| Social Security COLA (cumulative) | **+28.8%**                | **+33.8–34.2%** (est.)       |
-| CPI-U (Jan. 2020 → Jan. 2026)     | +23.1%                    | +26–27% (est.) \*            |
-| Andover total budget growth       | +2.9% (2020-21 → 2025-26) | +5.8% (2020-21 → 2026-27 proposed)  |
-| Gap: COLA minus budget growth     | **−25.9 pts**             | **~−28 pts** (est.) \*\*    |
+| Social Security COLA (cumulative) | **+28.8%**                | **+33.5%**                   |
+| CPI-U                             | +26.1%                    | +30.8% (through Oct. 2026) \* |
+| Andover total budget growth       | +2.9% (2020-21 → 2025-26) | +6.1% (2020-21 → 2026-27 adopted)   |
+| Gap: COLA minus budget growth     | **−25.9 pts**             | **−27.4 pts**                |
 
-\* CPI-U Jan 2027 estimated at approximately +26–27% above Jan 2020, based on
-current annual inflation running at 3.3–3.8% (March–April 2026) from the Jan
-2026 baseline of +23.1%. The official Jan 2027 figure will not be available
-until February 2027.
+\* The January 2027 CPI-U will not be published until February 2027. The
+latest available month, October 2026 (337.511), is 30.8% above January 2020.
 
-\*\* Approximate; based on the midpoint of the 3.9–4.2% estimated 2027 COLA
-range and the proposed third-referendum budget total.
-
-**Updated context.** The 2027 COLA estimate has risen dramatically since the
-original April 2026 report, from +2.8% to +3.9–4.2%, driven by oil supply
-disruptions. If this estimate holds, the projected cumulative COLA since
-January 2020 will reach approximately +33.8–34.2% — meaning a resident on Social
-Security will have seen their benefit rise by roughly a third since 2020, while
-Andover's total budget has grown only about 5.8% over the same period (on the
-proposed basis). Even the original Town Meeting budget (+9.2% from 2020-21 to
-2026-27) would have trailed the projected COLA by roughly 24 percentage points.
+**Updated context.** The 2027 COLA came in at 3.6%, bringing cumulative COLA
+since January 2020 to +33.5% — a resident on Social Security has seen their
+benefit rise by roughly a third since 2020, while Andover's total budget has
+grown only about 6.1% over the same period (as adopted). Even the original Town
+Meeting budget (+9.2% from 2020-21 to 2026-27) would have trailed cumulative
+COLA by roughly 24 percentage points.
 
 Andover's total budget grew only +2.9% through 2025-26 against a cumulative COLA
 benchmark of +28.8% — meaning a resident whose primary income is Social Security
@@ -534,9 +537,10 @@ three member towns:
 | 2023–24   | Oct 1, 2022     | **1,188**  | **171**          | **14.43%** | RHAM → Hebron BOF Mar 2023 (369 MS + 819 HS) |
 | 2024–25   | Oct 1, 2023     | **1,080**  | **145**          | **13.43%** | Confirmed % from Hebron TM Mar 2024          |
 | 2025–26   | Oct 1, 2024     | **1,078**  | **145**          | **13.43%** | RHAM → Hebron BOF Mar 2025 (354 MS + 724 HS) |
+| 2026–27   | Oct 1, 2025     | **1,020**  | **129**          | **12.65%** | RHAM FY 2026-27 levy sheet (129 + 546 + 345) |
 
-The sharp enrollment decline at RHAM — from 1,302 (Oct 2020) to 1,078 (Oct 2024)
-— cut Andover's share from 17.13% to 13.43%, reducing the levy by over $1
+The sharp enrollment decline at RHAM — from 1,302 (Oct 2020) to 1,020 (Oct 2025)
+— cut Andover's share from 17.13% to 12.65%, reducing the levy by over $1
 million per year despite rising RHAM budgets.
 
 
@@ -550,16 +554,16 @@ million per year despite rising RHAM budgets.
 | 2023–24     | **34**       | **179**       | 213         | $4,234,796 | $19,882         | −3.6%    | $23,658              | −3.7%    |
 | 2024–25     | **60**       | **181**       | 241         | $4,348,058 | $18,042         | −9.3%    | $24,022              | +1.5%    |
 | 2025–26 ✓   | **67** (May) | **187** (May) | 254 †       | $4,565,461 | $17,974 \*      | −0.4% \* | $24,414 \*           | +0.7% \* |
-| 2026–27 ⚠️   | est. 70 \*   | est. 192 \*   | est. 262 \* | $4,839,390 | $18,471 \*      | +2.8% \* | $25,205 \*           | +4.0% \* |
+| 2026–27     | est. 70 \*   | est. 192 \*   | est. 262 \* | $4,839,390 | $18,471 \*      | +2.8% \* | $25,205 \*           | +4.0% \* |
 
 \* Approximate. The 2025–26 averages reflect a partial school year (through
 May 2026 only, 10 months) and will shift slightly when the June count is
-available. The 2026–27 row uses the proposed third-referendum AES budget of
-$4,839,390 and projected enrollment based on current trends; per-pupil figures
-will be recomputed once the budget is approved and actual enrollment is recorded.
+available. The 2026–27 row uses the AES budget of $4,839,390 approved at the
+June 16, 2026 referendum and projected enrollment based on current trends;
+per-pupil figures will be recomputed once actual enrollment is recorded.
 
 *Annual averages rounded to whole numbers. AES budget = total approved at
-referendum (or proposed for 2026-27). "All students" denominator = average
+referendum. "All students" denominator = average
 monthly PowerSchool enrollment count (Pre-K through Grade 6, all towns). "K–6
 only" denominator = total average minus Pre-K count (67 for 2025-26).*
 
@@ -569,25 +573,29 @@ change when June data is available.
 
 ### Inflation Comparison — Per Pupil ###
 
-| Measure                       | 2021–22 (base) | 2024–25     | 2025–26 \*  | 2026–27 (proposed) \* |
+| Measure                       | 2021–22 (base) | 2024–25     | 2025–26 \*  | 2026–27 (adopted) \*  |
 | ----------------------------- | -------------- | ----------- | ----------- | ------------------- |
 | Cost/student — all grades     | $20,220        | $18,042     | $17,974     | $18,471             |
 | Change vs. 2021–22            | —              | **−10.8%**  | **−11.1%**  | **−8.6%**           |
 | Cost/student — K–6 only       | $24,239        | $24,022     | $24,414     | $25,205             |
 | Change vs. 2021–22            | —              | **−0.9%**   | **+0.7%**   | **+4.0%**           |
-| CPI-U (Jan. 2020 → Jan. 2026) | —              | +23.1%      | +23.1%      | —                   |
-| Gap vs. inflation (K–6)       | —              | **−24 pts** | **−22 pts** | **−19 pts**         |
+| CPI-U since Jan. 2021 †       | —              | +17.9%      | +21.4%      | +24.3%              |
+| Gap vs. inflation (K–6)       | —              | **−19 pts** | **−21 pts** | **−20 pts**         |
 
 \* The 2025–26 column uses enrollment through May 2026 (10 months); the June
 count is not yet available and will shift the averages slightly. The 2026–27
-column is projected based on the proposed third-referendum budget and current
-enrollment trends.
+column uses the adopted AES budget and projected enrollment based on current
+trends.
 
-**Updated context.** The two-referendum revision process brought the 2026-27 AES
-budget from +10.91% (Town Meeting) to +6.00% (proposed third referendum).
-At the proposed budget, the per-pupil K–6 cost of $25,205 (+4.0% vs. 2021-22)
-remains well below the cumulative inflation benchmark of roughly 23% since 2020,
-and far below the projected cumulative COLA of ~34% through January 2027. The
+† BLS CPI-U from January 2021 (261.582), when the 2021–22 base-year budget was
+drafted, to January of the year each later budget was drafted: January 2024
+(308.417), January 2025 (317.671), and January 2026 (325.252).
+
+**Updated context.** The three-referendum process brought the 2026-27 AES
+budget from +10.91% (Town Meeting) to +6.00% (adopted June 16, 2026).
+At the adopted budget, the per-pupil K–6 cost of $25,205 (+4.0% vs. 2021-22)
+remains well below cumulative inflation of 24.3% since January 2021, and far
+below cumulative COLA of 33.5% since January 2020. The
 all-students figure continues to be held down by the growing Pre-K denominator.
 
 ---
@@ -701,19 +709,21 @@ Services; see sources section.*
 Key Observations
 ----------------
 
-**FY 2022-23 Was the Peak Year.** At $12,941,223, the FY 2022-23 budget was the
-highest in this series — higher even than the proposed 2026-27 budgets through
-two referendums. This was driven by a 12.0% jump in General Government (to
-$3,811,499) alongside AES and RHAM both still above $5M. The subsequent sharp
-RHAM decline has kept total budgets below this peak through FY 2025-26.
+**FY 2022-23 Was the Peak Year Until FY 2026-27.** At $12,941,223, the FY
+2022-23 budget was the highest in this series through FY 2025-26. This was
+driven by a 12.0% jump in General Government (to $3,811,499) alongside AES and
+RHAM both still above $5M. The subsequent sharp RHAM decline kept total budgets
+below this peak for three years. The adopted FY 2026-27 total of $13,306,191 is
+$364,968 (2.8%) above it; net of the one-time RHAM credit ($13,047,315), it is
+$106,092 (0.8%) above it.
 
 **RHAM Levy Structural Decline.** Andover's levy peaked at $5,227,811 in FY
 2020-21 and has declined to $4,135,532 by FY 2025-26 — a 20.9% nominal drop in
-five years, representing a 44% real (inflation-adjusted) decline. The proposed
-third-referendum RHAM levy of $4,079,221 gross (net $3,820,345 after accounting
-error) continues this downward trend. This is almost entirely due to Andover's
-enrollment share at RHAM shrinking from 17.13% (Oct 2020) to 13.43% (Oct 2024),
-not to RHAM's own budget declining.
+five years, representing a 35.8% real (inflation-adjusted) decline. The adopted
+FY 2026-27 levy of $4,121,097 (net $3,862,221 after the one-time accounting
+error credit) continues this downward trend. This is almost entirely due to
+Andover's enrollment share at RHAM shrinking from 17.13% (Oct 2020) to 12.65%
+(Oct 2025), not to RHAM's own budget declining.
 
 **AES Two-Year Freeze Then Step Increases — and Two-Referendum Retreat.** AES
 was held at exactly $3,902,400 for both FY 2020-21 and FY 2021-22 — a COVID-era
@@ -721,8 +731,8 @@ cost constraint. It then rose in three steps: +5.1% in FY 2022-23, +3.2% in FY
 2023-24, +2.7% in FY 2024-25, and +5.0% in FY 2025-26 (after the first
 referendum failed with a proposed 8.8% increase). The original FY 2026-27 Town
 Meeting proposal of +10.91% ($5,063,651) triggered back-to-back referendum
-failures; the proposed third-referendum budget of $4,839,390 (+6.00%) represents
-a cut of $224,261 from the original Town Meeting figure.
+failures; the budget approved at the third referendum on June 16, 2026,
+$4,839,390 (+6.00%), was $224,261 below the original Town Meeting figure.
 
 **General Government Cost Trajectory.** General Government was held essentially
 flat for two years ($3,405,166 in FY 2020-21, $3,405,273 in FY 2021-22), then
@@ -731,19 +741,17 @@ jumped 12% in FY 2022-23 ($3,811,499), dipped slightly in FY 2023-24
 increase driven primarily by increased capital fund contributions and operating
 cost pressures. FY 2025-26 brought a modest decrease to $4,198,432. The FY
 2026-27 General Government budget of $4,345,704 (including capital) was approved
-at the second referendum on May 26, 2026 — it is now a fixed component of the
-FY 2026-27 budget regardless of the outcome of the third referendum on AES and
-RHAM.
+at the second referendum on May 26, 2026.
 
-**FY 2026-27: Two Failed Referendums.** The May 5, 2026 first referendum defeated
+**FY 2026-27: Three Referendums.** The May 5, 2026 first referendum defeated
 the entire budget in a single question. The May 26, 2026 second referendum
 split the budget into separate questions: General Government was approved
 (412–367) but AES was defeated 431–343 and the RHAM levy also failed. Advisory
 question results at the second referendum showed 556 voters considered the AES
-budget too high, with only 120 saying it was too low. The Board of Finance has
-since revised AES downward from $5,013,651 to $4,839,390 (+6.0% over FY 2025-26)
-for the third referendum. The RHAM levy figure has also been updated to $4,079,221
-gross in the revised budget.
+budget too high, with only 120 saying it was too low. The Board of Finance then
+revised AES downward from $5,013,651 to $4,839,390 (+6.0% over FY 2025-26), and
+on June 16, 2026 the third referendum approved it, 420–317. RHAM's revised
+operating budget passed the same day, setting Andover's full levy at $4,121,097.
 
 **FY 2025-26: First Failed Referendum in Recent Memory (now second in consecutive
 years).** The May 6, 2025 budget of $13,062,497 — driven by a proposed 8.8% AES
@@ -753,16 +761,17 @@ has two consecutive years of at least one failed referendum.
 **Mill Rate Trend.** The mill rate declined from 36.0 mills (FY 2021-22 actual,
 after BOF correction) to a trough of 31.29 mills (FY 2023-24), then rose
 modestly to 31.59 mills (FY 2025-26). The original Town Meeting proposal for
-2026-27 was 33.38 mills. The proposed third-referendum budget, at an estimated
-**31.45 mills**, would be essentially flat with FY 2025-26 — a dramatic
-difference from the +1.79 mill increase originally proposed.
+2026-27 was 33.38 mills. The adopted budget, at the Board's estimated
+**31.58 mills** (June 2, 2026 levy calculation), is essentially flat with FY
+2025-26 — a dramatic difference from the +1.79 mill increase originally
+proposed.
 
-**FY 2026-27 Proposed Drivers (original).** The biggest single driver in the
+**FY 2026-27 Drivers (original proposal).** The biggest single driver in the
 original Town Meeting budget was AES at +10.91%, driven by the February 11, 2026
 AES Board update. Key General Government increases: employee benefits +13.79%
 (health insurance +21%), public welfare +10.05% (senior services, transportation,
 youth services), town offices +8.46%, public safety +5.5%. These underlying cost
-pressures remain even in the revised budget; the reductions represent cuts to the
+pressures remain even in the adopted budget; the reductions represent cuts to the
 proposed increases, not elimination of the underlying pressures.
 
 ---
@@ -785,9 +794,15 @@ Sources
 - **Town of Andover 2026-2027 Budget, Town Meeting April 9, 2026** (Preliminary
   Budget as of 4.8.26) — primary source for original FY 2026-27 Town Meeting
   figures; confirms FY 2025-26 approved total
-- **Town of Andover FY 2026-27 BOF Budget Workbook, May 27, 2026** — source for
-  revised third-referendum budget figures (AES $4,839,390, RHAM $4,079,221,
-  municipal $3,346,954, capital $998,750)
+- **Town of Andover FY 2026-27 Board budget with mill proposal, June 2, 2026**
+  — source for adopted FY 2026-27 figures (AES $4,839,390, municipal
+  $3,346,954, capital $998,750) and the 31.58-mill estimate
+- **RHAM FY 2026-27 levy sheet, June 1, 2026** — Andover's 12.65% share:
+  operating $4,079,221, capital $41,876, full levy $4,121,097, accounting error
+  credit $258,876, net $3,862,221. The town workbook carries the levy as
+  $4,121,131, a $34 rounding difference.
+- **June 16, 2026 referendum results** — AES approved 420–317; RHAM operating
+  budget approved 1,767–1,048 across the three member towns
 - Andover Elementary School website:
   [andoverelementaryct.org](https://www.andoverelementaryct.org/index.php/boe/budgets)
 - **Connecticut State Department of Education, Bureau of Fiscal Services — Net
@@ -810,13 +825,14 @@ Sources
 - The Chronicle, May 27, 2026 — second referendum results: General Government
   approved 412–367; AES defeated 431–343; RHAM defeated; RHAM Capital
   Improvement Plan approved 424–350
-- BLS CPI-U data: January 2020 index = 257.971; January 2026 index = 317.671;
-  cumulative inflation = +23.1%. April 2026 annual CPI-U: +3.8% year-over-year
-  (BLS, released May 12, 2026). January 2027 CPI-U to be released February 2027.
-- **Social Security COLA 2027 estimates** (as of late May 2026): Senior Citizens
-  League projects 3.9%; independent analyst Mary Johnson projects 4.2%. Official
-  2027 COLA announcement expected October 2026. Source: CNBC, Yahoo Finance,
-  The Motley Fool, May 2026.
+- BLS CPI-U (series CUUR0000SA0, U.S. city average, not seasonally adjusted):
+  January 2020 = 257.971; January 2021 = 261.582; January 2024 = 308.417;
+  January 2025 = 317.671; January 2026 = 325.252; October 2026 = 337.511.
+  April 2026 annual CPI-U: +3.8% year-over-year (BLS, released May 12, 2026).
+  January 2027 CPI-U to be released February 2027.
+- **Social Security Administration, 2027 COLA announcement** (October 14,
+  2026): 3.6% benefit increase effective January 2027.
+  [ssa.gov](https://www.ssa.gov/news/en/press/releases/2026-10-14.html)
 - **AES Monthly PowerSchool Enrollment Reports** (2020-21 through 2025-26) —
   primary source for all enrollment figures in the per-pupil section.
   PowerSchool is the student information system used by Andover Elementary and
