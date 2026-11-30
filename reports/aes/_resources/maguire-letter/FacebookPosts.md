@@ -102,7 +102,7 @@ One more from the Maguire mailer.
 
 "Unreasonable and unsustainable" is the framing. Here's what five years of Andover budgets actually looked like:
 
-Inflation, Jan 2020 → Jan 2026: +23.1%
+Inflation, Jan 2020 → Jan 2025: +23.1%
 
 Social Security COLA (cumulative): +28.8%
 

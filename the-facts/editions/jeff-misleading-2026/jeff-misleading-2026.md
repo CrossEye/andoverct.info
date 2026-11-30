@@ -335,7 +335,8 @@ Sources and further reading
   revenue.
 
 - **U.S. Bureau of Labor Statistics, Consumer Price Index.** The 23.1%
-  inflation figure (Jan 2020 to Jan 2026). [CPI data](https://www.bls.gov/cpi/).
+  inflation figure (Jan 2020 to Jan 2025, the CPI-U from when the FY 2020-21
+  and FY 2025-26 budgets were drafted). [CPI data](https://www.bls.gov/cpi/).
 
 - **Social Security Administration, COLA history.** The 28.8% cumulative
   cost-of-living adjustment figure.
