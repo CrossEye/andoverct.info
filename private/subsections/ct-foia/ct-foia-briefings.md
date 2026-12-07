@@ -8,8 +8,8 @@ cast ballots and license-plate-reader data.*
 
 
 
-TL;DR
------
+Overview
+--------
 
 - The core rules are unchanged through the 2026 session: anyone may request
   records without giving a reason, agencies must respond within four business

@@ -12,7 +12,7 @@ pdf:
   footer: "PRIVATE — not for public distribution · General information, not legal advice"
 extraCss: ct-foia.css
 sectionLabels:
-  - ["tl;dr", "Summary"]
+  - ["overview", "Summary"]
   - ["part 1", "Report 1"]
   - ["part 2", "Report 2"]
   - ["sources", "References"]
@@ -41,8 +41,8 @@ cast ballots and license-plate-reader data.*
 
 
 
-TL;DR
------
+Overview
+--------
 
 - The core rules are unchanged through the 2026 session: anyone may request
   records without giving a reason, agencies must respond within four business
