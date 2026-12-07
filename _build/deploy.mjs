@@ -36,7 +36,10 @@
  *
  * Manifest area fields: { id, src (dir, relative to repo root), remote (path
  * under the web root, "" = root), include? (globs — file must match one),
- * exclude? (globs) }. Manifest-level "ignore" globs apply to every area.
+ * exclude? (globs), allow? (globs — exempt a file from this area's exclude,
+ * e.g. one generated download among sources excluded by extension) }.
+ * Manifest-level "ignore" globs apply to every area; allow does not override
+ * them.
  * Globs support **, *, ?, matched against the area-relative POSIX path.
  */
 
@@ -153,12 +156,13 @@ for (const area of areas) {
 
   const includeRes = (area.include || []).map(globToRe)
   const excludeRes = (area.exclude || []).map(globToRe)
+  const allowRes = (area.allow || []).map(globToRe)
   // Recurse unless every include pattern is a plain top-level name (no "/" / "**").
   const recursive = !area.include || area.include.some((g) => g.includes("/") || g.includes("**"))
 
   for (const rel of walk(absSrc, recursive)) {
     if (matchAny(ignoreRes, rel)) continue
-    if (excludeRes.length && matchAny(excludeRes, rel)) continue
+    if (excludeRes.length && matchAny(excludeRes, rel) && !matchAny(allowRes, rel)) continue
     if (includeRes.length && !matchAny(includeRes, rel)) continue
     const abs = join(absSrc, rel)
     files.push({

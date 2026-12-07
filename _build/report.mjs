@@ -658,7 +658,7 @@ const validateMeta = (meta, mdPath) => {
   // stale, not-yet-migrated report keeps building.
   const hasNote = meta.footerNote !== undefined || meta.footer !== undefined
   if (meta.private) {
-    // Private reports are screen-only (no PDF/format cards/public URL).
+    // Private reports need no public URL; PDF and format cards are opt-in.
     const required = ["pageTitle", "title"]
     const missing = required.filter((k) => meta[k] === undefined)
     if (missing.length) {
@@ -666,6 +666,9 @@ const validateMeta = (meta, mdPath) => {
     }
     if (!hasNote) {
       throw new Error(`${mdPath}: missing front-matter field: footerNote`)
+    }
+    if (meta.pdf && (!meta.pdf.author || !meta.pdf.footer)) {
+      throw new Error(`${mdPath}: pdf.author and pdf.footer are required`)
     }
     return
   }
@@ -732,6 +735,32 @@ const preprocessDirectives = (mdBody, folder, meta, correspondence) => {
   return preprocess(mdBody, ctx)
 }
 
+// Render print HTML to a PDF with WeasyPrint. The HTML goes to a temp file in
+// the report folder so relative image paths resolve against it.
+const writePdf = (folder, printHtml, pdfPath) => {
+  const tmpHtml = join(folder, ".report-print.tmp.html")
+  writeFileSync(tmpHtml, printHtml, "utf8")
+  try {
+    const r = spawnSync("python", ["-m", "weasyprint", tmpHtml, pdfPath], {
+      stdio: ["ignore", "inherit", "pipe"],
+      encoding: "utf8",
+    })
+    if (r.error) throw r.error
+    const stderr = r.stderr || ""
+    if (r.status !== 0) {
+      process.stderr.write(stderr)
+      throw new Error(`weasyprint exited ${r.status}`)
+    }
+    // WeasyPrint is chatty: unsupported screen-only CSS properties, and GTK/GLib
+    // registry notices on Windows. Surface only real ERROR lines; drop the rest.
+    const errs = stderr.split(/\r?\n/).filter((l) => /^ERROR\b/.test(l))
+    if (errs.length) console.error(errs.join("\n"))
+  } finally {
+    rmSync(tmpHtml, { force: true })
+  }
+  console.log(`wrote ${pdfPath}`)
+}
+
 const buildReport = async (mdPath) => {
   const folder = dirname(mdPath)
   const raw = readFileSync(mdPath, "utf8")
@@ -780,14 +809,34 @@ const buildReport = async (mdPath) => {
     plugin = await import(pathToFileURL(pluginPath).href)
   }
 
-  // Private reports: screen-only, PRIVATE banner, no PDF/scatter/contracts/cards.
+  // Private reports: PRIVATE banner, no scatter/contracts/research pages, and
+  // screen-only unless they opt in to downloads. `pdf:` adds a PDF (same
+  // author/footer rules as a public report); `mdFile:` writes a copy of the
+  // markdown body, front matter stripped, for the Markdown format card. The
+  // copy needs its own name because the private deploy area excludes *.md;
+  // each one is let through by name in site.manifest.json's `allow`.
   if (meta.private) {
+    const privateBreadcrumb = privateBreadcrumbHtml(meta)
     const html = await buildHtml(mdBody, meta, {
       forPdf: false, extraCss, plugin, themeCss,
-      breadcrumb: privateBreadcrumbHtml(meta), isPrivate: true,
+      breadcrumb: privateBreadcrumb, isPrivate: true,
     })
     writeFileSync(htmlPath, html, "utf8")
     console.log(`wrote ${htmlPath} (private · ${html.length.toLocaleString()} chars, theme: ${themeName})`)
+    if (meta.pdf) {
+      // Relative links in the PDF resolve against the gated page's own URL.
+      const publicUrl = meta.publicUrl || `${config.siteOrigin}/private/${basename(folder)}/`
+      const printHtml = await buildHtml(mdBody, { ...meta, publicUrl }, {
+        forPdf: true, extraCss, plugin, themeCss,
+        breadcrumb: privateBreadcrumb, isPrivate: true,
+      })
+      writePdf(folder, printHtml, pdfPath)
+    }
+    if (meta.mdFile) {
+      const mdOut = join(folder, meta.mdFile)
+      writeFileSync(mdOut, rawBody.replace(/^\s+/, ""), "utf8")
+      console.log(`wrote ${mdOut}`)
+    }
     return
   }
 
@@ -801,29 +850,9 @@ const buildReport = async (mdPath) => {
     await buildScatterPlot(folder, meta)
   }
 
-  // Print HTML -> PDF via WeasyPrint (temp file in the folder so local images resolve)
+  // Print HTML -> PDF via WeasyPrint
   const printHtml = await buildHtml(mdBody, meta, { forPdf: true, extraCss, plugin, themeCss, breadcrumb, asOf })
-  const tmpHtml = join(folder, ".report-print.tmp.html")
-  writeFileSync(tmpHtml, printHtml, "utf8")
-  try {
-    const r = spawnSync("python", ["-m", "weasyprint", tmpHtml, pdfPath], {
-      stdio: ["ignore", "inherit", "pipe"],
-      encoding: "utf8",
-    })
-    if (r.error) throw r.error
-    const stderr = r.stderr || ""
-    if (r.status !== 0) {
-      process.stderr.write(stderr)
-      throw new Error(`weasyprint exited ${r.status}`)
-    }
-    // WeasyPrint is chatty: unsupported screen-only CSS properties, and GTK/GLib
-    // registry notices on Windows. Surface only real ERROR lines; drop the rest.
-    const errs = stderr.split(/\r?\n/).filter((l) => /^ERROR\b/.test(l))
-    if (errs.length) console.error(errs.join("\n"))
-  } finally {
-    rmSync(tmpHtml, { force: true })
-  }
-  console.log(`wrote ${pdfPath}`)
+  writePdf(folder, printHtml, pdfPath)
 
   // Optional: contracts subpage + zip + xlsx (front-matter `contracts:`)
   if (meta.contracts) {
