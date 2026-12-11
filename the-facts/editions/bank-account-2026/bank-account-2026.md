@@ -12,7 +12,7 @@ colophon: |
 On November 18, Andover's Board of Finance voted to support a change that had
 been described to it as small: the elementary school would write its checks on a
 Town bank account instead of its own. Just before the vote, one member asked the
-First Selectman for confirmation that nothing else would change on the school
+First Selectman for confirmation that nothing  else would change on the school
 side. His answer was one word: "Correct."
 
 The written plan that followed runs to 22 sections. It does keep the school
