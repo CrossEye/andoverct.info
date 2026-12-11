@@ -10,9 +10,9 @@ colophon: |
 ---
 
 On November 18, Andover's Board of Finance voted to support a change that had
-been described to it as small: the elementary school would write its checks on
-a Town bank account instead of its own. Just before the vote, one member asked
-the First Selectman directly whether anything else would change on the school
+been described to it as small: the elementary school would write its checks on a
+Town bank account instead of its own. Just before the vote, one member asked the
+First Selectman for confirmation that nothing else would change on the school
 side. His answer was one word: "Correct."
 
 The written plan that followed runs to 22 sections. It does keep the school
@@ -86,7 +86,7 @@ Education. The First Selectman's own account of what he heard there:
 > … if they ask for money, regardless of their bank balance, we have to fund the
 > money.
 >
-> *— First Selectman Jeff Maguire, Board of Finance, November 18, 2026*
+> *— First Selectman Jeff Maguire, Board of Finance, November 18, 2026, at [1:40:39](https://www.youtube.com/watch?v=viEIZjCL7-c&t=6039s)*
 
 **November 9.** The Board of Selectmen voted 4–0–1 to have the Board of
 Education use the Town's operating account starting January 1, "under the
@@ -112,12 +112,12 @@ What the Board of Finance was told
 *Members asked the right questions. The answers they got describe a much
 smaller change than the plan on paper.*
 
-The chair of the Board of Finance raised the obvious worry:
+Board of Finance chair Robert England raised the obvious worry:
 
 > What I'm very worried about here is a situation where the school submits
 > something and it doesn't get paid.
 >
-> *— Board of Finance chair, November 18, 2026*
+> *— Board of Finance chair Robert England, November 18, 2026, at [1:45:55](https://www.youtube.com/watch?v=viEIZjCL7-c&t=6355s)*
 
 The First Selectman's answers that night:
 
@@ -125,25 +125,25 @@ The First Selectman's answers that night:
 > thing that we would ask is that they would write the checks out of the town's
 > operating account.
 >
-> *— First Selectman Jeff Maguire, Board of Finance, November 18, 2026*
+> *— First Selectman Jeff Maguire, Board of Finance, November 18, 2026, at [1:41:20](https://www.youtube.com/watch?v=viEIZjCL7-c&t=6080s)*
 
 > No one from the town will see the bill. No one from the town will see
 > anything. … Those checks will then clear the town account, and that's all that
 > will happen.
 >
-> *— First Selectman Jeff Maguire, Board of Finance, November 18, 2026*
+> *— First Selectman Jeff Maguire, Board of Finance, November 18, 2026, at [1:55:13](https://www.youtube.com/watch?v=viEIZjCL7-c&t=6913s)*
 
 > I don't believe that we need to get the school to do anything that it's not
 > currently doing.
 >
-> *— First Selectman Jeff Maguire, Board of Finance, November 18, 2026*
+> *— First Selectman Jeff Maguire, Board of Finance, November 18, 2026, at [2:07:44](https://www.youtube.com/watch?v=viEIZjCL7-c&t=7664s)*
 
 And then, just before the vote, Heather Van Cara asked: "So on the school side,
 nothing's really going to change except it's a different bank account?"
 
 > Correct.
 >
-> *— First Selectman Jeff Maguire, Board of Finance, November 18, 2026*
+> *— First Selectman Jeff Maguire, Board of Finance, November 18, 2026, at [2:09:02](https://www.youtube.com/watch?v=viEIZjCL7-c&t=7742s)*
 
 
 What the plan actually does
