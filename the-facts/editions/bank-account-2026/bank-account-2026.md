@@ -21,8 +21,8 @@ account, hands the Town the job of reconciling it, sends Town officials a
 report of every school payment, payroll included, on the day it is made, and
 lets the procedures be rewritten later without a vote of any board. It was
 written after the Board of Finance voted, and the Board of Finance is expected
-to take the matter up again at its December meeting, which is being rescheduled
-from its original date on Christmas Day. You can read the plan yourself:
+to take the matter up again at its next meeting, on Wednesday, December 16. You
+can read the plan yourself:
 [PDF](docs/bank-plan-as-received.pdf) or [Word](docs/bank-plan-as-received.docx).
 
 Here is what is going on, what the plan actually says, and what the auditor,
@@ -291,8 +291,14 @@ auditor's review, reporting limited to what law and the auditor call for,
 settled Town staffing, and a start date of July 1, not the middle of a school
 year.
 
-[PLACEHOLDER: How residents can weigh in: the rescheduled date, time and place
-of the Board of Finance's December meeting, and public-comment details.]
+**The Board of Finance meets Wednesday, December 16, at 7:00 pm, on Zoom.** The
+link, meeting ID and passcode are on the
+[Town's calendar](https://www.andoverconnecticut.org/board-finance/events/50226).
+The agenda had not been posted when this was written; it will appear on the
+Board of Finance's
+[agendas page](https://www.andoverconnecticut.org/board-finance/links/meeting-agendas).
+Board of Finance meetings are open to the public, and you can let the board know
+what you think.
 
 
 Sources and further reading
