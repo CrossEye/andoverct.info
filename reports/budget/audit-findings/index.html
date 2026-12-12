@@ -1,0 +1,1813 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<title>What the Auditors Found — Town of Andover, CT</title>
+<style>/* Default civic-report theme.
+ *
+ * A theme is just this set of CSS custom properties. To experiment, copy this
+ * file to _build/themes/<name>.css, change what you like, and point at it from
+ * _build/report.config.json ({"theme":"<name>"}) for all reports, or from a
+ * single report's front matter (theme: <name>). A non-default theme is layered
+ * ON TOP of this one, so it only needs to list the variables it changes.
+ *
+ * Scope: colors, fonts, and small size/width/gap tweaks — not layout changes.
+ */
+:root {
+  /* ---- Palette ---- */
+  --bg:             #fafaf7;   /* page background */
+  --bg-page:        #ffffff;   /* the white content card */
+  --bg-soft:        #f5f3ed;   /* callouts, table headers, inline code */
+  --ink:            #1a1a1a;   /* body text, main headings */
+  --ink-soft:       #333333;   /* blockquote / methodology text */
+  --ink-mute:       #5a5a5a;   /* subtitle, card descriptions */
+  --ink-faint:      #888888;   /* attribution, footer, captions */
+  --rule:           #e0ddd5;   /* hairline borders */
+  --accent:         #b8a878;   /* gold accent rules */
+  --accent-2:       #2c3e50;   /* slate: h3, table-header & code text */
+  --banner-bg:      #2c3e50;   /* top banner background */
+  --banner-ink:     #ecf0f1;   /* top banner text */
+  --crumb-link:       #b9c4cf; /* breadcrumb links in the banner */
+  --crumb-link-hover: #ffffff;
+  --crumb-current:    #ffffff; /* deepest crumb (current page), not a link */
+  --link:           #1a5490;
+  --link-hover:     #0d3a6b;
+  --link-underline: #c5d3e2;
+  --anchor:         #b8b3a4;   /* the ¶ header anchor */
+  --anchor-hover:   #6c7480;
+  --confirm:        #5a8a5a;   /* green ✓ confirmation mark */
+  --confirm-strong: #2e7d32;
+
+  /* ---- Opinion pages (front-matter `kind: opinion`) ----
+     Paper tokens that _build/opinion.css swaps in for the ordinary --bg family.
+     The default theme passes its own paper through unchanged; a skin that wants
+     its op-ed page on different stock (bluegold: cream) overrides these. */
+  --opinion-bg:       var(--bg);
+  --opinion-bg-page:  var(--bg-page);
+  --opinion-bg-soft:  var(--bg-soft);
+  --opinion-rule:     var(--rule);
+
+  /* ---- Fonts ---- */
+  --font-serif: Georgia, "Times New Roman", serif;
+  --font-sans:  -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  --font-mono:  "SF Mono", Monaco, Menlo, Consolas, monospace;
+
+  /* ---- Sizes (small tweaks only; no layout restructuring) ---- */
+  --base-size:  11pt;    /* body text */
+  --measure:    780px;   /* content column width */
+  --gutter:     30px;    /* horizontal padding / banner & footer gaps */
+  --title-size: 28pt;
+  --h2-size:    18pt;
+  --h3-size:    13pt;
+}
+
+/* bluegold — mirrors the light-mode look of the 55th campaign site
+ * (C:\Users\scott\Dev\Andover\55th, e.g. localhost:8080/reports): cool
+ * blue-gray paper, a dark navy banner with a gold underline, navy serif
+ * headings over a sans body, gold accent rules, and blue links.
+ *
+ * Note the deliberate font swap: base.css uses --font-serif for body text and
+ * --font-sans for headings/labels, so to match the campaign look (sans body,
+ * serif display) we put the SANS stack in --font-serif and the SERIF stack in
+ * --font-sans.
+ *
+ * Layered on default.css. Uses --banner-border (in base.css) for the gold rule
+ * under the banner. */
+:root {
+  /* Palette */
+  --bg:             #f4f6f9;
+  --bg-page:        #ffffff;
+  --bg-soft:        #eef4fb;   /* blue-050 tint for callouts / table headers */
+  --rule:           #e3e8ef;   /* hairlines */
+  --ink:            #19222e;
+  --ink-soft:       #2b3744;
+  --ink-mute:       #5b6775;
+  --ink-faint:      #8a94a1;
+  --accent:         #e8a800;   /* signature gold rules */
+  --accent-2:       #0f2a4a;   /* blue-900: headings, table-header & code text */
+  --banner-bg:      linear-gradient(180deg, #0f2a4a, #143862);
+  --banner-border:  3px solid #e8a800;
+  --banner-ink:     #dde8f5;   /* blue-100 */
+  --crumb-link:       #e8a800; /* gold breadcrumb links */
+  --crumb-link-hover: #ffffff; /* hover to white + underline */
+  --crumb-current:    #ffffff; /* current page, not a link */
+  --link:           #245c95;   /* blue-600 */
+  --link-hover:     #1c4e80;   /* blue-700 */
+  --link-underline: #cfe0f2;
+  --confirm:        #2f8f5b;
+  --confirm-strong: #1f7d49;
+
+  /* Opinion pages: warm cream stock under the same navy-and-gold banner, so an
+     op-ed reads as this site's editorial page rather than another report. */
+  --opinion-bg:       #f6f2ea;
+  --opinion-bg-page:  #fffdf8;
+  --opinion-bg-soft:  #f3ecdf;
+  --opinion-rule:     #e6dfd2;
+
+  /* Type: sans body + serif display headings (see note above) */
+  --font-serif: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-sans:  Georgia, "Times New Roman", serif;
+
+  --measure: 860px;
+}
+
+/* Structural base styles for civic reports — theme-independent.
+ * Colors, fonts, and sizes come from the active theme (CSS custom properties
+ * in _build/themes/<name>.css), which is loaded BEFORE this file. */
+
+/* ---- Reset & base ---- */
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+    font-family: var(--font-serif);
+    font-size: var(--base-size);
+    line-height: 1.55;
+    color: var(--ink);
+    background: var(--bg);
+    margin: 0;
+    padding: 0;
+}
+
+/* ---- Layout ---- */
+.page-banner {
+    background: var(--banner-bg);
+    color: var(--banner-ink);
+    border-bottom: var(--banner-border, none);
+    padding: 14px 0;
+    font-family: var(--font-sans);
+    font-size: 9.5pt;
+    letter-spacing: 0.04em;
+}
+.page-banner-inner {
+    max-width: var(--measure);
+    margin: 0 auto;
+    padding: 0 var(--gutter);
+}
+.page-banner a { color: inherit; text-decoration: none; }
+.page-banner a:hover { text-decoration: underline; }
+
+/* ---- Breadcrumb (in the banner) ---- */
+.page-banner .crumbs a {
+    color: var(--crumb-link, var(--banner-ink));
+    border-bottom: none;
+}
+.page-banner .crumbs a:hover {
+    color: var(--crumb-link-hover, #fff);
+    text-decoration: underline;
+}
+.page-banner .crumbs .sep {
+    color: var(--banner-ink);
+    opacity: 0.5;
+    margin: 0 0.45em;
+}
+.page-banner .crumbs .current {
+    color: var(--crumb-current, #fff);
+}
+
+.container {
+    max-width: var(--measure);
+    margin: 0 auto;
+    padding: 40px var(--gutter) 60px;
+    background: var(--bg-page);
+    box-shadow: 0 0 0 1px rgba(0,0,0,0.04);
+}
+
+/* ---- Images / figures ---- */
+/* Scale charts and figures to the column (and the printed page box) rather
+   than overflowing at their intrinsic pixel/point size. */
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 1.5em auto;
+}
+
+/* ---- Lightbox (screen only; overlay is built at runtime by the viewer
+   script, so it never appears in the PDF). Click a chart to enlarge it. ---- */
+.container img { cursor: zoom-in; }
+.lightbox-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4vmin;
+    background: rgba(0, 0, 0, 0.85);
+    cursor: zoom-out;
+    opacity: 0;
+    transition: opacity 0.18s ease;
+}
+.lightbox-overlay.open { opacity: 1; }
+.lightbox-overlay img {
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    margin: 0;
+    cursor: zoom-out;
+    box-shadow: 0 4px 40px rgba(0, 0, 0, 0.5);
+    background: #fff;
+}
+
+/* ---- Title block ---- */
+.report-title {
+    font-family: var(--font-sans);
+    font-size: var(--title-size);
+    font-weight: 700;
+    line-height: 1.15;
+    margin: 0 0 8px 0;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+}
+.report-subtitle {
+    font-family: var(--font-sans);
+    font-size: 13pt;
+    color: var(--ink-mute);
+    margin: 0 0 8px 0;
+    font-weight: 400;
+}
+.report-attribution {
+    font-family: var(--font-sans);
+    font-size: 9.5pt;
+    color: var(--ink-faint);
+    margin: 0 0 24px 0;
+    font-weight: 400;
+    letter-spacing: 0.01em;
+}
+.report-attribution a {
+    color: var(--ink-faint);
+    border-bottom: 1px solid var(--rule);
+}
+.report-attribution a:hover {
+    color: var(--link);
+    border-bottom-color: var(--link);
+}
+.report-header-rule {
+    border: 0;
+    border-top: 2px solid var(--ink);
+    margin: 0 0 24px 0;
+}
+.methodology-header {
+    font-style: italic;
+    font-size: 10.5pt;
+    color: var(--ink-soft);
+    background: var(--bg-soft);
+    border-left: 3px solid var(--accent);
+    padding: 16px 20px;
+    margin: 0 0 36px 0;
+    line-height: 1.55;
+}
+
+/* ---- Section labels (small uppercase tags above h2) ---- */
+.section-label {
+    font-family: var(--font-sans);
+    font-size: 8.5pt;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--ink-faint);
+    margin: 36px 0 4px 0;
+    padding-top: 16px;
+    border-top: 1px solid var(--rule);
+    page-break-after: avoid;
+    break-after: avoid;
+}
+
+/* ---- Headings ---- */
+h2 {
+    font-family: var(--font-sans);
+    font-size: var(--h2-size);
+    font-weight: 700;
+    margin: 0 0 18px 0;
+    color: var(--ink);
+    line-height: 1.25;
+    page-break-after: avoid;
+    break-after: avoid;
+    position: relative;
+    scroll-margin-top: 16px;
+}
+h3 {
+    font-family: var(--font-sans);
+    font-size: var(--h3-size);
+    font-weight: 600;
+    margin: 28px 0 10px 0;
+    color: var(--accent-2);
+    line-height: 1.3;
+    page-break-after: avoid;
+    break-after: avoid;
+    position: relative;
+    scroll-margin-top: 16px;
+}
+
+/* ---- Header anchor links (HTML only; hidden in print) ---- */
+.header-anchor {
+    display: inline-block;
+    margin-left: 0.4em;
+    padding: 0 0.2em;
+    color: var(--anchor);
+    text-decoration: none;
+    opacity: 0;
+    transition: opacity 0.15s ease, color 0.15s ease;
+    font-weight: 400;
+    font-size: 0.85em;
+    vertical-align: baseline;
+    cursor: pointer;
+    user-select: none;
+}
+h2:hover .header-anchor,
+h3:hover .header-anchor,
+.header-anchor:focus {
+    opacity: 1;
+}
+.header-anchor:hover {
+    color: var(--anchor-hover);
+}
+.header-anchor.copied {
+    color: var(--confirm-strong);
+    opacity: 1;
+}
+.header-anchor.copied::after {
+    content: " copied";
+    font-size: 0.85em;
+    font-style: italic;
+    color: var(--confirm-strong);
+}
+@media print {
+    .header-anchor {
+        display: none;
+    }
+}
+
+/* ---- Body text ---- */
+p {
+    margin: 0 0 14px 0;
+    orphans: 3;
+    widows: 3;
+}
+p.intro-table {
+    page-break-after: avoid;
+    break-after: avoid;
+}
+strong { font-weight: 700; color: var(--ink); }
+em { font-style: italic; }
+
+/* ---- Links ---- */
+a {
+    color: var(--link);
+    text-decoration: none;
+    border-bottom: 1px solid var(--link-underline);
+    overflow-wrap: break-word;
+}
+a:hover {
+    color: var(--link-hover);
+    border-bottom-color: var(--link-hover);
+}
+
+/* ---- Lists ---- */
+ul, ol {
+    margin: 0 0 14px 0;
+    padding-left: 24px;
+}
+li {
+    margin: 0 0 6px 0;
+    line-height: 1.55;
+}
+
+/* ---- Tables ---- */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0 22px 0;
+    font-size: 10pt;
+    page-break-inside: avoid;
+    break-inside: avoid;
+    page-break-before: avoid;
+    break-before: avoid;
+}
+th, td {
+    padding: 8px 10px;
+    text-align: left;
+    border-bottom: 1px solid var(--rule);
+    vertical-align: top;
+}
+th {
+    background: var(--bg-soft);
+    font-family: var(--font-sans);
+    font-weight: 600;
+    font-size: 9.5pt;
+    color: var(--accent-2);
+    border-bottom: 2px solid var(--accent);
+}
+tbody tr:hover { background: var(--bg); }
+
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+tbody tr:last-child td {
+    border-bottom: 2px solid var(--accent);
+}
+
+/* ---- Blockquotes (source notes, verbatim quotes) ---- */
+blockquote {
+    margin: 14px 0 18px 0;
+    padding: 14px 20px;
+    background: var(--bg-soft);
+    border-left: 3px solid var(--accent);
+    font-size: 10.5pt;
+    color: var(--ink-soft);
+    page-break-inside: avoid;
+    break-inside: avoid;
+}
+blockquote p { margin: 0 0 8px 0; }
+blockquote p:last-child { margin-bottom: 0; }
+blockquote ol, blockquote ul {
+    margin: 8px 0;
+}
+
+/* ---- Stat panels (<div class="data-section" markdown="1">; see statPanels
+   in report.mjs). Navy rule rather than the blockquote's gold, so a panel of
+   headline figures never reads as a quotation. ---- */
+.data-section {
+    margin: 16px 0 22px 0;
+    padding: 16px 22px;
+    background: var(--bg-soft);
+    border-left: 3px solid var(--accent-2);
+    page-break-inside: avoid;
+    break-inside: avoid;
+}
+.data-section .stat {
+    margin: 6px 0 4px 0;
+    line-height: 1.35;
+}
+.data-section .stat-figure {
+    font-family: var(--font-sans);
+    font-size: 1.6em;
+    font-weight: 700;
+    color: var(--accent-2);
+    font-variant-numeric: tabular-nums;
+    margin-right: 0.35em;
+}
+.data-section .stat-label {
+    color: var(--ink-soft);
+}
+.data-section > p:not(.stat) {
+    margin: 10px 0 0 0;
+}
+.data-section > :first-child { margin-top: 0; }
+.data-section > :last-child { margin-bottom: 0; }
+
+/* ---- HR ---- */
+hr {
+    border: 0;
+    border-top: 1px solid var(--rule);
+    margin: 32px 0;
+}
+
+/* ---- Inline code ---- */
+code {
+    font-family: var(--font-mono);
+    font-size: 9.5pt;
+    background: var(--bg-soft);
+    padding: 2px 5px;
+    border-radius: 3px;
+    color: var(--accent-2);
+    overflow-wrap: break-word;
+}
+
+/* ---- Other Formats footer ---- */
+.formats-section {
+    margin-top: 40px;
+    padding-top: 24px;
+    border-top: 2px solid var(--ink);
+}
+.format-cards {
+    display: grid;
+    gap: 12px;
+    margin: 18px 0;
+    page-break-inside: avoid;
+    break-inside: avoid;
+}
+.format-cards.cols-3 { grid-template-columns: repeat(3, 1fr); }
+.format-cards.cols-4 { grid-template-columns: repeat(4, 1fr); }
+@media screen and (max-width: 700px) {
+    .format-cards.cols-3,
+    .format-cards.cols-4 { grid-template-columns: repeat(2, 1fr); }
+}
+.format-card {
+    border: 1px solid var(--rule);
+    background: var(--bg);
+    padding: 14px;
+    text-align: left;
+    border-radius: 4px;
+    page-break-inside: avoid;
+}
+.format-card-icon { font-size: 18pt; margin-bottom: 4px; }
+.format-card-title {
+    font-family: var(--font-sans);
+    font-weight: 700;
+    font-size: 10.5pt;
+    margin-bottom: 4px;
+}
+.format-card-desc { font-size: 9pt; color: var(--ink-mute); line-height: 1.4; }
+.format-card a { display: block; }
+
+/* ---- Footer ----
+   Two parts: .footer-id is the site-wide identity/disclaimer line, identical
+   on every page; .footer-note is the optional per-page line (sources, method,
+   "not a lawyer"). See siteFooterHtml() in _build/links.mjs. */
+/* @footer-css:start — generated from _build/footer.css; do not edit here, run: npm run sync:footer-css */
+.page-note {
+  /* Declared here, not inherited: this block is dropped into arbitrary
+     stylesheets and not all of them carry a global border-box reset (404.html
+     does not), and without it the 512px cap applies to the content box and the
+     wrap widens by the padding. */
+  box-sizing: border-box;
+  /* max-width + horizontal padding are px (not rem/ch) so a page's root
+     font-size can't rescale the wrap — the line breaks are identical everywhere. */
+  max-width: 512px;
+  margin: 3rem auto 2.5rem;
+  padding: 1.75rem 20px 0;
+  border-top: 1px solid var(--rule, rgba(0, 0, 0, 0.14));
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 13px;
+  line-height: 1.55;
+  font-style: italic;
+  text-align: center;
+  color: var(--ink-mute, var(--ink-faint, var(--faint, #6b7280)));
+}
+/* a[href] rather than a bare `a`: see the note on the bar's link rule below. */
+.page-note a[href] { color: inherit; }
+
+.site-footer {
+  background: var(--banner-bg, linear-gradient(180deg, #0f2a4a, #143862));
+  border-top: var(--banner-border, 3px solid #e8a800);
+  color: var(--banner-ink, #dde8f5);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 13px;
+  line-height: 1.55;
+}
+.site-footer-inner {
+  /* Declared here, not inherited: this block is dropped into arbitrary
+     stylesheets and not all of them carry a global border-box reset (404.html
+     does not), and without it the 512px cap applies to the content box and the
+     wrap widens by the padding. */
+  box-sizing: border-box;
+  max-width: 512px;
+  margin: 0 auto;
+  /* Horizontal padding is a LITERAL, like the wrap width above: with
+     box-sizing:border-box the text column is 512px minus this padding, so a
+     per-surface var here (--gutter is 30px on reports, 24px via style.css,
+     20px elsewhere) silently re-wraps the footer differently on every
+     surface. That is the drift this whole file exists to prevent. */
+  padding: 1.15rem 20px;
+  text-align: center;
+}
+.site-footer strong { color: var(--crumb-current, #ffffff); font-weight: 600; }
+/* Two classes deep on purpose. A host stylesheet's own link rule reaches (0,1,2)
+   easily -- style.css carries `body.bluegold a`, which the video transcript
+   pages opt into -- and that outranks a flat `.site-footer a` (0,1,1) whatever
+   the source order, repainting the footer's email link in the page's link
+   colour instead of the banner gold. Routing through the inner wrapper puts
+   these at (0,2,1), above any `body.<class> a`. */
+.site-footer .site-footer-inner a {
+  color: var(--crumb-link, #e8a800);
+  border-bottom: 1px solid transparent;
+  text-decoration: none;
+}
+.site-footer .site-footer-inner a:hover {
+  color: var(--crumb-link-hover, #ffffff);
+  border-bottom-color: currentColor;
+}
+
+/* Sticking: body becomes a column flex container and the bar takes
+   margin-top:auto, which absorbs only space that is genuinely free. So the bar
+   sits at the viewport bottom on a page shorter than the viewport, and simply
+   follows the content on a longer one — it never reserves scrolling space.
+   Screen only; print keeps plain block flow. */
+@media screen {
+  body {
+    min-height: 100vh;
+    min-height: 100svh;   /* excludes mobile browser chrome where supported */
+    display: flex;
+    flex-direction: column;
+  }
+  .site-footer { margin-top: auto; }
+}
+
+@media print {
+  /* On paper the split is undone: no full-bleed colour, and the note and the
+     identity close back up into the single quiet block the PDFs had before. */
+  .site-footer {
+    background: none;
+    border-top: 1px solid var(--rule, rgba(0, 0, 0, 0.14));
+    color: var(--ink-mute, var(--ink-faint, var(--faint, #6b7280)));
+  }
+  /* The note immediately above already drew that rule — a second one here
+     would stack two hairlines a few points apart. */
+  .page-note + .site-footer { border-top: none; }
+  .site-footer-inner { max-width: 512px; padding: 0; }
+  .page-note { margin-bottom: 0.6rem; }
+  .site-footer strong { color: var(--ink-soft, inherit); }
+  .site-footer .site-footer-inner a { color: inherit; }
+}
+/* @footer-css:end */
+
+/* ---- Confirmation glyphs ---- */
+h3 .conf-mark {
+    color: var(--confirm);
+    font-size: 11pt;
+    margin-right: 4px;
+}
+</style>
+</head>
+<body>
+<div class="page-banner">
+  <nav class="page-banner-inner crumbs">
+    <a href="/">Home</a><span class="sep">›</span><a href="/reports/">Reports</a><span class="sep">›</span><a href="/reports/budget/">Andover Budget</a><span class="sep">›</span><span class="current">What the Auditors Found</span>
+  </nav>
+</div>
+<div class="container">
+<h1 class="report-title">What the Auditors Found</h1>
+<p class="report-subtitle">Town of Andover, CT · FY 2011 – FY 2025 · A plain-language account of fifteen years of audit findings, management letters and corrective action plans</p>
+<p class="report-attribution">A personal report by Scott Sauyet · <a href="mailto:scott@sauyet.com">scott@sauyet.com</a> · Not an official town document</p>
+<hr class="report-header-rule">
+<p class="methodology-header">Compiled December 12, 2026 from the 26 documents the Connecticut Office of
+Policy and Management (OPM) holds for Andover in its Electronic Audit Reporting
+System: fifteen annual audit reports (fiscal years 2011 through 2025), three
+management letters (fiscal 2023 through 2025) and eight corrective action plans
+(fiscal 2017 through 2021 and 2023 through 2025). Each document was read in full
+for this report, and every finding, date and dollar figure below was taken from
+the document cited beside it. Five of the corrective action plans are scanned
+images; those were read by optical character recognition and checked against the
+page images. The severity labels (material weakness, significant deficiency) are
+the auditors’ own. The sorting of each item into Town or School is this
+report’s, not the auditors’, and the rule used is given below. An item addressed
+to both is listed under each and marked as shared. Page references are to the
+page of the PDF file, not the number printed on the page, because several of the
+audits restart their printed numbering partway through. Counts treat each year’s
+report separately, so a finding repeated in three audits is counted three times.
+This is a description of what the documents say. It does not evaluate causes,
+assign responsibility, or judge whether a correction worked, beyond reporting
+what a later audit said about an earlier finding.</p>
+<p class="section-label">Introduction</p>
+<h2 id="overview">Overview<a class="header-anchor" href="#overview" aria-label="Link to this section">¶</a></h2>
+<p>Every Connecticut municipality has its books examined each year by an outside
+accounting firm. The firm’s report says whether the financial statements can be
+relied on, and it also lists any problems the auditors noticed in how the money
+is tracked and safeguarded. Those problems are called findings. The municipality
+then tells the State how it plans to fix them.</p>
+<p>This report walks through fifteen years of those documents for the Town of
+Andover, one year at a time, and answers four questions for each year:</p>
+<ol>
+<li>What did the auditors find?</li>
+<li>How serious did they say each finding was?</li>
+<li>What did the auditors’ management letter add, where there was one?</li>
+<li>What did the Town say it would do about it?</li>
+</ol>
+<p>Each answer is sorted by whether it concerns the Town government or the School
+District. Part 1 covers the audits for fiscal years 2011 through 2019. Part 2
+covers fiscal years 2020 through 2025.</p>
+<p>The aim is narrative, not analysis. The report explains in ordinary language
+what each document says and stops there.</p>
+<p class="section-label">Background</p>
+<h2 id="how-to-read-an-audit-finding">How to read an audit finding<a class="header-anchor" href="#how-to-read-an-audit-finding" aria-label="Link to this section">¶</a></h2>
+<h3 id="the-three-documents">The three documents<a class="header-anchor" href="#the-three-documents" aria-label="Link to this section">¶</a></h3>
+<ul>
+<li><strong>The audit report.</strong> The auditor’s opinion on the financial statements, the
+statements themselves, and a set of compliance reports. The findings are in a
+section near the end called the schedule of findings and questioned costs.</li>
+<li><strong>The management letter.</strong> A separate letter from the auditor to management
+with recommendations that did not rise to the level of a formal finding. OPM
+holds separate letters for Andover for fiscal 2023, 2024 and 2025. The fiscal
+2016 audit file has a similar letter at the back.</li>
+<li><strong>The corrective action plan.</strong> The Town’s written reply to the State, finding
+by finding, saying whether it agrees, what it will do, who is responsible and
+by when. OPM holds plans for Andover from fiscal 2017 on, except fiscal 2022.
+In earlier years the Town’s reply is printed in the audit itself, under each
+finding.</li>
+</ul>
+<h3 id="the-opinion">The opinion<a class="header-anchor" href="#the-opinion" aria-label="Link to this section">¶</a></h3>
+<p>The opinion is the auditor’s verdict on the financial statements, and it is
+separate from the findings.</p>
+<ul>
+<li><strong>Unmodified</strong> (called <em>unqualified</em> in the fiscal 2011 and 2012 audits): the
+statements are fairly presented. This is the clean opinion.</li>
+<li><strong>Qualified</strong>: fairly presented except for a stated matter.</li>
+<li><strong>Adverse</strong>: not fairly presented. An adverse opinion can apply to one part of
+the statements while the rest receives a clean opinion, which is what happened
+in Andover in fiscal 2013 through 2015.</li>
+</ul>
+<p>A town can receive a clean opinion and still have serious findings, because the
+auditors can correct the numbers during the audit even when the routines that
+produced them were weak.</p>
+<h3 id="the-severity-ladder">The severity ladder<a class="header-anchor" href="#the-severity-ladder" aria-label="Link to this section">¶</a></h3>
+<p>The audits define their own terms (for example in the <a href="/links/703">FY 2011
+audit</a>, PDF p. 54). From least to most serious:</p>
+<ol>
+<li><strong>Deficiency.</strong> A control does not let staff, in the normal course of their
+work, prevent or catch and fix errors in time. Ordinary deficiencies are not
+reported as findings. If mentioned at all, they appear in a management
+letter.</li>
+<li><strong>Significant deficiency.</strong> Less severe than a material weakness, but
+important enough to deserve the attention of the boards that oversee the
+Town’s finances.</li>
+<li><strong>Material weakness.</strong> A reasonable possibility that a material misstatement
+of the financial statements would not be prevented, or caught and corrected,
+in time. This is the top of the scale.</li>
+</ol>
+<p>Two other kinds of finding appear in these audits. A <strong>questioned cost</strong> is a
+specific expense charged to a grant that the auditor thinks may not qualify. A
+<strong>noncompliance finding</strong> says a rule attached to a grant was not followed.</p>
+<h3 id="town-or-school">Town or School<a class="header-anchor" href="#town-or-school" aria-label="Link to this section">¶</a></h3>
+<p>The audit covers one legal entity, the Town of Andover, which includes the
+Andover School District (Andover Elementary School and its Board of Education).
+The documents often say “the Town” for the whole. This report sorts each item by
+which set of books or which office it concerns:</p>
+<ul>
+<li><strong>Town</strong>: the town government side. That is the finance office, Treasurer and
+Tax Collector, and the separate checking accounts kept in the 2010s by the
+Fire Commission, the Library, the Town Clerk and the youth basketball program.
+It also covers the yearly job of bringing the School District’s figures into
+the Town’s books, because the entries at issue are made in the Town’s ledger.</li>
+<li><strong>School</strong>: the School District, which keeps its own accounting system. The
+documents also call it the Board of Education or the Andover Public Schools.</li>
+</ul>
+<p>Four items are addressed to both sides and cannot fairly be given to one. Each
+is listed under Town and again under School, marked as shared, and counted in
+both columns of the tables, where a dagger (†) flags the double count. They are
+one finding in the fiscal 2023 audit and one management letter recommendation
+that appears in the fiscal 2023, 2024 and 2025 letters.</p>
+<p>Regional School District No. 8 (RHAM) is a separate entity with its own audit.
+It is not covered here.</p>
+<h3 id="a-few-terms">A few terms<a class="header-anchor" href="#a-few-terms" aria-label="Link to this section">¶</a></h3>
+<ul>
+<li><strong>General ledger</strong>: the master record of every account. A <strong>trial balance</strong> is
+the list of all its account balances, used to check that the books add up.</li>
+<li><strong>Reconciliation</strong>: comparing two records of the same money, such as the
+ledger’s cash account and the bank statement, and explaining every difference.</li>
+<li><strong>Segregation of duties</strong>: splitting a task so that no one person can both
+carry out a transaction and hide an error in it. The person who writes checks
+should not also be the one who approves the bills and balances the account.</li>
+<li><strong>Fund</strong>: a separate set of accounts for money that must be tracked on its
+own, such as a grant or a capital reserve.</li>
+<li><strong>Adjusting entry</strong>: a correction to the books. When auditors propose many of
+them, the books they were handed needed many corrections.</li>
+<li><strong>Capital asset</strong>: something costly and long-lived, such as a building, a road
+or a fire truck, that accounting rules require a government to list and
+depreciate rather than treat as a one-year expense.</li>
+</ul>
+<p class="section-label before-part">The 2010s</p>
+<h2 id="part-1-the-2010s">Part 1 — The 2010s<a class="header-anchor" href="#part-1-the-2010s" aria-label="Link to this section">¶</a></h2>
+<p>For fiscal 2011 through 2015 the auditor was Stephen T. Hopkins, CPA, PC, of
+Scarborough, Maine. From fiscal 2016 on it has been Mahoney Sabol & Company,
+LLP, of Glastonbury. Every finding in this decade concerned the Town side except
+two small questioned costs on school grants in fiscal 2012.</p>
+<h3 id="findings-by-year-fy-2011-fy-2019">Findings by year, FY 2011 – FY 2019 <span class="conf-mark">✓</span> <em>Confirmed from the audit reports</em><a class="header-anchor" href="#findings-by-year-fy-2011-fy-2019" aria-label="Link to this section">¶</a></h3>
+<table>
+<thead>
+<tr>
+<th>Fiscal year</th>
+<th>Audit dated</th>
+<th>Opinion</th>
+<th>Town</th>
+<th>School</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="/links/703">FY 2011</a></td>
+<td>Dec 12, 2011</td>
+<td>Qualified</td>
+<td>1 SD</td>
+<td>none</td>
+</tr>
+<tr>
+<td><a href="/links/704">FY 2012</a></td>
+<td>Jan 14, 2013</td>
+<td>Qualified</td>
+<td>5 SD, 1 QC</td>
+<td>2 QC</td>
+</tr>
+<tr>
+<td><a href="/links/705">FY 2013</a></td>
+<td>Jan 22, 2014</td>
+<td>Adverse in part</td>
+<td>6 SD</td>
+<td>none</td>
+</tr>
+<tr>
+<td><a href="/links/706">FY 2014</a></td>
+<td>Feb 9, 2015</td>
+<td>Adverse in part</td>
+<td>1 MW, 5 SD</td>
+<td>none</td>
+</tr>
+<tr>
+<td><a href="/links/707">FY 2015</a></td>
+<td>Apr 19, 2016</td>
+<td>Adverse in part</td>
+<td>2 MW, 5 SD</td>
+<td>none</td>
+</tr>
+<tr>
+<td><a href="/links/708">FY 2016</a></td>
+<td>Oct 16, 2017</td>
+<td>Unmodified</td>
+<td>3 MW, 1 SD</td>
+<td>none</td>
+</tr>
+<tr>
+<td><a href="/links/709">FY 2017</a></td>
+<td>Jun 29, 2018</td>
+<td>Unmodified</td>
+<td>2 MW, 2 SD</td>
+<td>none</td>
+</tr>
+<tr>
+<td><a href="/links/710">FY 2018</a></td>
+<td>Jun 26, 2019</td>
+<td>Unmodified</td>
+<td>3 SD</td>
+<td>none</td>
+</tr>
+<tr>
+<td><a href="/links/711">FY 2019</a></td>
+<td>Apr 28, 2020</td>
+<td>Unmodified</td>
+<td>1 SD</td>
+<td>none</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p><strong>Notes:</strong> MW = material weakness. SD = significant deficiency. QC =
+questioned cost. “Audit dated” is the date on the independent auditor’s
+report. A fiscal year runs July 1 to June 30 and is named for the year in
+which it ends. “Adverse in part” means an adverse opinion on the omitted fire
+department and an unmodified opinion on everything else; see FY 2013. Town and
+School are this report’s classification.</p>
+</blockquote>
+<h3 id="fy-2011">FY 2011 <span class="conf-mark">✓</span> <em>Confirmed from the audit report</em><a class="header-anchor" href="#fy-2011" aria-label="Link to this section">¶</a></h3>
+<p>Source: <a href="/links/703">FY 2011 audit</a>, dated December 12, 2011.</p>
+<p><strong>The opinion.</strong> Qualified. The Town had determined that the Andover Volunteer
+Fire Department was a “component unit,” meaning a legally separate organization
+that depends on the Town financially and belongs in the Town’s statements. The
+department’s financial information was not provided, so the statements left it
+out (PDF pp. 3 and 21). Everything else received a clean opinion.</p>
+<p><strong>Town: 1 significant deficiency.</strong></p>
+<ul>
+<li><em>No accounting policies and procedures manual (11-01, PDF p. 59).</em> The Town
+had no accurate, detailed written manual describing who does what in
+accounting, taking in cash, paying bills and running payroll. Without one, the
+auditor wrote, it could not be determined whether day-to-day procedures were
+adequate to prevent or catch errors. The cause given was a lack of time and
+resources in the accounting department. The auditor recommended that the
+accounting department draft a manual and that the Board of Finance approve it.</li>
+</ul>
+<p><strong>The Town’s response,</strong> printed in the audit: the Town was working on a manual.</p>
+<p><strong>School:</strong> no findings.</p>
+<h3 id="fy-2012">FY 2012 <span class="conf-mark">✓</span> <em>Confirmed from the FY 2012 and FY 2013 audit reports</em><a class="header-anchor" href="#fy-2012" aria-label="Link to this section">¶</a></h3>
+<p>Source: <a href="/links/704">FY 2012 audit</a>, dated January 14, 2013.</p>
+<p><strong>The opinion.</strong> Qualified again, for the same reason: audited information for
+the fire department was not provided (PDF p. 3).</p>
+<p><strong>Town: 5 significant deficiencies and 1 questioned cost.</strong></p>
+<ul>
+<li><em>No procedures manual (12-01, PDF p. 54).</em> Repeated from 2011. The Town said
+it had been working on a manual for a year and hoped to finish and approve it
+by the end of the next fiscal year.</li>
+<li><em>Fire Commission bank reconciliations (12-02, PDF p. 55).</em> The Fire Commission
+kept its own checking account. The auditor could not tell whether anyone was
+reconciling it to the bank statements. He noted that a duplicate payment of an
+invoice, and payment of several invoices not made out to the fire department
+or the commission, “seem to have highlighted the condition.” He suggested the
+cause might be that the person handling the account was a volunteer short of
+time.</li>
+<li><em>Town Clerk and youth basketball reconciliations (12-03, PDF p. 56).</em> Both
+separate checking accounts were being reconciled, but the reconciliations were
+not signed or dated by the person who prepared them or by any reviewer.</li>
+<li><em>Segregation of duties (12-04, PDF p. 57).</em> In all three separate accounts one
+person did all of the cash handling. Most Fire Commission invoices carried no
+approving signature. For the Town Clerk and basketball accounts, the person
+who processed payments also wrote and signed the checks. The auditor noted
+that this is common in small towns and recommended controls to compensate.</li>
+<li><em>Tax abatement paperwork (12-05, PDF p. 58).</em> The Town grants a tax abatement
+to an organization that provides low- and moderate-income housing. State law
+(C.G.S. § 8-215) requires a contract for such an abatement. The ordinance was
+found, but no contract could be produced. The auditor classed this as a
+significant deficiency in control over compliance.</li>
+<li><em>Questioned cost, $2,596 (2012-03, PDF p. 66).</em> A state grant for senior
+center improvements was billed for a water pump that the invoice placed at the
+old town hall. The senior center is in the old firehouse. The auditor thought
+the vendor had probably mislabeled the invoice.</li>
+</ul>
+<p><strong>The Town’s response,</strong> printed in the audit: it agreed with each finding. It
+explained that the three accounts were handled outside the finance department,
+so the Town’s usual procedures had not been applied to them, and said it would
+review how to extend them. On the abatement, it believed a written agreement had
+been made originally but could not find it, and would draft a new one if needed.</p>
+<p><strong>School: 2 questioned costs.</strong></p>
+<ul>
+<li><em>$1,370 and $1,184 of equipment (2012-01 and 2012-02, PDF pp. 64–65).</em> On June
+27, 2012, three days before two School Readiness grants expired, equipment was
+ordered and charged to them. No paperwork showed the items had arrived before
+the grant period ended. The auditor called each an isolated instance. The
+schools replied that it was an oversight and hoped the charges would be
+allowed to stand.</li>
+</ul>
+<p><strong>How the questioned costs ended.</strong> The <a href="/links/705">FY 2013 audit</a> reports that
+the State Department of Education said it would not ask for the school grant
+money back, and that the Town produced a corrected invoice and a letter from the
+State accepting the pump as an eligible expense (PDF pp. 66–68). The auditor
+treated all three as resolved.</p>
+<h3 id="fy-2013">FY 2013 <span class="conf-mark">✓</span> <em>Confirmed from the audit report</em><a class="header-anchor" href="#fy-2013" aria-label="Link to this section">¶</a></h3>
+<p>Source: <a href="/links/705">FY 2013 audit</a>, dated January 22, 2014.</p>
+<p><strong>The opinion.</strong> The fire department was still left out. This year the auditor
+expressed that as an adverse opinion on the “aggregate discretely presented
+component units,” which is the fire department’s slot in the statements, and
+unmodified opinions on the Town’s own activities and funds (PDF p. 3).</p>
+<p><strong>Town: 6 significant deficiencies.</strong></p>
+<ul>
+<li><em>No procedures manual (13-01, PDF p. 55).</em> Repeated. The auditor added that
+the Board of Education had its own manual and the Town did not.</li>
+<li><em>Fire Commission bank reconciliations (13-02, PDF p. 56).</em> Repeated.</li>
+<li><em>Library reconciliations (13-03, PDF p. 57).</em> The Library’s separate checking
+account was reconciled, but in 11 of 12 months no reviewer signed or dated the
+reconciliation. The Town Clerk and basketball accounts were no longer cited
+under this heading.</li>
+<li><em>Segregation of duties (13-04, PDF p. 58).</em> Repeated, with the Library account
+added to the other three.</li>
+<li><em>Capital asset records (13-05, PDF p. 59).</em> New. The Town kept no detailed
+list of its capital assets. Additions were identified only during the audit,
+and no list of disposals was provided. The Town’s threshold for a capital
+asset was $5,000.</li>
+<li><em>Tax abatement paperwork (13-06, PDF p. 60).</em> An agreement was now in place,
+but the auditor could not find in it the specific purposes the statute lists.
+The Town replied that it believed the agreement adequate under its reading of
+the law and would look into whether to amend it.</li>
+</ul>
+<p><strong>School:</strong> no findings.</p>
+<h3 id="fy-2014">FY 2014 <span class="conf-mark">✓</span> <em>Confirmed from the audit report</em><a class="header-anchor" href="#fy-2014" aria-label="Link to this section">¶</a></h3>
+<p>Source: <a href="/links/706">FY 2014 audit</a>, dated February 9, 2015.</p>
+<p><strong>The opinion.</strong> Same as 2013 (PDF p. 3).</p>
+<p><strong>Town: 1 material weakness and 5 significant deficiencies.</strong> This is the first
+material weakness in the series.</p>
+<ul>
+<li><em>Account reconciliations, material weakness (14-02, PDF p. 56).</em> The bank
+accounts were being reconciled, but most of the other balance sheet accounts
+in the Town’s ledger were not, and no one was documenting a review of revenue
+and expense accounts for mispostings. The auditor proposed 57 adjusting
+entries. The opening balances of most non-cash accounts were wrong, “for an
+unknown reason.” The cause given was a lack of time and resources in the
+finance department. The Town replied that the procedures manual, then in final
+review, would address it.</li>
+<li><em>No procedures manual (14-01, PDF p. 55).</em> Repeated. The Town reported that a
+draft was complete and ready for final review.</li>
+<li><em>Library reconciliations (14-03, PDF p. 57).</em> Repeated, now with no reviewer’s
+signature for the entire year.</li>
+<li><em>Segregation of duties (14-04, PDF p. 58).</em> Repeated.</li>
+<li><em>Capital asset records (14-05, PDF p. 59).</em> Repeated. A list was provided this
+year, but most items on it fell below the $5,000 threshold and some items
+above it were missing.</li>
+<li><em>Tax abatement paperwork (14-06, PDF p. 60).</em> Repeated.</li>
+</ul>
+<p>The Fire Commission reconciliation finding did not appear this year.</p>
+<p><strong>School:</strong> no findings.</p>
+<h3 id="fy-2015">FY 2015 <span class="conf-mark">✓</span> <em>Confirmed from the audit report</em><a class="header-anchor" href="#fy-2015" aria-label="Link to this section">¶</a></h3>
+<p>Source: <a href="/links/707">FY 2015 audit</a>, dated April 19, 2016.</p>
+<p><strong>The opinion.</strong> Same as 2013 and 2014 (PDF p. 3).</p>
+<p><strong>Town: 2 material weaknesses and 5 significant deficiencies.</strong></p>
+<ul>
+<li><em>Account reconciliations, material weakness (15-01, PDF p. 64).</em> Repeated. The
+auditor proposed 51 adjusting entries this year.</li>
+<li><em>Segregation of duties, material weakness (15-02, PDF p. 65).</em> The same
+condition in the four separate checking accounts, raised from a significant
+deficiency to a material weakness.</li>
+<li><em>No procedures manual (15-03, PDF p. 66).</em> Repeated, for a fifth year.</li>
+<li><em>Capital asset records (15-04, PDF p. 67).</em> Repeated.</li>
+<li><em>Grant balances (15-05, PDF p. 68).</em> New. In October 2014 the State awarded
+the Town $15,000 under the Local Capital Improvement Program. The Town spent
+$11,250 on the project by year end. The auditor found no sign that the Town
+had been reimbursed and the Town could not produce a reimbursement request.
+The Town had meanwhile requested reimbursement for a later award. The auditor
+recommended asking the State whether the money could still be claimed, and the
+Town said it would.</li>
+<li><em>Tax abatement paperwork (15-06, PDF p. 69).</em> Repeated.</li>
+<li><em>A selectman as temporary treasurer (15-07, PDF p. 70).</em> New. After the fiscal
+year ended, the Board of Selectmen appointed one of its members temporary town
+treasurer. State law (C.G.S. § 9-210) says no selectman shall hold the office
+of town treasurer. The auditor found no minutes rescinding the appointment.
+The Town said it would research the question.</li>
+</ul>
+<p>The Library reconciliation finding did not appear this year.</p>
+<p><strong>School:</strong> no findings.</p>
+<h3 id="fy-2016">FY 2016 <span class="conf-mark">✓</span> <em>Confirmed from the audit report</em><a class="header-anchor" href="#fy-2016" aria-label="Link to this section">¶</a></h3>
+<p>Source: <a href="/links/708">FY 2016 audit</a>, dated October 16, 2017. This is the first
+audit by Mahoney Sabol.</p>
+<p><strong>The opinion.</strong> Unmodified. The notes to the statements now say that no
+component units exist (PDF p. 27), and the fire department issue does not
+appear. The audit does not explain the change.</p>
+<p><strong>Town: 3 material weaknesses and 1 significant deficiency.</strong></p>
+<ul>
+<li><em>Financial reporting, material weakness (2016-001, PDF p. 97).</em> The Town had
+no formal monthly, quarterly or year-end closing procedures to make sure
+accounts were reconciled and balanced. It had trouble getting accurate, timely
+reports out of its accounting system. Several funds other than the General
+Fund were not properly maintained in the ledger and had to be compiled by
+hand. A significant number of adjusting entries, some of them material, were
+needed to produce the statements.</li>
+<li><em>Segregation of duties, material weakness (2016-002, PDF p. 98).</em> Duties in
+the finance department were not well separated and procedures were not written
+down. Reviews that were supposed to compensate either did not happen or were
+not documented. Several cash accounts were run outside the finance office with
+no records sent to it. Some payroll charges lacked support such as time sheets
+or pay rates. The old manual finding was folded into this one.</li>
+<li><em>Capital assets, material weakness (2016-003, PDF p. 98).</em> No complete list of
+the Town’s capital assets and no system to track additions and disposals.</li>
+<li><em>Budget procedures, significant deficiency (2016-004, PDF p. 99).</em> Budget
+results were not being reviewed against the budget, transfers between line
+items were not always properly requested of the Board of Finance, approved
+transfers were not always entered in the ledger, and there was no formal
+purchase order policy. As a result some departments spent beyond their
+original appropriations before the Board of Finance had authorized it.</li>
+</ul>
+<p><strong>The Town’s response,</strong> printed in the audit and the same for each finding: it
+intended to act, it was in the process of replacing its Treasurer, and it had
+hired a consultant to help carry out the auditor’s recommendations.</p>
+<p><strong>Earlier findings.</strong> The grant balance, tax abatement and temporary treasurer
+findings from 2015 were reported as resolved (PDF p. 100).</p>
+<p><strong>Management letter: 1 recommendation, Town.</strong> A two-page letter at the back of
+the audit file (PDF pp. 101–103) recommends that the Town review its list of
+funds. Under an accounting standard in effect since fiscal 2011 (GASB Statement
+No. 54), several of them might no longer qualify as separate funds and might
+need to be combined or closed.</p>
+<p><strong>School:</strong> no findings.</p>
+<h3 id="fy-2017">FY 2017 <span class="conf-mark">✓</span> <em>Confirmed from the audit report and corrective action plan</em><a class="header-anchor" href="#fy-2017" aria-label="Link to this section">¶</a></h3>
+<p>Sources: <a href="/links/709">FY 2017 audit</a>, dated June 29, 2018, and the <a href="/links/762">FY 2017
+corrective action plan</a>, dated September 13, 2018.</p>
+<p><strong>The opinion.</strong> Unmodified.</p>
+<p><strong>Town: 2 material weaknesses and 2 significant deficiencies.</strong></p>
+<ul>
+<li><em>Financial reporting, material weakness (2017-001, PDF p. 98).</em> Repeated. The
+recommendation became more specific: overhaul the accounting system, and stop
+recording the income and spending of the smaller funds as adjustments to
+balance sheet accounts inside the General Fund. Set up real, separate funds.</li>
+<li><em>Segregation of duties, material weakness (2017-002, PDF p. 99).</em> Repeated.</li>
+<li><em>Bank reconciliation, significant deficiency (2017-003, PDF p. 99).</em> New. The
+monthly reconciliations of the General Fund’s main checking account were not
+complete, and unexplained differences between the ledger and the bank remained
+at year end.</li>
+<li><em>Budget procedures, significant deficiency (2017-004, PDF p. 100).</em> Repeated
+in narrower form: no review of budget against actual, no process to make sure
+approved transfers reached the ledger, no formal purchase order policy.</li>
+</ul>
+<p>The capital assets finding was no longer considered a material weakness (PDF p.
+101).</p>
+<p><strong>Corrective action plan.</strong> The Town agreed with all four findings. It said:</p>
+<ul>
+<li>The Treasurer would review all revenue postings and journal entries before
+they were posted, and trial balances would be reviewed during the year. An
+analysis would decide which funds needed to be set up separately. A full
+overhaul of the accounting system was targeted for fiscal 2020.</li>
+<li>Departments would initial invoices to approve them, the Treasurer would check
+the account and available funds, and the Town Administrator would sign off
+before payment. The Town Clerk’s transactions would be centralized by the
+start of fiscal 2020. Taking over the Library’s account was deferred until
+staffing in the Treasurer’s office stabilized. Time cards and pay rates would
+be reviewed and documented.</li>
+<li>Work was under way to bring the General Fund cash account into balance with
+the bank through fiscal 2018, with monthly reconciliations and a documented
+supervisor’s review going forward.</li>
+<li>On purchase orders, the plan said policies existed but were “cumbersome and
+not well understood by most employees,” so adherence was poor. Departments
+would be given reports to track their own spending, and a newly hired
+Treasurer would take over budget oversight in fiscal 2019.</li>
+</ul>
+<p><strong>School:</strong> no findings.</p>
+<h3 id="fy-2018">FY 2018 <span class="conf-mark">✓</span> <em>Confirmed from the audit report and corrective action plan</em><a class="header-anchor" href="#fy-2018" aria-label="Link to this section">¶</a></h3>
+<p>Sources: <a href="/links/710">FY 2018 audit</a>, dated June 26, 2019, and the <a href="/links/763">FY 2018
+corrective action plan</a>, dated August 8, 2019.</p>
+<p><strong>The opinion.</strong> Unmodified.</p>
+<p><strong>Town: 3 significant deficiencies.</strong> No material weaknesses, for the first time
+since fiscal 2013.</p>
+<ul>
+<li><em>Fund set-up (2018-001, PDF p. 105).</em> The financial reporting finding, lowered
+from a material weakness and narrowed to one point: most funds other than the
+General Fund existed only as balance sheet accounts inside the General Fund,
+so a trial balance for each fund could not be produced without reconciling by
+hand.</li>
+<li><em>Segregation of duties (2018-002, PDF p. 106).</em> Also lowered from a material
+weakness, and narrowed to the cash accounts run outside the finance office.</li>
+<li><em>Bank reconciliation (2018-003, PDF p. 107).</em> Repeated. Reconciliations were
+late and an unexplained difference remained in the General Fund’s main
+checking account. The auditor recommended completing each month’s
+reconciliation within 60 days, with a documented review.</li>
+</ul>
+<p>The budget procedures finding was no longer considered a significant deficiency
+(PDF p. 107).</p>
+<p><strong>Corrective action plan.</strong> The Town agreed with all three. New accounting
+software would be put in during fiscal 2020, and separate funds would be set up
+as part of the conversion. The Town Clerk’s transactions had been moved into the
+finance office and the Clerk’s bank accounts closed. The Library’s account would
+be reviewed in fiscal 2020. Cash for fiscal 2018 and 2019 had been reconciled to
+the bank, though late and without management review, and the postings behind the
+unexplained difference had been found and corrected. Monthly reconciliations
+with a documented review would begin in fiscal 2020.</p>
+<p><strong>School:</strong> no findings.</p>
+<h3 id="fy-2019">FY 2019 <span class="conf-mark">✓</span> <em>Confirmed from the audit report and corrective action plan</em><a class="header-anchor" href="#fy-2019" aria-label="Link to this section">¶</a></h3>
+<p>Sources: <a href="/links/711">FY 2019 audit</a>, dated April 28, 2020, and the <a href="/links/764">FY 2019
+corrective action plan</a>, dated July 27, 2020.</p>
+<p><strong>The opinion.</strong> Unmodified.</p>
+<p><strong>Town: 1 significant deficiency.</strong></p>
+<ul>
+<li><em>Fund set-up (2019-001, PDF p. 106).</em> Repeated.</li>
+</ul>
+<p>The segregation of duties and bank reconciliation findings were no longer
+considered significant deficiencies (PDF p. 107).</p>
+<p><strong>Corrective action plan.</strong> The Town agreed. Some inactive accounts had been or
+would be closed, and the analysis of which funds to convert was continuing. The
+new accounting software planned for fiscal 2020 had been delayed. The conversion
+was now expected in the first half of fiscal 2021.</p>
+<p><strong>School:</strong> no findings.</p>
+<p class="section-label before-part">The 2020s</p>
+<h2 id="part-2-the-2020s">Part 2 — The 2020s<a class="header-anchor" href="#part-2-the-2020s" aria-label="Link to this section">¶</a></h2>
+<p>Mahoney Sabol was the auditor throughout. From fiscal 2021 on, the filed audit
+opens with an OPM questionnaire that the audit firm completes, which records
+among other things whether a separate management letter was issued.</p>
+<h3 id="findings-by-year-fy-2020-fy-2025">Findings by year, FY 2020 – FY 2025 <span class="conf-mark">✓</span> <em>Confirmed from the audit reports</em><a class="header-anchor" href="#findings-by-year-fy-2020-fy-2025" aria-label="Link to this section">¶</a></h3>
+<table>
+<thead>
+<tr>
+<th>Fiscal year</th>
+<th>Audit dated</th>
+<th>Opinion</th>
+<th>Town</th>
+<th>School</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="/links/712">FY 2020</a></td>
+<td>Jun 11, 2021</td>
+<td>Unmodified</td>
+<td>3 SD</td>
+<td>none</td>
+</tr>
+<tr>
+<td><a href="/links/713">FY 2021</a></td>
+<td>Jul 29, 2022</td>
+<td>Unmodified</td>
+<td>4 MW, 2 SD</td>
+<td>none</td>
+</tr>
+<tr>
+<td><a href="/links/714">FY 2022</a></td>
+<td>Jun 30, 2023</td>
+<td>Unmodified</td>
+<td>1 MW, 2 SD</td>
+<td>none</td>
+</tr>
+<tr>
+<td><a href="/links/715">FY 2023</a></td>
+<td>Mar 28, 2024</td>
+<td>Unmodified</td>
+<td>1 MW†</td>
+<td>3 MW†</td>
+</tr>
+<tr>
+<td><a href="/links/716">FY 2024</a></td>
+<td>May 23, 2025</td>
+<td>Unmodified</td>
+<td>1 MW, 1 NC</td>
+<td>1 SD</td>
+</tr>
+<tr>
+<td><a href="/links/717">FY 2025</a></td>
+<td>Apr 22, 2026</td>
+<td>Unmodified</td>
+<td>1 MW</td>
+<td>none</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p><strong>Notes:</strong> MW = material weakness. SD = significant deficiency. NC =
+noncompliance finding. “Audit dated” is the date on the independent auditor’s
+report. Town and School are this report’s classification. † One fiscal 2023
+material weakness (2023-003) is addressed to both sides and is counted in both
+columns; that audit has three findings in all.</p>
+</blockquote>
+<h3 id="management-letters-and-corrective-action-plans-fy-2020-fy-2025">Management letters and corrective action plans, FY 2020 – FY 2025 <span class="conf-mark">✓</span> <em>Confirmed from the documents</em><a class="header-anchor" href="#management-letters-and-corrective-action-plans-fy-2020-fy-2025" aria-label="Link to this section">¶</a></h3>
+<table>
+<thead>
+<tr>
+<th>Fiscal year</th>
+<th>Management letter</th>
+<th class="num">Town</th>
+<th class="num">School</th>
+<th>Corrective action plan</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>FY 2020</td>
+<td>none on file</td>
+<td class="num">0</td>
+<td class="num">0</td>
+<td><a href="/links/765">Apr 27, 2022</a></td>
+</tr>
+<tr>
+<td>FY 2021</td>
+<td>none on file</td>
+<td class="num">0</td>
+<td class="num">0</td>
+<td><a href="/links/766">Sep 15, 2022</a></td>
+</tr>
+<tr>
+<td>FY 2022</td>
+<td>none on file</td>
+<td class="num">0</td>
+<td class="num">0</td>
+<td>none on file</td>
+</tr>
+<tr>
+<td>FY 2023</td>
+<td><a href="/links/782">Mar 28, 2024</a></td>
+<td class="num">6†</td>
+<td class="num">2†</td>
+<td><a href="/links/767">Apr 15, 2024</a></td>
+</tr>
+<tr>
+<td>FY 2024</td>
+<td><a href="/links/783">May 23, 2025</a></td>
+<td class="num">3†</td>
+<td class="num">1†</td>
+<td><a href="/links/768">Jan 6, 2026</a></td>
+</tr>
+<tr>
+<td>FY 2025</td>
+<td><a href="/links/784">Apr 22, 2026</a></td>
+<td class="num">5†</td>
+<td class="num">2†</td>
+<td><a href="/links/769">May 6, 2026</a></td>
+</tr>
+</tbody></table>
+<blockquote>
+<p><strong>Notes:</strong> The Town and School columns count the recommendations in each
+management letter. † One recommendation in each letter is addressed to both
+sides and is counted in both columns, so the three letters hold 7, 3 and 6
+distinct recommendations. The dates are those printed on the documents. For
+fiscal 2021 and 2022 the audit firm answered “no” on the OPM questionnaire to
+whether a separate management letter was issued (FY 2021 audit, PDF p. 2; FY
+2022 audit, PDF p. 2). The fiscal 2020 audit file has no questionnaire.</p>
+</blockquote>
+<h3 id="fy-2020">FY 2020 <span class="conf-mark">✓</span> <em>Confirmed from the audit report and corrective action plan</em><a class="header-anchor" href="#fy-2020" aria-label="Link to this section">¶</a></h3>
+<p>Sources: <a href="/links/712">FY 2020 audit</a>, dated June 11, 2021, and the <a href="/links/765">FY 2020
+corrective action plan</a>, dated April 27, 2022.</p>
+<p><strong>The opinion.</strong> Unmodified.</p>
+<p><strong>Town: 3 significant deficiencies.</strong></p>
+<ul>
+<li><em>Fund set-up (2020-001, PDF p. 104).</em> Repeated from 2018 and 2019.</li>
+<li><em>A fraudulent electronic payment (2020-002, PDF p. 105).</em> In May 2020 a
+payment meant for a vendor was sent by electronic transfer (ACH) to a
+fraudulent bank account, and Town funds were lost. The finding does not give
+the amount. The auditor recommended verifying a vendor’s bank details
+independently, for example by a voided check and a call to the vendor, before
+paying. Town officials agreed and said added controls were in place.</li>
+<li><em>A payroll error (2020-003, PDF p. 105).</em> An employee was paid at the wrong
+rate during the year and was overpaid. The auditor recommended a signed pay
+rate form in each employee’s file and a periodic documented check of pay rates
+against those files. Town officials agreed, said added controls were in place,
+and reported that the employee had repaid the overpayment.</li>
+</ul>
+<p><strong>Corrective action plan.</strong> The plan restates the three findings and the Town’s
+agreement. On the fund set-up it repeats the fiscal 2019 plan: analysis was
+continuing, and the new accounting software had been delayed to the first half
+of fiscal 2021. It is signed by the Town Administrator and the Finance Director.</p>
+<p><strong>School:</strong> no findings.</p>
+<h3 id="fy-2021">FY 2021 <span class="conf-mark">✓</span> <em>Confirmed from the audit report and corrective action plan</em><a class="header-anchor" href="#fy-2021" aria-label="Link to this section">¶</a></h3>
+<p>Sources: <a href="/links/713">FY 2021 audit</a>, dated July 29, 2022, and the <a href="/links/766">FY 2021
+corrective action plan</a>, dated September 15, 2022.</p>
+<p><strong>The opinion.</strong> Unmodified. The auditor’s report draws attention to two
+restatements of earlier figures (PDF p. 9). One followed a new accounting
+standard. The other corrected an error: the Town’s capital assets were restated
+upward by $481,540 to include Town-owned fire trucks and equipment (PDF p. 30).</p>
+<p><strong>Town: 4 material weaknesses and 2 significant deficiencies.</strong></p>
+<ul>
+<li><em>Bank reconciliation, material weakness (2021-001, PDF p. 104).</em> The June 30,
+2021 reconciliation of the General Fund’s main checking account was incomplete
+and did not agree with the ledger. Errors were found and corrected during the
+audit, and an unexplained difference remained.</li>
+<li><em>Year-end closing, material weakness (2021-002, PDF p. 105).</em> The Town had no
+controls to make sure certain balance sheet accounts, and the amounts funds
+owe one another, were accurate. The auditors recorded corrections to make
+opening balances agree with the prior year’s statements, to reconcile balances
+between funds, to record year-end amounts owed and due, and to record taxes
+receivable.</li>
+<li><em>Fire apparatus, material weakness (2021-003, PDF p. 106).</em> The Town pays for
+much of the Andover Volunteer Fire Department’s equipment and had historically
+recorded those purchases as one-year expenses. The auditors determined that
+the Town owns, insures and maintains the trucks and equipment, so they belong
+on the Town’s list of capital assets. The auditor recommended a written
+agreement with the department covering ownership, upkeep and use.</li>
+<li><em>Bringing the school’s books into the Town’s, material weakness (2021-004, PDF
+p. 106).</em> The Town’s ledger and the School District’s ledger are separate
+systems. Each year the School District’s activity has to be entered into the
+Town’s ledger by hand. Those entries were incomplete, the two sets of books
+did not agree, and the auditors had to record the corrections. The auditor
+placed the cause in the Town’s controls over recording school activity, and
+recommended either integrating the two ledgers or reconciling them
+periodically.</li>
+<li><em>Fund set-up, significant deficiency (2021-005, PDF p. 107).</em> Repeated.</li>
+<li><em>A missed grant report, significant deficiency (2021-006, PDF p. 107).</em> Towns
+receiving Local Capital Improvement Program money must file a form with OPM
+within 90 days of year end. The finding says the Town learned of the
+requirement only during the audit. As printed, its condition paragraph says
+the Town “did make the required submission,” which does not fit the rest of
+the finding. The corrective action plan says the form has since been filed. No
+costs were questioned.</li>
+</ul>
+<p>The fraudulent payment and payroll findings from 2020 were no longer findings
+(PDF p. 108).</p>
+<p><strong>Corrective action plan.</strong> The Town concurred with all six findings and named
+the Town Administrator as the contact for each. It promised a bank
+reconciliation process by December 31, 2022; written year-end closing procedures
+by January 30, 2023; a capital asset inventory procedure and a written
+arrangement with the fire department by December 31, 2022; periodic
+reconciliation with the school ledger by February 1, 2023; a financial
+consultant to plan an overhaul of the accounting system by December 31, 2022;
+and a grant management process by January 30, 2023.</p>
+<p><strong>School:</strong> no findings.</p>
+<h3 id="fy-2022">FY 2022 <span class="conf-mark">✓</span> <em>Confirmed from the audit report</em><a class="header-anchor" href="#fy-2022" aria-label="Link to this section">¶</a></h3>
+<p>Source: <a href="/links/714">FY 2022 audit</a>, dated June 30, 2023. OPM holds no
+corrective action plan for this year, and the audit firm reported that it issued
+no management letter.</p>
+<p><strong>The opinion.</strong> Unmodified. The statements include one restatement: the Town’s
+opening cash balance was reduced by $163,550 to correct an error (Note 13, PDF
+p. 58).</p>
+<p><strong>Town: 1 material weakness and 2 significant deficiencies.</strong></p>
+<ul>
+<li><em>Bank reconciliation, material weakness (2022-001, PDF p. 104).</em> Repeated. The
+June 30, 2022 reconciliation was again incomplete. The finding adds that an
+unexplained difference carried from earlier years was written off and reported
+as a restatement.</li>
+<li><em>Year-end closing, significant deficiency (2022-002, PDF p. 105).</em> Lowered
+from a material weakness. The list of corrections was shorter than in 2021,
+and the recommendation was to expand the closing procedures the Town now had.</li>
+<li><em>Bringing the school’s books into the Town’s, significant deficiency
+(2022-003, PDF p. 106).</em> Lowered from a material weakness. This year the gap
+was in the year-end entries. The auditor recommended that the Town and the
+School District develop a formal reconciliation process together.</li>
+</ul>
+<p>The fire apparatus, fund set-up and grant report findings were no longer
+findings (PDF p. 106). The fund set-up finding had appeared in some form in
+every audit from fiscal 2016 through 2021.</p>
+<p><strong>The Town’s response,</strong> printed in the audit: management agreed with each
+finding and intended to take corrective action.</p>
+<p><strong>School:</strong> no findings.</p>
+<h3 id="fy-2023">FY 2023 <span class="conf-mark">✓</span> <em>Confirmed from the audit report, management letter and corrective action plan</em><a class="header-anchor" href="#fy-2023" aria-label="Link to this section">¶</a></h3>
+<p>Sources: <a href="/links/715">FY 2023 audit</a> and <a href="/links/782">management letter</a>, both
+dated March 28, 2024, and the <a href="/links/767">FY 2023 corrective action plan</a>,
+dated April 15, 2024.</p>
+<p><strong>The opinion.</strong> Unmodified.</p>
+<p><strong>Town: 1 material weakness,</strong> shared with the School District.</p>
+<ul>
+<li><em>Bringing the school’s books into the Town’s (2023-003, PDF p. 108).</em> Raised
+back to a material weakness and marked as a repeat. The year-end entries
+recording the School District’s balances in the Town’s ledger were incomplete.
+This year the auditor gave the cause as year-end information not being
+provided by the School District to the Town, and recommended a formal
+reconciliation process with timely information to the Town Treasurer. Because
+the auditor placed the cause with the School District this year, and the
+School District answered for the finding in the corrective action plan, it is
+listed under both headings.</li>
+</ul>
+<p>The Town’s bank reconciliation and year-end closing findings from 2022 were no
+longer considered a material weakness or a significant deficiency (PDF p. 109).</p>
+<p><strong>School: 3 material weaknesses,</strong> one of them shared with the Town. The first
+two are the first findings in the series about the School District’s own books,
+apart from the 2012 questioned costs. The audit marks those two as not repeated
+from an earlier year.</p>
+<ul>
+<li><em>Keeping the school ledger (2023-001, PDF p. 106).</em> The School District’s
+accounting system had not been properly closed out in earlier years, which
+left its trial balances out of balance. Detailed revenue and spending reports
+did not agree with the ledger’s control totals. Entries moving costs between
+the operating budget and grants, and recording some reimbursements, had not
+been made correctly. Material corrections were needed. The auditor gave the
+cause as “lack of knowledge of the accounting system” and ineffective
+controls, and recommended training and monthly reconciliations.</li>
+<li><em>School bank and interfund reconciliations (2023-002, PDF p. 107).</em> The School
+District’s reconciliations of its bank accounts, and of amounts owed between
+funds, were incomplete and did not agree with its ledger. Material corrections
+were needed. The auditor recommended monthly reconciliations reviewed by
+someone with financial expertise, and suggested a consultant for training.</li>
+<li><em>Bringing the school’s books into the Town’s (2023-003).</em> The shared finding
+described under Town. It is one finding, counted under both.</li>
+</ul>
+<p><strong>Management letter: 7 recommendations,</strong> one of them shared.</p>
+<ul>
+<li><em>Town, 6.</em> Five are for the Town alone. Identify capital assets across all
+funds and update the records promptly. Reconcile a number of accrued liability
+accounts to their supporting documents. Keep records where they can be found:
+the Tax Collector could not locate the 2021 grand rate books and the
+Treasurer’s office could not locate the paperwork for one tested payment,
+though adequate documentation was provided later. Consider a purchase order
+system, because the Town had no preventative controls for keeping departments
+within their budgets. Make a plan to eliminate deficits in three small funds:
+Equipment Reserve ($15,491), Transfer Station Repair Shed ($7,617) and
+Historic Preservation ($641). The sixth is shared: the Town and the School
+District each require competitive quotes or bids above set amounts, and the
+auditor recommended that each use a standard form documenting that its policy
+was followed.</li>
+<li><em>School, 2.</em> Spending the School District reported in the State’s grant system
+(eGrants) differed from its own accounting records in a number of places. The
+State’s records were later revised. The auditor recommended a detailed
+reconciliation of the two. The second is the shared purchasing documentation
+recommendation described under Town.</li>
+</ul>
+<p><strong>Corrective action plan.</strong> All three replies are given on behalf of the School
+District, with the Superintendent as contact. The plan is signed by the Town
+Administrator.</p>
+<ul>
+<li>On the school ledger, the plan says the problems arose because the Business
+Manager was new and had no prior experience with the accounting system, that
+the Business Manager’s understanding had improved through the audit and with
+help from the software vendor, that the system had been properly closed
+through fiscal 2023, and that further training would be provided. Target: June
+30, 2024.</li>
+<li>On reconciliations, the School District said it had done bank reconciliations
+outside the accounting system, had begun using the system’s own feature, had
+begun monthly reconciliations between funds, and was considering a consultant.
+Target: June 30, 2024.</li>
+<li>On the Town and school ledgers, the School District said it would give the
+Town Treasurer monthly check registers, bank statements, grant transfers and
+account reconciliations within 45 days of each month’s end, and year-end
+reports by September 1. Target: September 1, 2024. The plan labels this reply
+“2022-003,” the number the finding carried the year before.</li>
+</ul>
+<p>Like the other plans, it answers the formal findings only and does not address
+the management letter.</p>
+<h3 id="fy-2024">FY 2024 <span class="conf-mark">✓</span> <em>Confirmed from the audit report, management letter and corrective action plan</em><a class="header-anchor" href="#fy-2024" aria-label="Link to this section">¶</a></h3>
+<p>Sources: <a href="/links/716">FY 2024 audit</a> and <a href="/links/783">management letter</a>, both
+dated May 23, 2025, and the <a href="/links/768">FY 2024 corrective action plan</a>, dated
+January 6, 2026.</p>
+<p><strong>The opinion.</strong> Unmodified.</p>
+<p><strong>Town: 1 material weakness and 1 noncompliance finding.</strong></p>
+<ul>
+<li><em>Bringing the school’s books into the Town’s, material weakness (2024-001, PDF
+p. 105).</em> Repeated. The Town’s year-end entries recording the School
+District’s balances were incomplete, and material corrections were proposed.
+The recommendation changed. Instead of reconciling two full copies, the Town
+should stop recording balances and activity that the School District already
+accounts for, and record only the direct dealings between the two, such as
+appropriations, transfers, reimbursements and shared costs. The School
+District should keep sending the Town monthly financial reports.</li>
+<li><em>A late federal report, noncompliance (2024-003, PDF p. 107).</em> The Town did
+not file, on time or accurately, the annual compliance report required for its
+federal pandemic recovery money (Coronavirus State and Local Fiscal Recovery
+Funds). The cause given was oversight. The auditor’s opinion on the Town’s
+compliance with the program was not modified on account of it (PDF p. 101).</li>
+</ul>
+<p><strong>School: 1 significant deficiency.</strong></p>
+<ul>
+<li><em>School bank and interfund reconciliations (2024-002, PDF p. 106).</em> Repeated,
+lowered from a material weakness. The reconciliations were still incomplete
+and corrections were proposed, no longer described as material.</li>
+</ul>
+<p>The school ledger finding from 2023 was no longer considered a material weakness
+(PDF p. 107).</p>
+<p><strong>Management letter: 3 recommendations,</strong> one of them shared.</p>
+<ul>
+<li><em>Town, 3.</em> Reconcile the accrued liability accounts (carried forward from
+2023). Plan to eliminate deficits, now in four funds: Equipment Reserve
+($64,152), Building Maintenance Reserve ($13,764), Transfer Station Repair
+Shed ($7,617) and Historic Preservation ($431). The third is the shared
+purchasing documentation form, carried forward from 2023.</li>
+<li><em>School, 1.</em> The shared purchasing documentation form.</li>
+</ul>
+<p>Four of the 2023 recommendations do not appear in this letter: the eGrants
+reconciliation, capital asset identification, records retention and budgetary
+compliance. The letter does not say why.</p>
+<p><strong>Corrective action plan.</strong> Signed by the First Selectman.</p>
+<ul>
+<li><em>Town and school ledgers.</em> Town management concurred and adopted the auditor’s
+approach: the Town will stop recording what the School District already
+records, will reconcile amounts between the two monthly, and will reconcile
+General Fund spending to the School District’s system once a year. Contact:
+the Town Treasurer. Target: June 30, 2026.</li>
+<li><em>School reconciliations.</em> School District management concurred and described
+the same steps as the year before, adding that it was considering a financial
+consultant to support and train the Business Manager. Contact: the
+Superintendent. Target: June 30, 2026.</li>
+<li><em>Federal report.</em> Town management concurred. Notices from the U.S. Treasury
+had been going to the email addresses of a former Treasurer and Assistant
+Treasurer, which the Town could no longer access, so the filing notices went
+unseen. The Town has set up a Treasurer’s email account that passes to whoever
+holds the office.</li>
+</ul>
+<h3 id="fy-2025">FY 2025 <span class="conf-mark">✓</span> <em>Confirmed from the audit report, management letter and corrective action plan</em><a class="header-anchor" href="#fy-2025" aria-label="Link to this section">¶</a></h3>
+<p>Sources: <a href="/links/717">FY 2025 audit</a> and <a href="/links/784">management letter</a>, both
+dated April 22, 2026, and the <a href="/links/769">FY 2025 corrective action plan</a>,
+dated May 6, 2026.</p>
+<p><strong>The opinion.</strong> Unmodified.</p>
+<p><strong>Town: 1 material weakness.</strong></p>
+<ul>
+<li><em>Bringing the school’s books into the Town’s (2025-001, PDF p. 105).</em>
+Repeated, in the same words as 2024, with the same recommendation. This is the
+fifth consecutive audit to report it.</li>
+</ul>
+<p>The federal reporting finding was not reported this year (PDF p. 106).</p>
+<p><strong>School:</strong> no findings in the audit. The school reconciliation finding was no
+longer reported as a significant deficiency (PDF p. 106).</p>
+<p><strong>Management letter: 6 recommendations,</strong> one of them shared.</p>
+<ul>
+<li><em>Town, 5.</em> Set formal procedures for shared and position-based email accounts
+and system logins, after delays in giving new employees access. Plan to
+eliminate deficits in two funds: Transfer Station Repair Shed ($7,617) and
+Historic Preservation ($430). Require a documented review and approval of the
+monthly bank reconciliations. Put a manual purchase order process in place:
+the letter notes that the Town uses QuickBooks, which does not support a full
+purchase order system, and suggests pre-numbered purchase orders tracked
+centrally so that available budget is checked before money is committed. The
+letter labels the third and fourth of these “Town.” The first two carry no
+label and are classed as Town here because their text refers to the Town and
+the funds are Town funds. The fifth is the shared purchasing documentation
+form, carried forward for a third year.</li>
+<li><em>School, 2.</em> The School District records grant revenue when the cash arrives
+rather than when it is earned, so year-end amounts owed to it are not always
+complete. The auditor recommended year-end procedures to record them. The
+second is the shared purchasing documentation form.</li>
+</ul>
+<p><strong>Corrective action plan.</strong> Town management concurred with the one finding and
+repeated the fiscal 2024 commitments in the same words. Contact: the Town
+Administrator. Target: June 30, 2026.</p>
+<p class="section-label">At a glance</p>
+<h2 id="summary-table">Summary table<a class="header-anchor" href="#summary-table" aria-label="Link to this section">¶</a></h2>
+<table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Answer</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>How many audits reported a formal finding?</td>
+<td>All 15, each with at least one significant deficiency or material weakness.</td>
+</tr>
+<tr>
+<td>In how many years was a material weakness reported?</td>
+<td>9 of 15: FY 2014–2017 and FY 2021–2025.</td>
+</tr>
+<tr>
+<td>How many findings in all, repeats included?</td>
+<td>18 MW, 37 SD, 3 questioned costs, 1 noncompliance finding.</td>
+</tr>
+<tr>
+<td>How do they sort?</td>
+<td>Town: 16 MW, 36 SD, 1 QC, 1 NC. School: 3 MW, 1 SD, 2 QC. One MW is in both.</td>
+</tr>
+<tr>
+<td>What opinions were issued?</td>
+<td>Qualified FY 2011–12; adverse in part FY 2013–15; unmodified FY 2016–25.</td>
+</tr>
+<tr>
+<td>What management letters exist?</td>
+<td>Inside the FY 2016 audit (1 item); separate for FY 2023 (7), 2024 (3), 2025 (6).</td>
+</tr>
+<tr>
+<td>What corrective action plans exist?</td>
+<td>Eight: FY 2017–2021 and FY 2023–2025. Each agrees with every finding.</td>
+</tr>
+<tr>
+<td>What was still open in the FY 2025 audit?</td>
+<td>1 material weakness (Town); 6 letter recommendations, 1 of them shared.</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p><strong>Notes:</strong> MW = material weakness. SD = significant deficiency. QC =
+questioned cost. NC = noncompliance finding. Counts are sums of the per-year
+tables in Parts 1 and 2 and can be reproduced from <code>findings.json</code>. A finding
+repeated in several audits is counted once for each audit, so the totals
+measure how often findings were reported, not how many distinct problems
+existed. The sorting into Town and School is this report’s. One fiscal 2023
+material weakness is listed under both, so the Town and School counts add to
+19 material weaknesses against 18 distinct findings.</p>
+</blockquote>
+<p class="section-label">Takeaways</p>
+<h2 id="key-observations">Key Observations<a class="header-anchor" href="#key-observations" aria-label="Link to this section">¶</a></h2>
+<p><strong>Through fiscal 2022, every control finding is on the Town side.</strong> The only
+School items in the first twelve audits are two questioned costs in fiscal 2012,
+together $2,554 ($1,370 plus $1,184), which the State did not ask to have
+returned.</p>
+<p><strong>The Town side has a finding in every one of the fifteen audits.</strong> Each reports
+at least one significant deficiency or material weakness in the Town’s
+accounting. The subjects recurred: written procedures, separation of duties,
+capital asset records, bank reconciliation, the way funds were set up in the
+ledger, and budget control. Since fiscal 2023 the only one left is the finding
+on bringing the School District’s figures into the Town’s books.</p>
+<p><strong>School findings appear in fiscal 2023 and are gone from the audit by fiscal
+2025.</strong> Three material weaknesses in fiscal 2023, one of them shared with the
+Town; one significant deficiency in fiscal 2024; none in fiscal 2025. The fiscal
+2025 management letter still carries two School recommendations, one of them
+shared.</p>
+<p><strong>One finding has outlasted the others.</strong> The job of bringing the School
+District’s figures into the Town’s books has been a finding in five consecutive
+audits: a material weakness in fiscal 2021, a significant deficiency in 2022,
+and a material weakness in 2023, 2024 and 2025. The auditor’s account of the
+cause and the remedy changed over those years, as described in Part 2.</p>
+<p><strong>The modified opinions all concerned one matter.</strong> The qualified and adverse
+opinions of fiscal 2011 through 2015 were about the fire department being left
+out of the statements. Opinions have been unmodified since fiscal 2016, which is
+also the year the audit reported three material weaknesses.</p>
+<p><strong>No response disputes a finding.</strong> All eight corrective action plans agree with
+every finding they answer. The nearest things to disagreement are in the replies
+printed in the earlier audits: the fiscal 2012 replies on the questioned costs,
+which asked that the school charges be allowed to stand and attributed the pump
+charge to a mislabeled invoice, and the reply on the tax abatement, first given
+in fiscal 2013, that the Town believed its agreement adequate and would look
+into amending it.</p>
+<p class="section-label">Caveats</p>
+<h2 id="what-this-report-does-not-show">What this report does not show<a class="header-anchor" href="#what-this-report-does-not-show" aria-label="Link to this section">¶</a></h2>
+<ul>
+<li><p><strong>Why any of this happened, or who was responsible.</strong> The causes given above
+are the ones the auditors wrote down, usually in a sentence. This report does
+not test them.</p>
+</li>
+<li><p><strong>Whether a correction worked.</strong> The only evidence used is what a later audit
+says about an earlier finding. A finding that is “no longer considered” a
+deficiency has not necessarily been fixed in every respect, and the audits
+rarely explain why a finding was dropped.</p>
+</li>
+<li><p><strong>Everything that was wrong.</strong> Each audit says its review of internal control
+was limited and was not designed to identify every deficiency. An audit with
+few findings is not a certification that controls were sound.</p>
+</li>
+<li><p><strong>How Andover compares.</strong> Nothing here says whether these findings are common
+or unusual for a Connecticut town of this size.</p>
+</li>
+<li><p><strong>A fair count of distinct problems.</strong> Findings merge, split and get renamed
+from year to year, and the change of audit firm in fiscal 2016 changed how
+they were written up. The 2016 segregation of duties finding absorbed the old
+manual finding, for example. Totals count reports of findings, not problems.</p>
+</li>
+<li><p><strong>An official Town or School label.</strong> The auditors do not classify findings
+this way, and some calls are judgment calls. The ledger finding is classed as
+Town because the entries at issue are made in the Town’s ledger. The auditor
+gave its cause as the Town’s controls in fiscal 2021 and 2022, and as a lack
+of reconciliation controls, without naming either side, in the fiscal 2024 and
+2025 audits. In fiscal 2023 the auditor gave the cause as information not
+provided by
+the School District, and that year’s finding is listed under both.</p>
+</li>
+<li><p><strong>Management letters before fiscal 2023, except 2016.</strong> The audit firm said
+none was issued for fiscal 2021 and 2022. For the other years the documents
+are silent, and this report cannot say whether letters existed.</p>
+</li>
+<li><p><strong>Corrective action plans before fiscal 2017, or for fiscal 2022.</strong> OPM’s
+system holds none. Whether plans were prepared and not filed there is not
+known.</p>
+</li>
+<li><p><strong>Dollar amounts the documents leave out.</strong> The fiscal 2020 audit does not say
+how much was lost to the fraudulent payment or how much the employee was
+overpaid.</p>
+</li>
+<li><p><strong>Timeliness.</strong> The dates on the audits are reported without assessing whether
+any audit was filed late.</p>
+</li>
+<li><p><strong>Regional School District No. 8.</strong> RHAM is audited separately.</p>
+</li>
+<li><p><strong>Scanned text, perfectly.</strong> Five corrective action plans are images. Their
+dates, finding numbers and the passages summarized here were checked against
+the page images, but they were not transcribed word for word.</p>
+</li>
+</ul>
+<p class="section-label">Documentation</p>
+<h2 id="sources">Sources<a class="header-anchor" href="#sources" aria-label="Link to this section">¶</a></h2>
+<p>All of the documents below are the files served by OPM’s Electronic Audit
+Reporting System, hosted unchanged. The collection pages explain how to retrieve
+the originals.</p>
+<p><strong>Audit reports</strong> (<a href="/links/702">collection</a>)</p>
+<ul>
+<li><a href="/links/703">Audit, fiscal year ended June 30, 2011</a></li>
+<li><a href="/links/704">Audit, fiscal year ended June 30, 2012</a></li>
+<li><a href="/links/705">Audit, fiscal year ended June 30, 2013</a></li>
+<li><a href="/links/706">Audit, fiscal year ended June 30, 2014</a></li>
+<li><a href="/links/707">Audit, fiscal year ended June 30, 2015</a></li>
+<li><a href="/links/708">Audit, fiscal year ended June 30, 2016</a></li>
+<li><a href="/links/709">Audit, fiscal year ended June 30, 2017</a></li>
+<li><a href="/links/710">Audit, fiscal year ended June 30, 2018</a></li>
+<li><a href="/links/711">Audit, fiscal year ended June 30, 2019</a></li>
+<li><a href="/links/712">Audit, fiscal year ended June 30, 2020</a></li>
+<li><a href="/links/713">Audit, fiscal year ended June 30, 2021</a></li>
+<li><a href="/links/714">Audit, fiscal year ended June 30, 2022</a></li>
+<li><a href="/links/715">Audit, fiscal year ended June 30, 2023</a></li>
+<li><a href="/links/716">Audit, fiscal year ended June 30, 2024</a></li>
+<li><a href="/links/717">Audit, fiscal year ended June 30, 2025</a></li>
+</ul>
+<p><strong>Corrective action plans</strong> (<a href="/links/761">collection</a>)</p>
+<ul>
+<li><a href="/links/762">Fiscal 2017, dated September 13, 2018</a></li>
+<li><a href="/links/763">Fiscal 2018, dated August 8, 2019</a></li>
+<li><a href="/links/764">Fiscal 2019, dated July 27, 2020</a></li>
+<li><a href="/links/765">Fiscal 2020, dated April 27, 2022</a> (scanned)</li>
+<li><a href="/links/766">Fiscal 2021, dated September 15, 2022</a> (scanned)</li>
+<li><a href="/links/767">Fiscal 2023, dated April 15, 2024</a> (scanned)</li>
+<li><a href="/links/768">Fiscal 2024, dated January 6, 2026</a> (scanned)</li>
+<li><a href="/links/769">Fiscal 2025, dated May 6, 2026</a> (scanned)</li>
+</ul>
+<p><strong>Management letters</strong> (<a href="/links/781">collection</a>)</p>
+<ul>
+<li><a href="/links/708">Fiscal 2016, dated October 16, 2017</a>, inside the audit file at
+PDF pp. 101–103</li>
+<li><a href="/links/782">Fiscal 2023, dated March 28, 2024</a></li>
+<li><a href="/links/783">Fiscal 2024, dated May 23, 2025</a></li>
+<li><a href="/links/784">Fiscal 2025, dated April 22, 2026</a></li>
+</ul>
+<p><strong>Working data</strong></p>
+<ul>
+<li><code>findings.json</code>: every finding and recommendation counted in this report, with
+fiscal year, identifier, severity, classification and PDF page.</li>
+</ul>
+
+<p class="section-label">Download</p>
+<h2 id="other-formats">Other Formats<a class="header-anchor" href="#other-formats" aria-label="Link to this section">¶</a></h2>
+<p>This report is available in four formats, all located alongside this page:</p>
+
+<div class="format-cards cols-4">
+  <div class="format-card">
+    <div class="format-card-icon">🌐</div>
+    <div class="format-card-title"><a href="./">HTML</a></div>
+    <div class="format-card-desc">Interactive version with formatted tables; best for on-screen reading and sharing.</div>
+  </div>
+  <div class="format-card">
+    <div class="format-card-icon">📄</div>
+    <div class="format-card-title"><a href="audit-findings.md">Markdown</a></div>
+    <div class="format-card-desc">Plain-text version; readable in any editor, ideal for copying into other documents.</div>
+  </div>
+  <div class="format-card">
+    <div class="format-card-icon">📑</div>
+    <div class="format-card-title"><a href="audit-findings.pdf">PDF</a></div>
+    <div class="format-card-desc">Print-ready version with all tables and source citations.</div>
+  </div>
+  <div class="format-card">
+    <div class="format-card-icon">🗃</div>
+    <div class="format-card-title"><a href="findings.json">Data (JSON)</a></div>
+    <div class="format-card-desc">Every finding and recommendation counted in this report, with its year, severity, classification and PDF page.</div>
+  </div>
+</div>
+
+</div>
+<p class="page-note">Compiled December 12, 2026 · Data from the Town of Andover annual audit reports, management letters and corrective action plans filed with the Connecticut Office of Policy and Management.</p>
+<footer class="site-footer">
+<div class="site-footer-inner"><strong>Personal work of Scott Sauyet</strong> <a href="mailto:scott@sauyet.com">scott@sauyet.com</a> · Independent civic reference, not official communication of the Town of Andover, Region 8 (RHAM), or any party or town committee, and not legal advice · Corrections welcome</div>
+</footer>
+<script>
+;(() => {
+  document.addEventListener('click', (e) => {
+    const anchor = e.target.closest('.header-anchor')
+    const id = anchor && anchor.parentElement.id
+    if (!id || !navigator.clipboard?.writeText) return
+    const url = window.location.origin + window.location.pathname + '#' + id
+    navigator.clipboard.writeText(url)
+      .then(() => {
+        anchor.classList.add('copied')
+        setTimeout(() => anchor.classList.remove('copied'), 1400)
+      })
+      .catch(() => {})
+  })
+})()
+</script>
+<script>
+;(() => {
+  const imgs = [...document.querySelectorAll('.container img')]
+  if (!imgs.length) return
+
+  let overlay = null
+
+  const onKey = (e) => e.key === 'Escape' && close()
+
+  const close = () => {
+    if (!overlay) return
+    const gone = overlay
+    overlay = null
+    gone.classList.remove('open')
+    document.removeEventListener('keydown', onKey)
+    setTimeout(() => gone.parentNode && gone.parentNode.removeChild(gone), 200)
+  }
+
+  const open = (src, alt) => {
+    overlay = document.createElement('div')
+    overlay.className = 'lightbox-overlay'
+    const big = document.createElement('img')
+    big.src = src
+    big.alt = alt || ''
+    overlay.appendChild(big)
+    overlay.addEventListener('click', close)
+    document.body.appendChild(overlay)
+    void overlay.offsetWidth // force reflow so the fade-in transition runs
+    overlay.classList.add('open')
+    document.addEventListener('keydown', onKey)
+  }
+
+  imgs.forEach((img) =>
+    img.addEventListener('click', () => open(img.currentSrc || img.src, img.alt)))
+})()
+</script>
+</body>
+</html>
