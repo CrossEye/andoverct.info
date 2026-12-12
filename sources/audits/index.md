@@ -2,9 +2,10 @@
 title: Town of Andover audits
 crumb: Audits
 description: >-
-  Andover's annual audit reports, FY2011 to FY2025, and corrective action
-  plans, FY2017 to FY2025, as filed with the State Office of Policy and
-  Management, with SHA-256 fingerprints for checking each copy.
+  Andover's annual audit reports, FY2011 to FY2025, corrective action plans,
+  FY2017 to FY2025, and management letters, FY2023 to FY2025, as filed with the
+  State Office of Policy and Management, with SHA-256 fingerprints for checking
+  each copy.
 ---
 
 Connecticut towns file their annual audits with the State Office of Policy and
@@ -24,6 +25,10 @@ download any of them from EARS yourself.
 ## Corrective action plans
 
 <% links 761 %>
+
+## Management letters
+
+<% links 781 %>
 
 ## Checking a copy
 

@@ -18,5 +18,5 @@ identical, byte for byte, to one you fetch from the original source.
 ## Collections
 
 - **[Audits](/sources/audits/)**: the Town's annual audit reports, FY2011 to
-  FY2025, and its corrective action plans, from the state's Electronic Audit
-  Reporting System.
+  FY2025, with its corrective action plans and the auditor's management
+  letters, from the state's Electronic Audit Reporting System.
