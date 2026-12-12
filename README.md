@@ -17,6 +17,7 @@ result.
 | `opinion/`                                                     | Opinion pieces and proposals — argued and signed, facts sourced ([registry](opinion/opinion.json)) | `_build/report.mjs` with `kind: opinion` or `kind: proposal` in the front matter |
 | `town-charter/`                                                | Town-charter guide pages                                                                   | `town-charter/convert.js` (data → HTML)                              |
 | `links/`                                                       | Link registry — shareable pages for campaign sources ([docs](links/README.md))             | `_build/links.mjs` (YAML in `links/_src/` → HTML)                    |
+| `sources/`                                                     | Hosted primary documents with no stable public URL (EARS audits, …)                        | `_build/sources.mjs` (Markdown + registry lists → HTML)              |
 | `reference/`                                                   | Reference landing page                                                                     | hand-authored                                                        |
 | `reference/video/`                                             | Town-meeting transcripts (the former *TownMeetings* project, folded in)                    | `reference/video/download-transcripts.js` + `transcribe-deepgram.js` |
 | `_build/`                                                      | Shared report engine + the deploy tool                                                     | —                                                                    |
@@ -42,10 +43,11 @@ Run all of these from the repo root.
 | `npm run rebuild:the-facts`    | Rebuild every "the facts" edition                              |
 | `npm run rebuild:town-charter` | Rebuild the town-charter pages                                 |
 | `npm run rebuild:links`        | Rebuild the link-registry pages from `links/_src/*.yaml`       |
+| `npm run rebuild:sources`      | Rebuild `/sources/` pages from `sources/**/index.md`           |
 | `npm run rebuild:site-map`     | Rebuild the printable site map (`/site-map.html`) with QR codes |
 | `npm run rebuild:private`      | Rebuild the private reports                                    |
 | `npm run rebuild:clippings`    | Rebuild the 55th letters-to-the-editor library from its letters.json |
-| `npm run rebuild:all`          | Reports + the-facts + town-charter + links + private (the fast, local builds) |
+| `npm run rebuild:all`          | Reports + the-facts + town-charter + links + sources + private (the fast, local builds) |
 | `npm run rebuild:videos`       | Fetch/render new **YouTube** meeting transcripts               |
 | `npm run rebuild:videos:boe`   | Transcribe missing **BOE (Zoom)** meetings via Deepgram        |
 | `npm run votes:update`         | Enter a day's early-voting counts, then commit, deploy, push   |
@@ -69,6 +71,14 @@ link. Sources are authored as one small YAML file each under `links/_src/`;
 generates all the HTML (with strict validation — dangling references and
 schema errors fail the build). Full authoring reference:
 [`links/README.md`](links/README.md).
+
+`/sources/` builds on the registry to host documents that have no stable
+public URL of their own, such as the audits OPM serves only through a search
+form. Each hosted file is a registry leaf with a local `url` (its card shows the
+file's size and SHA-256) and an `origin:` naming where the original lives. Pages
+are Markdown at `sources/**/index.md`; a `<% links <id> %>` line embeds a
+registry list in the body. `npm run rebuild:sources` renders them (after
+`rebuild:links` in `rebuild:all`).
 
 ## Setting up on a new machine
 
