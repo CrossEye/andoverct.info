@@ -15,8 +15,8 @@
  * step is CLI-only — pruning would be wrong in a staged tree.
  *
  * Two doc shapes, distinguished by their keys:
- *   leaf  — { id, title, description, url, image?, date?, archived? }
- *   list  — { id, title, description, image?, groups | links }
+ *   leaf  — { id, title, description, url, image?, date?, archived?, origin? }
+ *   list  — { id, title, description, image?, origin?, groups | links }
  * where groups is an ordered array of { title, description?, links } and a
  * top-level links array is an untitled single group. Link arrays reference
  * other docs by id (= filename stem).
@@ -25,6 +25,13 @@
  * pointing at that list's own page, which structurally rules out recursion.
  * Every referenced doc must exist; any validation failure is a build error,
  * and all errors across all files are reported before exiting.
+ *
+ * origin is an optional { text, url } naming where a document came from — for
+ * a hosted copy, the system a reader can retrieve the original from.
+ *
+ * A leaf whose root-relative url resolves to a file in this repo gets that
+ * file's size and SHA-256 computed at load time and printed on its card, so a
+ * reader can check a hosted copy against one fetched from the original source.
  *
  * Descriptions (doc and group) are Markdown, rendered on the page; the
  * og:description share text is the same Markdown reduced to plain text.
@@ -41,7 +48,9 @@ import {
   mkdirSync,
   readdirSync,
   rmSync,
+  statSync,
 } from "node:fs"
+import { createHash } from "node:crypto"
 import { join, resolve, relative, sep } from "node:path"
 import { pathToFileURL } from "node:url"
 import { load as parseYaml } from "js-yaml"
@@ -62,13 +71,13 @@ const md = new Marked({ gfm: true })
 md.use({ tokenizer: { del: () => undefined } })
 
 // Description Markdown -> block HTML for the page.
-const descHtml = (text) => md.parse(text).trim()
+export const descHtml = (text) => md.parse(text).trim()
 
 // Description Markdown -> plain text for og:description: rendered, tags
 // dropped, marked's entity escapes undone (ogHead re-escapes), whitespace
 // collapsed. An embedded image contributes nothing to the share text.
 const ENTITIES = { "&amp;": "&", "&lt;": "<", "&gt;": ">", "&quot;": '"', "&#39;": "'" }
-const descText = (text) =>
+export const descText = (text) =>
   descHtml(text)
     .replace(/<[^>]+>/g, "")
     .replace(/&(?:amp|lt|gt|quot|#39);/g, (e) => ENTITIES[e])
@@ -118,6 +127,7 @@ export const LINKS_CSS = `
 }
 .link-card-desc p,
 .link-group-desc p,
+.link-list-desc p,
 .report-subtitle p { margin: 0 0 8px 0; }
 .link-card-desc > :last-child,
 .link-group-desc > :last-child,
@@ -128,6 +138,18 @@ export const LINKS_CSS = `
     margin: 8px 0 0 0;
     font-size: 9pt;
     color: var(--ink-faint);
+}
+.link-card-meta .sha {
+    font-family: var(--font-mono);
+    font-size: 8.5pt;
+    overflow-wrap: anywhere;
+}
+.link-list-desc { margin: 0 0 10px 0; }
+.link-origin {
+    font-family: var(--font-sans);
+    font-size: 9.5pt;
+    color: var(--ink-mute);
+    margin: 0 0 14px 0;
 }
 .link-group-desc {
     color: var(--ink-mute);
@@ -198,8 +220,8 @@ const validateDoc = (raw, stem, rel) => {
 
   const allowed =
     kind === "leaf"
-      ? ["id", "title", "description", "url", "image", "date", "archived"]
-      : ["id", "title", "description", "image", "groups", "links"]
+      ? ["id", "title", "description", "url", "image", "date", "archived", "origin"]
+      : ["id", "title", "description", "image", "origin", "groups", "links"]
   Object.keys(raw).forEach((k) => {
     if (!allowed.includes(k)) err(`unknown key "${k}"`)
   })
@@ -209,6 +231,18 @@ const validateDoc = (raw, stem, rel) => {
   if (!nonEmptyString(raw.description)) err(`"description" must be a non-empty string`)
   if (raw.image !== undefined && !(typeof raw.image === "string" && URL_RE.test(raw.image)))
     err(`"image" must start with "/" or "http(s)://"`)
+  if (raw.origin !== undefined) {
+    const o = raw.origin
+    if (!o || typeof o !== "object" || Array.isArray(o)) err(`"origin" must be a mapping of text and url`)
+    else {
+      Object.keys(o).forEach((k) => {
+        if (!["text", "url"].includes(k)) err(`origin: unknown key "${k}"`)
+      })
+      if (!nonEmptyString(o.text)) err(`origin: "text" must be a non-empty string`)
+      if (!(typeof o.url === "string" && URL_RE.test(o.url)))
+        err(`origin: "url" must start with "/" (internal) or "http(s)://" (external)`)
+    }
+  }
 
   if (kind === "leaf") {
     if (!(typeof raw.url === "string" && URL_RE.test(raw.url)))
@@ -265,6 +299,16 @@ const validateDoc = (raw, stem, rel) => {
   return errs
 }
 
+// Size and SHA-256 of the repo file a root-relative url points at, or
+// undefined when it points at a page, a directory, or nothing on disk.
+const localFileInfo = (url) => {
+  if (!url.startsWith("/")) return undefined
+  const path = join(ROOT, decodeURIComponent(url.replace(/[?#].*$/, "")))
+  if (!existsSync(path) || !statSync(path).isFile()) return undefined
+  const bytes = readFileSync(path)
+  return { sha256: createHash("sha256").update(bytes).digest("hex"), bytes: bytes.length }
+}
+
 // A validated doc, reshaped for rendering: ids stringified, dates formatted,
 // and an ungrouped links array folded into a single untitled group.
 const normalizeDoc = (raw, stem) => {
@@ -276,8 +320,11 @@ const normalizeDoc = (raw, stem) => {
     description: raw.description.trim(),
   }
   if (raw.image) doc.image = raw.image
+  if (raw.origin) doc.origin = { text: raw.origin.text.trim(), url: raw.origin.url }
   if (kind === "leaf") {
     doc.url = raw.url
+    const file = localFileInfo(raw.url)
+    if (file) doc.file = file
     if (raw.archived) doc.archived = raw.archived
     if (raw.date !== undefined)
       doc.date =
@@ -418,25 +465,44 @@ ${siteFooterBarHtml()}
 </html>`
 }
 
+const extMark = (url) =>
+  EXT_RE.test(url) ? `<span class="ext-mark" title="external link">&#8599;</span>` : ""
+
+const originHtml = ({ text, url }) =>
+  `<a href="${escapeHtml(url)}">${escapeHtml(text)}</a>${extMark(url)}`
+
+const sizeText = (n) =>
+  n < 1024 ? `${n} bytes`
+    : n < 1024 * 1024 ? `${Math.round(n / 1024)} KB`
+    : `${(n / (1024 * 1024)).toFixed(1)} MB`
+
+const fileLineHtml = (doc) => {
+  const ext = doc.url.replace(/[?#].*$/, "").match(/\.([A-Za-z0-9]+)$/)
+  const bits = [
+    ext && escapeHtml(ext[1].toUpperCase()),
+    sizeText(doc.file.bytes),
+    `SHA-256 <code class="sha">${doc.file.sha256}</code>`,
+  ].filter(Boolean)
+  return `\n  <p class="link-card-meta">${bits.join(" · ")}</p>`
+}
+
 const metaLineHtml = (doc) => {
   const bits = []
   if (doc.date) bits.push(escapeHtml(doc.date))
+  if (doc.origin) bits.push(`Original: ${originHtml(doc.origin)}`)
   if (doc.archived)
     bits.push(`<a href="${escapeHtml(doc.archived)}">archived copy</a>`)
-  return bits.length
+  return (bits.length
     ? `\n  <p class="link-card-meta">${bits.join(" · ")}</p>`
-    : ""
+    : "") + (doc.file ? fileLineHtml(doc) : "")
 }
 
 // The card for a leaf doc, both on its own page and inlined in lists. Only
 // the first occurrence per page carries the fragment id (withFragment).
 export const leafCardHtml = (doc, withFragment) => {
   const idAttr = withFragment ? ` id="link-${doc.id}"` : ""
-  const mark = EXT_RE.test(doc.url)
-    ? `<span class="ext-mark" title="external link">&#8599;</span>`
-    : ""
   return `<div class="link-card"${idAttr}>
-  <div class="link-card-title"><a href="${escapeHtml(doc.url)}">${escapeHtml(doc.title)}</a>${mark}</div>
+  <div class="link-card-title"><a href="${escapeHtml(doc.url)}">${escapeHtml(doc.title)}</a>${extMark(doc.url)}</div>
   <div class="link-card-desc">${descHtml(doc.description)}</div>${metaLineHtml(doc)}
 </div>`
 }
@@ -473,25 +539,36 @@ export const renderLeafPage = (doc, ctx) => {
   )
 }
 
-export const renderListPage = (doc, docs, ctx) => {
-  const seen = new Set()
-  let body =
-    `<h1 class="report-title">${escapeHtml(doc.title)}</h1>\n` +
-    `<div class="report-subtitle">${descHtml(doc.description)}</div>\n` +
-    `<hr class="report-header-rule">\n`
-  doc.groups.forEach((g) => {
-    if (g.title) body += `<h2>${escapeHtml(g.title)}</h2>\n`
-    if (g.description) body += `<div class="link-group-desc">${descHtml(g.description)}</div>\n`
-    g.links.forEach((ref) => {
+// The origin line and the groups of cards for a list. Shared by the list's own
+// page and by pages that embed the list (the sources generator). `seen`
+// carries fragment-anchor state across everything on one page, so a page
+// embedding two lists still anchors each id only once.
+const groupsHtml = (doc, docs, seen) =>
+  (doc.origin ? `<p class="link-origin">Original source: ${originHtml(doc.origin)}</p>\n` : "") +
+  doc.groups.map((g) =>
+    (g.title ? `<h2>${escapeHtml(g.title)}</h2>\n` : "") +
+    (g.description ? `<div class="link-group-desc">${descHtml(g.description)}</div>\n` : "") +
+    g.links.map((ref) => {
       const target = docs.get(ref)
       const withFragment = !seen.has(ref)
       seen.add(ref)
-      body +=
-        (target.kind === "leaf"
-          ? leafCardHtml(target, withFragment)
-          : listRefCardHtml(target, withFragment)) + "\n"
-    })
-  })
+      return (target.kind === "leaf"
+        ? leafCardHtml(target, withFragment)
+        : listRefCardHtml(target, withFragment)) + "\n"
+    }).join("")
+  ).join("")
+
+// A list inlined in another page: its description, then origin and cards,
+// without the title (the embedding page supplies its own heading).
+export const listBodyHtml = (doc, docs, seen = new Set()) =>
+  `<div class="link-list-desc">${descHtml(doc.description)}</div>\n` + groupsHtml(doc, docs, seen)
+
+export const renderListPage = (doc, docs, ctx) => {
+  const body =
+    `<h1 class="report-title">${escapeHtml(doc.title)}</h1>\n` +
+    `<div class="report-subtitle">${descHtml(doc.description)}</div>\n` +
+    `<hr class="report-header-rule">\n` +
+    groupsHtml(doc, docs, new Set())
   return pageShell(
     {
       pageTitle: `${doc.title} — andoverct.info`,

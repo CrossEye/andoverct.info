@@ -66,8 +66,38 @@ archived: https://web.archive.org/web/2026/https://example.org/boe/budget-2026-2
 | `image`       | no       | `og:image` for the share preview (PNG or JPEG; not SVG) — `/…` or `http(s)://…`; falls back to the site default |
 | `date`        | no       | `YYYY-MM-DD` — when the source was published or retrieved; shown on the card                                    |
 | `archived`    | no       | `http(s)://…` link to an archived copy (e.g. Wayback Machine); shown as "archived copy"                         |
+| `origin`      | no       | `{text, url}` — where the original lives (for a copy hosted here); shown as "Original: …"                       |
 
 No other keys are allowed.
+
+### Hosted files: size and SHA-256
+
+When a leaf's `url` is root-relative and points at a **file** in this repo
+(`/sources/audits/reports/andover-audit-fy2015.pdf`, not a page like
+`/reports/…/`), the build reads the file and prints its type, size and SHA-256
+on the card:
+
+```
+PDF · 1.4 MB · SHA-256 666db39e8f8e…
+```
+
+This lets a reader check that a hosted copy is identical to one fetched from
+the original source. Nothing is needed in the YAML: the hash is recomputed on
+every build, so it cannot drift from the file. A local URL that resolves to a
+directory or to nothing gets no hash and no error.
+
+### `origin`
+
+```yaml
+origin:
+  text: OPM Electronic Audit Reporting System (EARS)
+  url: /sources/diy/ears/
+```
+
+A mapping with exactly `text` (non-empty) and `url` (`/…` or `http(s)://…`).
+Use it when the `url` is a copy hosted here and the original lives in a system
+with no stable link. On a leaf it appears in the card's meta line; on a list it
+appears as an "Original source:" line under the description.
 
 ### Markdown in descriptions
 
@@ -123,8 +153,8 @@ links: [2, 1]
 
 Rules:
 
-- Allowed keys: `id`, `title`, `description`, `image`, and exactly one of
-  `groups` or `links`. Each group allows `title` (required), `description`,
+- Allowed keys: `id`, `title`, `description`, `image`, `origin`, and exactly
+  one of `groups` or `links`. Each group allows `title` (required), `description`,
   and `links`.
 - Every referenced id must exist as a `links/_src/<id>.yaml` file, or the
   build fails.
