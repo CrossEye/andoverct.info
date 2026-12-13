@@ -127,8 +127,7 @@ deficiency in 2024.](findings-timeline.svg)
 > finding into separation of duties. Row names are this report’s plain-language
 > labels. “Town’s copy of the school books” is the finding the audits title
 > “Reconciliation of the Town’s and the School District’s General Ledgers.”
-> Management letter recommendations are not shown. The groupings are recorded in
-> `findings.json`.
+> Management letter recommendations are not shown.
 
 
 
