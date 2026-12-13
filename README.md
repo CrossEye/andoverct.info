@@ -44,6 +44,7 @@ Run all of these from the repo root.
 | `npm run rebuild:town-charter` | Rebuild the town-charter pages                                 |
 | `npm run rebuild:links`        | Rebuild the link-registry pages from `links/_src/*.yaml`       |
 | `npm run rebuild:sources`      | Rebuild `/sources/` pages from `sources/**/index.md`           |
+| `npm run rebuild:audit-chart`  | Redraw the audit report's timeline SVG from its `findings.json` |
 | `npm run rebuild:site-map`     | Rebuild the printable site map (`/site-map.html`) with QR codes |
 | `npm run rebuild:private`      | Rebuild the private reports                                    |
 | `npm run rebuild:clippings`    | Rebuild the 55th letters-to-the-editor library from its letters.json |
