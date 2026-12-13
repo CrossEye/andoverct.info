@@ -22,6 +22,11 @@
  * it is campaign copy and belongs to the post, not to this repo. --card-png
  * renders the card SVG with headless Chrome (or Edge).
  *
+ * The card's title and closing line take *single* or **double** stars to
+ * highlight words: gold in the white title, white in the gold closing line;
+ * single stars also italicise. A line too wide for the card shrinks until it
+ * fits, measured with embedded Georgia Bold metrics.
+ *
  * Data contract (findings.json):
  *   years[]    { fy, findings[] }; each finding has id, level, entities[].
  *              level is mw (material weakness), sd (significant deficiency),
@@ -55,6 +60,7 @@ const INK = "#19222e"
 const MUTE = "#5b6775"
 const GOLD = "#e8a800"   // rules and the card's closing line
 const PAGE = "#f4f6f9"   // card background
+const CARD_MARGIN = 60   // side margin for the card's title and closing line
 const RULE = "#e3e8ef"   // card box border
 const WHITE = "#ffffff"
 
@@ -99,7 +105,64 @@ const DEFAULT_ADVANCE = 540
 const textWidth = (text, size) =>
   [...text].reduce((sum, ch) => sum + (ADVANCE[ch] ?? DEFAULT_ADVANCE), 0) * size / 1000
 
+// Georgia Bold and Bold Italic advance widths in 1/1000 em, in the order of
+// SERIF_CHARS: printable ASCII, then curly quotes, dashes and the ellipsis.
+// Taken from the Windows georgiab.ttf / georgiaz.ttf (Gelasio, the fallback,
+// is metric-compatible). Used to shrink a card line until it fits.
+const SERIF_CHARS = [...Array.from({ length: 95 }, (_, i) => String.fromCharCode(32 + i)), ..."‘’“”–—…"]
+const serifTable = (widths) => Object.fromEntries(SERIF_CHARS.map((ch, i) => [ch, widths[i]]))
+const GEORGIA_BOLD = serifTable([
+  254, 376, 510, 703, 641, 879, 799, 269, 447, 447, 482, 703, 328, 379, 328,
+  472, 701, 490, 626, 625, 649, 599, 648, 554, 676, 648, 367, 367, 703, 703,
+  703, 548, 967, 758, 757, 715, 834, 721, 671, 807, 913, 446, 595, 817, 686,
+  1023, 839, 820, 701, 820, 797, 649, 684, 833, 762, 1126, 809, 732, 689,
+  447, 472, 447, 703, 703, 500, 596, 646, 531, 663, 572, 393, 577, 680, 354,
+  346, 632, 344, 1016, 690, 636, 658, 648, 520, 513, 397, 677, 567, 863, 588,
+  562, 525, 500, 388, 500, 703, 269, 269, 519, 519, 703, 928, 942,
+])
+const GEORGIA_BOLD_ITALIC = serifTable([
+  254, 376, 510, 703, 641, 879, 799, 269, 447, 447, 482, 703, 328, 379, 328,
+  472, 701, 490, 626, 625, 649, 599, 648, 566, 676, 648, 367, 367, 703, 703,
+  703, 548, 967, 758, 759, 715, 834, 721, 671, 807, 913, 451, 595, 817, 686,
+  1033, 830, 820, 706, 820, 797, 653, 684, 833, 762, 1126, 802, 732, 689,
+  447, 472, 447, 703, 703, 500, 660, 649, 536, 663, 557, 381, 649, 675, 366,
+  365, 641, 354, 1002, 690, 636, 663, 650, 534, 517, 417, 685, 612, 934, 583,
+  669, 517, 500, 388, 500, 703, 269, 269, 519, 519, 703, 928, 942,
+])
+
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+
+// ---- Card text: emphasis and fitting ----------------------------------------
+
+// Split "Jeff wants the *Town* to oversee the **School**?" into runs. A run in
+// *single* or **double** stars is emphasised (em 1 or 2); the card draws it in
+// the highlight colour, and single stars also set it in italic.
+const emphasisRuns = (text) =>
+  text.split(/(\*\*[^*]+\*\*|\*[^*]+\*)/).filter(Boolean).map((part) =>
+    part.startsWith("**") && part.endsWith("**") && part.length > 4 ? { text: part.slice(2, -2), em: 2 }
+      : part.startsWith("*") && part.endsWith("*") && part.length > 2 ? { text: part.slice(1, -1), em: 1 }
+      : { text: part, em: 0 })
+
+const runsWidth = (runs, size) =>
+  runs.reduce((sum, { text, em }) => {
+    const table = em === 1 ? GEORGIA_BOLD_ITALIC : GEORGIA_BOLD
+    return sum + [...text].reduce((w, ch) => w + (table[ch] ?? 700), 0)
+  }, 0) * size / 1000
+
+// One centred line of bold serif text in a band: shrunk (whole pixels) until
+// it fits maxWidth, and moved so it stays vertically centred on the band
+// rather than sinking to the original baseline. Unemphasised text that already
+// fits renders exactly as it always did.
+const cardLine = (text, { x, y, centre, size, maxWidth, fill, highlight }) => {
+  const runs = emphasisRuns(text)
+  const width = runsWidth(runs, size)
+  const fitted = width <= maxWidth ? size : Math.floor(size * maxWidth / width)
+  if (fitted < size * 0.6) console.warn(`card: "${text}" shrank to ${fitted}px; consider shorter text`)
+  const baseline = fitted === size ? y : round1(centre + (y - centre) * fitted / size)
+  const body = runs.map(({ text: t, em }) => em === 0 ? esc(t)
+    : `<tspan fill="${highlight}"${em === 1 ? ' font-style="italic"' : ""}>${esc(t)}</tspan>`).join("")
+  return `<text x="${x}" y="${baseline}" text-anchor="middle" font-family="${SERIF}" font-size="${fitted}" font-weight="700" fill="${fill}">${body}</text>`
+}
 
 // ---- Python number formatting -----------------------------------------------
 
@@ -271,9 +334,10 @@ const cardSvg = ({ town, school, years }, title, question) => {
   const x = (fy) => x0 + (fy - years[0]) * cw
   const o = [`<rect width="${size}" height="${size}" fill="${PAGE}"/>`]
   o.push(`<rect x="0" y="0" width="${size}" height="138" fill="${NAVY}"/><rect x="0" y="138" width="${size}" height="6" fill="${GOLD}"/>`)
-  o.push(`<text x="${f(size / 2)}" y="94" text-anchor="middle" font-family="${SERIF}" font-size="64" font-weight="700" fill="${WHITE}">${esc(title)}</text>`)
+  const lineBox = { x: f(size / 2), maxWidth: size - 2 * CARD_MARGIN }
+  o.push(cardLine(title, { ...lineBox, y: 94, centre: 69, size: 64, fill: WHITE, highlight: GOLD }))
   o.push(`<rect x="0" y="930" width="${size}" height="6" fill="${GOLD}"/><rect x="0" y="936" width="${size}" height="144" fill="${NAVY}"/>`)
-  o.push(`<text x="${f(size / 2)}" y="1024" text-anchor="middle" font-family="${SERIF}" font-size="45" font-weight="700" fill="${GOLD}">${esc(question)}</text>`)
+  o.push(cardLine(question, { ...lineBox, y: 1024, centre: 1008, size: 45, fill: GOLD, highlight: WHITE }))
   o.push(`<rect x="${bx}" y="${by}" width="${bw}" height="${boxH}" rx="10" fill="${WHITE}" stroke="${RULE}" stroke-width="2"/>`)
 
   years.forEach((fy) => o.push(
