@@ -12,6 +12,8 @@ pdf:
 sectionLabels:
   - - overview
     - Introduction
+  - - fifteen years at a glance
+    - The picture
   - - how to read
     - Background
   - - part 1
@@ -96,6 +98,40 @@ what each document says and stops there.
 
 
 
+Fifteen years at a glance
+-------------------------
+
+The chart puts every formal finding from the fifteen audits on one page, Town
+above and School below. Each row is one subject and each column is one fiscal
+year, so a problem reported year after year shows as a long bar and a problem
+reported once shows as a single block. The terms in the legend are explained in
+the next section, and every block is described under its year in Parts 1 and 2.
+
+![Timeline chart of audit findings, fiscal 2011 to 2025. The Town section has 19
+rows and at least one finding in every year. The School section has 4 rows: two
+questioned costs in 2012, two material weaknesses in 2023 and one significant
+deficiency in 2024.](findings-timeline.svg)
+
+> **Notes:** Each block is one finding in one audit, 59 in all. The rows are
+> this report’s grouping, not the auditors’. Findings share a row when the
+> auditor’s schedule of prior findings says that one continues another (fiscal
+> 2016 on), or when consecutive fiscal 2011 to 2015 audits carry a finding under
+> the same title. Three calls go beyond that rule. The bank reconciliation row
+> joins the findings of fiscal 2017 and 2018 to those of fiscal 2021 and 2022,
+> which concern the same account but which the auditor did not link. The
+> sign-off row keeps one finding title together although the accounts changed:
+> the Town Clerk and youth basketball accounts in fiscal 2012, the Library
+> account in fiscal 2013 and 2014. The tax abatement row includes the fiscal
+> 2015 finding, which the audit retitled by its statute number. The procedures
+> manual row ends in fiscal 2015 because the fiscal 2016 audit folded that
+> finding into separation of duties. Row names are this report’s plain-language
+> labels. “Town’s copy of the school books” is the finding the audits title
+> “Reconciliation of the Town’s and the School District’s General Ledgers.”
+> Management letter recommendations are not shown. The groupings are recorded in
+> `findings.json`.
+
+
+
 How to read an audit finding
 ----------------------------
 
@@ -168,11 +204,11 @@ which set of books or which office it concerns:
 - **School**: the School District, which keeps its own accounting system. The
   documents also call it the Board of Education or the Andover Public Schools.
 
-Four items are addressed to both sides and cannot fairly be given to one. Each
-is listed under Town and again under School, marked as shared, and counted in
-both columns of the tables, where a dagger (†) flags the double count. They are
-one finding in the fiscal 2023 audit and one management letter recommendation
-that appears in the fiscal 2023, 2024 and 2025 letters.
+One item is addressed by name to both sides: a management letter recommendation
+on purchasing documentation that appears in the fiscal 2023, 2024 and 2025
+letters. It is listed under Town and again under School, marked as shared, and
+counted in both columns of the management letters table, where a dagger (†)
+flags the double count. No audit finding is shared.
 
 Regional School District No. 8 (RHAM) is a separate entity with its own audit.
 It is not covered here.
@@ -582,15 +618,13 @@ among other things whether a separate management letter was issued.
 | [FY 2020](/links/712) | Jun 11, 2021 | Unmodified | 3 SD       | none   |
 | [FY 2021](/links/713) | Jul 29, 2022 | Unmodified | 4 MW, 2 SD | none   |
 | [FY 2022](/links/714) | Jun 30, 2023 | Unmodified | 1 MW, 2 SD | none   |
-| [FY 2023](/links/715) | Mar 28, 2024 | Unmodified | 1 MW†      | 3 MW†  |
+| [FY 2023](/links/715) | Mar 28, 2024 | Unmodified | 1 MW       | 2 MW   |
 | [FY 2024](/links/716) | May 23, 2025 | Unmodified | 1 MW, 1 NC | 1 SD   |
 | [FY 2025](/links/717) | Apr 22, 2026 | Unmodified | 1 MW       | none   |
 
 > **Notes:** MW = material weakness. SD = significant deficiency. NC =
 > noncompliance finding. “Audit dated” is the date on the independent auditor’s
-> report. Town and School are this report’s classification. † One fiscal 2023
-> material weakness (2023-003) is addressed to both sides and is counted in both
-> columns; that audit has three findings in all.
+> report. Town and School are this report’s classification.
 
 
 ### Management letters and corrective action plans, FY 2020 – FY 2025 ✓ *Confirmed from the documents* ###
@@ -745,25 +779,24 @@ dated April 15, 2024.
 
 **The opinion.** Unmodified.
 
-**Town: 1 material weakness,** shared with the School District.
+**Town: 1 material weakness.**
 
 - *Bringing the school’s books into the Town’s (2023-003, PDF p. 108).* Raised
   back to a material weakness and marked as a repeat. The year-end entries
   recording the School District’s balances in the Town’s ledger were incomplete.
   This year the auditor gave the cause as year-end information not being
   provided by the School District to the Town, and recommended a formal
-  reconciliation process with timely information to the Town Treasurer. Because
-  the auditor placed the cause with the School District this year, and the
-  School District answered for the finding in the corrective action plan, it is
-  listed under both headings.
+  reconciliation process with timely information to the Town Treasurer. The
+  School District answered for this finding in the corrective action plan. It is
+  classed as Town here, as in the other four years, because the entries at issue
+  are made in the Town’s ledger.
 
 The Town’s bank reconciliation and year-end closing findings from 2022 were no
 longer considered a material weakness or a significant deficiency (PDF p. 109).
 
-**School: 3 material weaknesses,** one of them shared with the Town. The first
-two are the first findings in the series about the School District’s own books,
-apart from the 2012 questioned costs. The audit marks those two as not repeated
-from an earlier year.
+**School: 2 material weaknesses.** These are the first findings in the series
+about the School District’s own books, apart from the 2012 questioned costs. The
+audit marks both as not repeated from an earlier year.
 
 - *Keeping the school ledger (2023-001, PDF p. 106).* The School District’s
   accounting system had not been properly closed out in earlier years, which
@@ -778,8 +811,6 @@ from an earlier year.
   funds, were incomplete and did not agree with its ledger. Material corrections
   were needed. The auditor recommended monthly reconciliations reviewed by
   someone with financial expertise, and suggested a consultant for training.
-- *Bringing the school’s books into the Town’s (2023-003).* The shared finding
-  described under Town. It is one finding, counted under both.
 
 **Management letter: 7 recommendations,** one of them shared.
 
@@ -942,7 +973,7 @@ Summary table
 | How many audits reported a formal finding?          | All 15, each with at least one significant deficiency or material weakness.      |
 | In how many years was a material weakness reported? | 9 of 15: FY 2014–2017 and FY 2021–2025.                                          |
 | How many findings in all, repeats included?         | 18 MW, 37 SD, 3 questioned costs, 1 noncompliance finding.                       |
-| How do they sort?                                   | Town: 16 MW, 36 SD, 1 QC, 1 NC. School: 3 MW, 1 SD, 2 QC. One MW is in both.     |
+| How do they sort?                                   | Town: 16 MW, 36 SD, 1 QC, 1 NC. School: 2 MW, 1 SD, 2 QC.                        |
 | What opinions were issued?                          | Qualified FY 2011–12; adverse in part FY 2013–15; unmodified FY 2016–25.         |
 | What management letters exist?                      | Inside the FY 2016 audit (1 item); separate for FY 2023 (7), 2024 (3), 2025 (6). |
 | What corrective action plans exist?                 | Eight: FY 2017–2021 and FY 2023–2025. Each agrees with every finding.            |
@@ -953,9 +984,7 @@ Summary table
 > tables in Parts 1 and 2 and can be reproduced from `findings.json`. A finding
 > repeated in several audits is counted once for each audit, so the totals
 > measure how often findings were reported, not how many distinct problems
-> existed. The sorting into Town and School is this report’s. One fiscal 2023
-> material weakness is listed under both, so the Town and School counts add to
-> 19 material weaknesses against 18 distinct findings.
+> existed. The sorting into Town and School is this report’s.
 
 
 
@@ -975,10 +1004,9 @@ ledger, and budget control. Since fiscal 2023 the only one left is the finding
 on bringing the School District’s figures into the Town’s books.
 
 **School findings appear in fiscal 2023 and are gone from the audit by fiscal
-2025.** Three material weaknesses in fiscal 2023, one of them shared with the
-Town; one significant deficiency in fiscal 2024; none in fiscal 2025. The fiscal
-2025 management letter still carries two School recommendations, one of them
-shared.
+2025.** Two material weaknesses in fiscal 2023, one significant deficiency in
+fiscal 2024, none in fiscal 2025. The fiscal 2025 management letter still
+carries two School recommendations, one of them shared.
 
 **One finding has outlasted the others.** The job of bringing the School
 District’s figures into the Town’s books has been a finding in five consecutive
@@ -1026,8 +1054,11 @@ What this report does not show
   gave its cause as the Town’s controls in fiscal 2021 and 2022, and as a lack
   of reconciliation controls, without naming either side, in the fiscal 2024 and
   2025 audits. In fiscal 2023 the auditor gave the cause as information not
-  provided by
-the School District, and that year’s finding is listed under both.
+  provided by the School District, and the School District answered for the
+  finding in the corrective action plan. It is classed as Town in that year too,
+  on the same ground as the others. A reader who would assign that year’s
+  finding to the School should move one material weakness from the Town column
+  to the School column for fiscal 2023.
 
 - **Management letters before fiscal 2023, except 2016.** The audit firm said
   none was issued for fiscal 2021 and 2022. For the other years the documents
@@ -1094,7 +1125,9 @@ the originals.
 **Working data**
 
 - `findings.json`: every finding and recommendation counted in this report, with
-  fiscal year, identifier, severity, classification and PDF page.
+  fiscal year, identifier, severity, classification, PDF page and the row it
+  occupies in the timeline chart.
+- `findings-timeline.svg`: the timeline chart, generated from `findings.json`.
 
 
 
