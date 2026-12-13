@@ -368,6 +368,13 @@ details.sublist li span.gloss {
 .home-rail a.on { background: var(--accent); border-color: var(--accent); color: #15233a; font-weight: 600; }
 .home-rail .rail-n { opacity: 0.55; margin-left: 0.4rem; font-variant-numeric: tabular-nums; }
 
+/* On desktop the pills no longer fit the text column, so let the rail grow to
+   its content: still aligned with the column's left edge, running into the
+   right margin. Narrower screens keep the scrolling rail. */
+@media (min-width: 56rem) {
+  .home-rail { width: max-content; min-width: 100%; }
+}
+
 .home section.group { scroll-margin-top: 3.5rem; }
 
 .cardgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 0.85rem; margin: 0.35rem 0 0; }
