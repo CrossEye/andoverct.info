@@ -1,0 +1,1041 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Interactive charts of 2026–27 teacher salary schedules in 148 Connecticut districts: career curves, five measures, and speed versus ceiling, with Andover highlighted.">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<title>Teacher Pay in Context — Explore the Data</title>
+<style>/* Default civic-report theme.
+ *
+ * A theme is just this set of CSS custom properties. To experiment, copy this
+ * file to _build/themes/<name>.css, change what you like, and point at it from
+ * _build/report.config.json ({"theme":"<name>"}) for all reports, or from a
+ * single report's front matter (theme: <name>). A non-default theme is layered
+ * ON TOP of this one, so it only needs to list the variables it changes.
+ *
+ * Scope: colors, fonts, and small size/width/gap tweaks — not layout changes.
+ */
+:root {
+  /* ---- Palette ---- */
+  --bg:             #fafaf7;   /* page background */
+  --bg-page:        #ffffff;   /* the white content card */
+  --bg-soft:        #f5f3ed;   /* callouts, table headers, inline code */
+  --ink:            #1a1a1a;   /* body text, main headings */
+  --ink-soft:       #333333;   /* blockquote / methodology text */
+  --ink-mute:       #5a5a5a;   /* subtitle, card descriptions */
+  --ink-faint:      #888888;   /* attribution, footer, captions */
+  --rule:           #e0ddd5;   /* hairline borders */
+  --accent:         #b8a878;   /* gold accent rules */
+  --accent-2:       #2c3e50;   /* slate: h3, table-header & code text */
+  --banner-bg:      #2c3e50;   /* top banner background */
+  --banner-ink:     #ecf0f1;   /* top banner text */
+  --crumb-link:       #b9c4cf; /* breadcrumb links in the banner */
+  --crumb-link-hover: #ffffff;
+  --crumb-current:    #ffffff; /* deepest crumb (current page), not a link */
+  --link:           #1a5490;
+  --link-hover:     #0d3a6b;
+  --link-underline: #c5d3e2;
+  --anchor:         #b8b3a4;   /* the ¶ header anchor */
+  --anchor-hover:   #6c7480;
+  --confirm:        #5a8a5a;   /* green ✓ confirmation mark */
+  --confirm-strong: #2e7d32;
+
+  /* ---- Opinion pages (front-matter `kind: opinion`) ----
+     Paper tokens that _build/opinion.css swaps in for the ordinary --bg family.
+     The default theme passes its own paper through unchanged; a skin that wants
+     its op-ed page on different stock (bluegold: cream) overrides these. */
+  --opinion-bg:       var(--bg);
+  --opinion-bg-page:  var(--bg-page);
+  --opinion-bg-soft:  var(--bg-soft);
+  --opinion-rule:     var(--rule);
+
+  /* ---- Fonts ---- */
+  --font-serif: Georgia, "Times New Roman", serif;
+  --font-sans:  -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  --font-mono:  "SF Mono", Monaco, Menlo, Consolas, monospace;
+
+  /* ---- Sizes (small tweaks only; no layout restructuring) ---- */
+  --base-size:  11pt;    /* body text */
+  --measure:    780px;   /* content column width */
+  --gutter:     30px;    /* horizontal padding / banner & footer gaps */
+  --title-size: 28pt;
+  --h2-size:    18pt;
+  --h3-size:    13pt;
+}
+
+/* bluegold — mirrors the light-mode look of the 55th campaign site
+ * (C:\Users\scott\Dev\Andover\55th, e.g. localhost:8080/reports): cool
+ * blue-gray paper, a dark navy banner with a gold underline, navy serif
+ * headings over a sans body, gold accent rules, and blue links.
+ *
+ * Note the deliberate font swap: base.css uses --font-serif for body text and
+ * --font-sans for headings/labels, so to match the campaign look (sans body,
+ * serif display) we put the SANS stack in --font-serif and the SERIF stack in
+ * --font-sans.
+ *
+ * Layered on default.css. Uses --banner-border (in base.css) for the gold rule
+ * under the banner. */
+:root {
+  /* Palette */
+  --bg:             #f4f6f9;
+  --bg-page:        #ffffff;
+  --bg-soft:        #eef4fb;   /* blue-050 tint for callouts / table headers */
+  --rule:           #e3e8ef;   /* hairlines */
+  --ink:            #19222e;
+  --ink-soft:       #2b3744;
+  --ink-mute:       #5b6775;
+  --ink-faint:      #8a94a1;
+  --accent:         #e8a800;   /* signature gold rules */
+  --accent-2:       #0f2a4a;   /* blue-900: headings, table-header & code text */
+  --banner-bg:      linear-gradient(180deg, #0f2a4a, #143862);
+  --banner-border:  3px solid #e8a800;
+  --banner-ink:     #dde8f5;   /* blue-100 */
+  --crumb-link:       #e8a800; /* gold breadcrumb links */
+  --crumb-link-hover: #ffffff; /* hover to white + underline */
+  --crumb-current:    #ffffff; /* current page, not a link */
+  --link:           #245c95;   /* blue-600 */
+  --link-hover:     #1c4e80;   /* blue-700 */
+  --link-underline: #cfe0f2;
+  --confirm:        #2f8f5b;
+  --confirm-strong: #1f7d49;
+
+  /* Opinion pages: warm cream stock under the same navy-and-gold banner, so an
+     op-ed reads as this site's editorial page rather than another report. */
+  --opinion-bg:       #f6f2ea;
+  --opinion-bg-page:  #fffdf8;
+  --opinion-bg-soft:  #f3ecdf;
+  --opinion-rule:     #e6dfd2;
+
+  /* Type: sans body + serif display headings (see note above) */
+  --font-serif: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-sans:  Georgia, "Times New Roman", serif;
+
+  --measure: 860px;
+}
+
+/* Structural base styles for civic reports — theme-independent.
+ * Colors, fonts, and sizes come from the active theme (CSS custom properties
+ * in _build/themes/<name>.css), which is loaded BEFORE this file. */
+
+/* ---- Reset & base ---- */
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+    font-family: var(--font-serif);
+    font-size: var(--base-size);
+    line-height: 1.55;
+    color: var(--ink);
+    background: var(--bg);
+    margin: 0;
+    padding: 0;
+}
+
+/* ---- Layout ---- */
+.page-banner {
+    background: var(--banner-bg);
+    color: var(--banner-ink);
+    border-bottom: var(--banner-border, none);
+    padding: 14px 0;
+    font-family: var(--font-sans);
+    font-size: 9.5pt;
+    letter-spacing: 0.04em;
+}
+.page-banner-inner {
+    max-width: var(--measure);
+    margin: 0 auto;
+    padding: 0 var(--gutter);
+}
+.page-banner a { color: inherit; text-decoration: none; }
+.page-banner a:hover { text-decoration: underline; }
+
+/* ---- Breadcrumb (in the banner) ---- */
+.page-banner .crumbs a {
+    color: var(--crumb-link, var(--banner-ink));
+    border-bottom: none;
+}
+.page-banner .crumbs a:hover {
+    color: var(--crumb-link-hover, #fff);
+    text-decoration: underline;
+}
+.page-banner .crumbs .sep {
+    color: var(--banner-ink);
+    opacity: 0.5;
+    margin: 0 0.45em;
+}
+.page-banner .crumbs .current {
+    color: var(--crumb-current, #fff);
+}
+
+.container {
+    max-width: var(--measure);
+    margin: 0 auto;
+    padding: 40px var(--gutter) 60px;
+    background: var(--bg-page);
+    box-shadow: 0 0 0 1px rgba(0,0,0,0.04);
+}
+
+/* ---- Images / figures ---- */
+/* Scale charts and figures to the column (and the printed page box) rather
+   than overflowing at their intrinsic pixel/point size. */
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 1.5em auto;
+}
+
+/* ---- Lightbox (screen only; overlay is built at runtime by the viewer
+   script, so it never appears in the PDF). Click a chart to enlarge it. ---- */
+.container img { cursor: zoom-in; }
+.lightbox-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4vmin;
+    background: rgba(0, 0, 0, 0.85);
+    cursor: zoom-out;
+    opacity: 0;
+    transition: opacity 0.18s ease;
+}
+.lightbox-overlay.open { opacity: 1; }
+.lightbox-overlay img {
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    margin: 0;
+    cursor: zoom-out;
+    box-shadow: 0 4px 40px rgba(0, 0, 0, 0.5);
+    background: #fff;
+}
+
+/* ---- Title block ---- */
+.report-title {
+    font-family: var(--font-sans);
+    font-size: var(--title-size);
+    font-weight: 700;
+    line-height: 1.15;
+    margin: 0 0 8px 0;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+}
+.report-subtitle {
+    font-family: var(--font-sans);
+    font-size: 13pt;
+    color: var(--ink-mute);
+    margin: 0 0 8px 0;
+    font-weight: 400;
+}
+.report-attribution {
+    font-family: var(--font-sans);
+    font-size: 9.5pt;
+    color: var(--ink-faint);
+    margin: 0 0 24px 0;
+    font-weight: 400;
+    letter-spacing: 0.01em;
+}
+.report-attribution a {
+    color: var(--ink-faint);
+    border-bottom: 1px solid var(--rule);
+}
+.report-attribution a:hover {
+    color: var(--link);
+    border-bottom-color: var(--link);
+}
+.report-header-rule {
+    border: 0;
+    border-top: 2px solid var(--ink);
+    margin: 0 0 24px 0;
+}
+.methodology-header {
+    font-style: italic;
+    font-size: 10.5pt;
+    color: var(--ink-soft);
+    background: var(--bg-soft);
+    border-left: 3px solid var(--accent);
+    padding: 16px 20px;
+    margin: 0 0 36px 0;
+    line-height: 1.55;
+}
+
+/* ---- Section labels (small uppercase tags above h2) ---- */
+.section-label {
+    font-family: var(--font-sans);
+    font-size: 8.5pt;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--ink-faint);
+    margin: 36px 0 4px 0;
+    padding-top: 16px;
+    border-top: 1px solid var(--rule);
+    page-break-after: avoid;
+    break-after: avoid;
+}
+
+/* ---- Headings ---- */
+h2 {
+    font-family: var(--font-sans);
+    font-size: var(--h2-size);
+    font-weight: 700;
+    margin: 0 0 18px 0;
+    color: var(--ink);
+    line-height: 1.25;
+    page-break-after: avoid;
+    break-after: avoid;
+    position: relative;
+    scroll-margin-top: 16px;
+}
+h3 {
+    font-family: var(--font-sans);
+    font-size: var(--h3-size);
+    font-weight: 600;
+    margin: 28px 0 10px 0;
+    color: var(--accent-2);
+    line-height: 1.3;
+    page-break-after: avoid;
+    break-after: avoid;
+    position: relative;
+    scroll-margin-top: 16px;
+}
+
+/* ---- Header anchor links (HTML only; hidden in print) ---- */
+.header-anchor {
+    display: inline-block;
+    margin-left: 0.4em;
+    padding: 0 0.2em;
+    color: var(--anchor);
+    text-decoration: none;
+    opacity: 0;
+    transition: opacity 0.15s ease, color 0.15s ease;
+    font-weight: 400;
+    font-size: 0.85em;
+    vertical-align: baseline;
+    cursor: pointer;
+    user-select: none;
+}
+h2:hover .header-anchor,
+h3:hover .header-anchor,
+.header-anchor:focus {
+    opacity: 1;
+}
+.header-anchor:hover {
+    color: var(--anchor-hover);
+}
+.header-anchor.copied {
+    color: var(--confirm-strong);
+    opacity: 1;
+}
+.header-anchor.copied::after {
+    content: " copied";
+    font-size: 0.85em;
+    font-style: italic;
+    color: var(--confirm-strong);
+}
+@media print {
+    .header-anchor {
+        display: none;
+    }
+}
+
+/* ---- Body text ---- */
+p {
+    margin: 0 0 14px 0;
+    orphans: 3;
+    widows: 3;
+}
+p.intro-table {
+    page-break-after: avoid;
+    break-after: avoid;
+}
+strong { font-weight: 700; color: var(--ink); }
+em { font-style: italic; }
+
+/* ---- Links ---- */
+a {
+    color: var(--link);
+    text-decoration: none;
+    border-bottom: 1px solid var(--link-underline);
+    overflow-wrap: break-word;
+}
+a:hover {
+    color: var(--link-hover);
+    border-bottom-color: var(--link-hover);
+}
+
+/* ---- Lists ---- */
+ul, ol {
+    margin: 0 0 14px 0;
+    padding-left: 24px;
+}
+li {
+    margin: 0 0 6px 0;
+    line-height: 1.55;
+}
+
+/* ---- Tables ---- */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0 22px 0;
+    font-size: 10pt;
+    page-break-inside: avoid;
+    break-inside: avoid;
+    page-break-before: avoid;
+    break-before: avoid;
+}
+th, td {
+    padding: 8px 10px;
+    text-align: left;
+    border-bottom: 1px solid var(--rule);
+    vertical-align: top;
+}
+th {
+    background: var(--bg-soft);
+    font-family: var(--font-sans);
+    font-weight: 600;
+    font-size: 9.5pt;
+    color: var(--accent-2);
+    border-bottom: 2px solid var(--accent);
+}
+tbody tr:hover { background: var(--bg); }
+
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+tbody tr:last-child td {
+    border-bottom: 2px solid var(--accent);
+}
+
+/* ---- Blockquotes (source notes, verbatim quotes) ---- */
+blockquote {
+    margin: 14px 0 18px 0;
+    padding: 14px 20px;
+    background: var(--bg-soft);
+    border-left: 3px solid var(--accent);
+    font-size: 10.5pt;
+    color: var(--ink-soft);
+    page-break-inside: avoid;
+    break-inside: avoid;
+}
+blockquote p { margin: 0 0 8px 0; }
+blockquote p:last-child { margin-bottom: 0; }
+blockquote ol, blockquote ul {
+    margin: 8px 0;
+}
+
+/* ---- Stat panels (<div class="data-section" markdown="1">; see statPanels
+   in report.mjs). Navy rule rather than the blockquote's gold, so a panel of
+   headline figures never reads as a quotation. ---- */
+.data-section {
+    margin: 16px 0 22px 0;
+    padding: 16px 22px;
+    background: var(--bg-soft);
+    border-left: 3px solid var(--accent-2);
+    page-break-inside: avoid;
+    break-inside: avoid;
+}
+.data-section .stat {
+    margin: 6px 0 4px 0;
+    line-height: 1.35;
+}
+.data-section .stat-figure {
+    font-family: var(--font-sans);
+    font-size: 1.6em;
+    font-weight: 700;
+    color: var(--accent-2);
+    font-variant-numeric: tabular-nums;
+    margin-right: 0.35em;
+}
+.data-section .stat-label {
+    color: var(--ink-soft);
+}
+.data-section > p:not(.stat) {
+    margin: 10px 0 0 0;
+}
+.data-section > :first-child { margin-top: 0; }
+.data-section > :last-child { margin-bottom: 0; }
+
+/* ---- HR ---- */
+hr {
+    border: 0;
+    border-top: 1px solid var(--rule);
+    margin: 32px 0;
+}
+
+/* ---- Inline code ---- */
+code {
+    font-family: var(--font-mono);
+    font-size: 9.5pt;
+    background: var(--bg-soft);
+    padding: 2px 5px;
+    border-radius: 3px;
+    color: var(--accent-2);
+    overflow-wrap: break-word;
+}
+
+/* ---- Other Formats footer ---- */
+.formats-section {
+    margin-top: 40px;
+    padding-top: 24px;
+    border-top: 2px solid var(--ink);
+}
+.format-cards {
+    display: grid;
+    gap: 12px;
+    margin: 18px 0;
+    page-break-inside: avoid;
+    break-inside: avoid;
+}
+.format-cards.cols-3 { grid-template-columns: repeat(3, 1fr); }
+.format-cards.cols-4 { grid-template-columns: repeat(4, 1fr); }
+@media screen and (max-width: 700px) {
+    .format-cards.cols-3,
+    .format-cards.cols-4 { grid-template-columns: repeat(2, 1fr); }
+}
+.format-card {
+    border: 1px solid var(--rule);
+    background: var(--bg);
+    padding: 14px;
+    text-align: left;
+    border-radius: 4px;
+    page-break-inside: avoid;
+}
+.format-card-icon { font-size: 18pt; margin-bottom: 4px; }
+.format-card-title {
+    font-family: var(--font-sans);
+    font-weight: 700;
+    font-size: 10.5pt;
+    margin-bottom: 4px;
+}
+.format-card-desc { font-size: 9pt; color: var(--ink-mute); line-height: 1.4; }
+.format-card a { display: block; }
+
+/* ---- Footer ----
+   Two parts: .footer-id is the site-wide identity/disclaimer line, identical
+   on every page; .footer-note is the optional per-page line (sources, method,
+   "not a lawyer"). See siteFooterHtml() in _build/links.mjs. */
+/* @footer-css:start — generated from _build/footer.css; do not edit here, run: npm run sync:footer-css */
+.page-note {
+  /* Declared here, not inherited: this block is dropped into arbitrary
+     stylesheets and not all of them carry a global border-box reset (404.html
+     does not), and without it the 512px cap applies to the content box and the
+     wrap widens by the padding. */
+  box-sizing: border-box;
+  /* max-width + horizontal padding are px (not rem/ch) so a page's root
+     font-size can't rescale the wrap — the line breaks are identical everywhere. */
+  max-width: 512px;
+  margin: 3rem auto 2.5rem;
+  padding: 1.75rem 20px 0;
+  border-top: 1px solid var(--rule, rgba(0, 0, 0, 0.14));
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 13px;
+  line-height: 1.55;
+  font-style: italic;
+  text-align: center;
+  color: var(--ink-mute, var(--ink-faint, var(--faint, #6b7280)));
+}
+/* a[href] rather than a bare `a`: see the note on the bar's link rule below. */
+.page-note a[href] { color: inherit; }
+
+.site-footer {
+  background: var(--banner-bg, linear-gradient(180deg, #0f2a4a, #143862));
+  border-top: var(--banner-border, 3px solid #e8a800);
+  color: var(--banner-ink, #dde8f5);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 13px;
+  line-height: 1.55;
+}
+.site-footer-inner {
+  /* Declared here, not inherited: this block is dropped into arbitrary
+     stylesheets and not all of them carry a global border-box reset (404.html
+     does not), and without it the 512px cap applies to the content box and the
+     wrap widens by the padding. */
+  box-sizing: border-box;
+  max-width: 512px;
+  margin: 0 auto;
+  /* Horizontal padding is a LITERAL, like the wrap width above: with
+     box-sizing:border-box the text column is 512px minus this padding, so a
+     per-surface var here (--gutter is 30px on reports, 24px via style.css,
+     20px elsewhere) silently re-wraps the footer differently on every
+     surface. That is the drift this whole file exists to prevent. */
+  padding: 1.15rem 20px;
+  text-align: center;
+}
+.site-footer strong { color: var(--crumb-current, #ffffff); font-weight: 600; }
+/* Two classes deep on purpose. A host stylesheet's own link rule reaches (0,1,2)
+   easily -- style.css carries `body.bluegold a`, which the video transcript
+   pages opt into -- and that outranks a flat `.site-footer a` (0,1,1) whatever
+   the source order, repainting the footer's email link in the page's link
+   colour instead of the banner gold. Routing through the inner wrapper puts
+   these at (0,2,1), above any `body.<class> a`. */
+.site-footer .site-footer-inner a {
+  color: var(--crumb-link, #e8a800);
+  border-bottom: 1px solid transparent;
+  text-decoration: none;
+}
+.site-footer .site-footer-inner a:hover {
+  color: var(--crumb-link-hover, #ffffff);
+  border-bottom-color: currentColor;
+}
+
+/* Sticking: body becomes a column flex container and the bar takes
+   margin-top:auto, which absorbs only space that is genuinely free. So the bar
+   sits at the viewport bottom on a page shorter than the viewport, and simply
+   follows the content on a longer one — it never reserves scrolling space.
+   Screen only; print keeps plain block flow. */
+@media screen {
+  body {
+    min-height: 100vh;
+    min-height: 100svh;   /* excludes mobile browser chrome where supported */
+    display: flex;
+    flex-direction: column;
+  }
+  .site-footer { margin-top: auto; }
+}
+
+@media print {
+  /* On paper the split is undone: no full-bleed colour, and the note and the
+     identity close back up into the single quiet block the PDFs had before. */
+  .site-footer {
+    background: none;
+    border-top: 1px solid var(--rule, rgba(0, 0, 0, 0.14));
+    color: var(--ink-mute, var(--ink-faint, var(--faint, #6b7280)));
+  }
+  /* The note immediately above already drew that rule — a second one here
+     would stack two hairlines a few points apart. */
+  .page-note + .site-footer { border-top: none; }
+  .site-footer-inner { max-width: 512px; padding: 0; }
+  .page-note { margin-bottom: 0.6rem; }
+  .site-footer strong { color: var(--ink-soft, inherit); }
+  .site-footer .site-footer-inner a { color: inherit; }
+}
+/* @footer-css:end */
+
+/* ---- Confirmation glyphs ---- */
+h3 .conf-mark {
+    color: var(--confirm);
+    font-size: 11pt;
+    margin-right: 4px;
+}
+
+
+.subpage {
+    background: var(--bg-page);
+    box-shadow: 0 0 0 1px rgba(0,0,0,0.04);
+}
+
+.subpage { margin: 0; }.subpage .tp {
+  --surface: #fcfcfb; --page: #f9f9f7;
+  --ink: #0b0b0b; --ink2: #52514e; --muted: #898781;
+  --grid: #e1e0d9; --axis: #c3c2b7; --border: rgba(11, 11, 11, 0.10);
+  --andover: #2a78d6; --peer: #eb6834; --state: #1baf7a; --other: #c3c2b7;
+  --band: rgba(137, 135, 129, 0.14);
+  background: var(--page); color: var(--ink);
+  font: 15px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; padding: 20px 16px;
+}.subpage .tp .wrap { max-width: 980px; margin: 0 auto; }.subpage .tp h1 { font-size: 24px; font-weight: 600; margin: 0 0 4px; }.subpage .tp .sub { color: var(--ink2); margin: 0 0 16px; }.subpage .tp .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px 20px 12px; margin-bottom: 20px; }.subpage .tp .card h2 { font-size: 17px; font-weight: 600; margin: 0 0 2px; }.subpage .tp .note { color: var(--ink2); font-size: 14px; margin: 0 0 12px; }.subpage .tp .controls { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; align-items: center; }.subpage .tp .controls .spacer { flex: 1; }.subpage .tp .controls .lab { color: var(--ink2); font-size: 13px; }.subpage .tp button, .subpage .tp select { font: inherit; font-size: 14px; padding: 6px 12px; border-radius: 8px; cursor: pointer;
+  border: 1px solid var(--border); background: var(--surface); color: var(--ink); }.subpage .tp select { padding: 5px 8px; }.subpage .tp button[aria-pressed="true"] { background: var(--ink); color: var(--surface); }.subpage .tp .legend { display: flex; gap: 16px; flex-wrap: wrap; font-size: 13px; color: var(--ink2); margin: 4px 0 8px; }.subpage .tp .legend span { display: inline-flex; align-items: center; gap: 6px; }.subpage .tp .k-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }.subpage .tp .k-line { width: 18px; height: 2px; display: inline-block; border-radius: 1px; }.subpage .tp .k-band { width: 18px; height: 10px; display: inline-block; background: var(--band); border-radius: 2px; }.subpage .tp svg { display: block; width: 100%; height: auto; overflow: visible; }.subpage .tp svg text { font-family: inherit; }.subpage .tp .tick { fill: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }.subpage .tp .lbl { fill: var(--ink); font-size: 13px; font-weight: 600; }.subpage .tp .lbl2 { fill: var(--ink2); font-size: 12px; }.subpage .tp .rowlbl { fill: var(--ink); font-size: 14px; font-weight: 600; }.subpage .tp .gridl { stroke: var(--grid); stroke-width: 1; }.subpage .tp .axisl { stroke: var(--axis); stroke-width: 1; }.subpage .tp .tip { position: fixed; pointer-events: none; background: var(--surface); color: var(--ink);
+  border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; font-size: 13px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, .12); display: none; z-index: 10; max-width: 300px; }.subpage .tp .tip b { font-weight: 600; }.subpage .tp .tip .m { color: var(--ink2); }.subpage .tp table { border-collapse: collapse; width: 100%; font-size: 13px; }.subpage .tp th, .subpage .tp td { padding: 6px 8px; text-align: right; border-bottom: 1px solid var(--grid); font-variant-numeric: tabular-nums; }.subpage .tp th:first-child, .subpage .tp td:first-child { text-align: left; }.subpage .tp th { color: var(--ink2); font-weight: 600; cursor: pointer; user-select: none; position: sticky; top: 0; background: var(--surface); }.subpage .tp tr.andover td { font-weight: 700; }.subpage .tp .tablewrap { max-height: 480px; overflow: auto; }.subpage .tp .foot { color: var(--muted); font-size: 12px; margin-top: 8px; }
+
+
+.subpage {
+    max-width: var(--measure);
+    margin-left: auto;
+    margin-right: auto;
+}
+@media print {
+    .page-banner, .site-footer { display: none; }
+    body { background: #fff; }
+    .subpage { max-width: none; box-shadow: none; }
+}
+</style>
+</head>
+<body>
+<div class="page-banner">
+  <nav class="page-banner-inner crumbs">
+    <a href="/">Home</a><span class="sep">›</span><a href="/reports/">Reports</a><span class="sep">›</span><a href="/reports/aes/">Andover Elementary</a><span class="sep">›</span><a href="../">Teacher Pay in Context</a><span class="sep">›</span><span class="current">Explore the Data</span>
+  </nav>
+</div>
+<div class="subpage">
+<div class="tp">
+<div class="wrap">
+  <h1>Teacher pay in context: explore the data</h1>
+  <p class="sub">2026-27 base salary from each district's teachers' contract. One step a year; no longevity
+    or stipends. <span id="nsub"></span></p>
+
+  <div class="controls" role="group" aria-label="Comparison group">
+    <button id="g-peer" aria-pressed="true">Elementary-only peers</button>
+    <button id="g-all" aria-pressed="false">All Connecticut districts</button>
+    <span class="spacer"></span>
+    <label for="cmp" class="lab">Compare with</label>
+    <select id="cmp"></select>
+  </div>
+  <div class="controls" role="group" aria-label="Career path">
+    <span class="lab">Career path:</span>
+    <label for="maAt" class="lab">master's at year</label>
+    <select id="maAt"></select>
+    <label for="sixAt" class="lab">sixth-year at year</label>
+    <select id="sixAt"></select>
+    <button id="resetPath" title="Back to master's at 5, sixth-year at 12">Reset</button>
+  </div>
+
+  <section class="card">
+    <h2>Andover reaches its top step first, then levels off below the median</h2>
+    <p class="note" id="curve-note"></p>
+    <div class="legend" id="curve-legend"></div>
+    <svg id="curve" viewBox="0 0 940 400" role="img" aria-label="Career salary curves"></svg>
+  </section>
+
+  <section class="card">
+    <h2>Five measures, one dot per district</h2>
+    <p class="note">Each row is its own scale. Further right is better, except years to the top, where left is faster.</p>
+    <div class="legend" id="strip-legend"></div>
+    <svg id="strips" viewBox="0 0 940 480" role="img" aria-label="Distribution of five pay measures"></svg>
+  </section>
+
+  <section class="card">
+    <h2>Speed versus ceiling</h2>
+    <p class="note">Years to reach the top step against the top salary on the sixth-year column.</p>
+    <div class="legend" id="scatter-legend"></div>
+    <svg id="scatter" viewBox="0 0 940 440" role="img" aria-label="Years to top versus top salary"></svg>
+  </section>
+
+  <section class="card">
+    <h2>All districts</h2>
+    <p class="note">Click a column heading to sort. Ranks are within the selected group.</p>
+    <div class="tablewrap"><table id="tbl"></table></div>
+    <p class="foot">Sources: each district's teachers' collective bargaining agreement, 2026-27 salary
+      schedule. Master's and sixth-year columns chosen per contract. The career path keeps a teacher's step
+      when the degree changes; 30-year earnings sum years 0 to 29 at today's schedule. Peers: the 45
+      Connecticut districts that operate only elementary grades (Norwich excluded); 37 have a 2026-27
+      schedule in hand.</p>
+  </section>
+</div>
+<div class="tip" id="tip" role="tooltip"></div>
+</div>
+<script>
+(() => {
+  const DATA = [{"d":"Andover","peer":true,"start":53777,"ma10":96765,"top":100460,"ytm":9,"lba":[53777,55761,58020,60315,62638,67433,69886,73285,77769,87967,87967,87967,87967,87967,87967,87967,87967,87967,87967,87967,87967,87967,87967,87967,87967,87967,87967,87967,87967,87967,87967],"lma":[59885,61807,63992,66206,68463,73086,75465,78793,84634,96765,96765,96765,96765,96765,96765,96765,96765,96765,96765,96765,96765,96765,96765,96765,96765,96765,96765,96765,96765,96765,96765],"l6":[62712,64666,66880,69121,71408,76092,78496,81883,87908,100460,100460,100460,100460,100460,100460,100460,100460,100460,100460,100460,100460,100460,100460,100460,100460,100460,100460,100460,100460,100460,100460]},{"d":"Ansonia","peer":false,"start":60900,"ma10":86963,"top":105824,"ytm":14,"lba":[60900,62727,64609,66547,68544,70599,72718,74900,74900,74900,74900,74900,74900,74900,74900,74900,74900,74900,74900,74900,74900,74900,74900,74900,74900,74900,74900,74900,74900,74900,74900],"lma":[64708,66649,68649,70707,72829,75014,77264,79582,81970,84429,86963,89572,92260,95027,97878,97878,97878,97878,97878,97878,97878,97878,97878,97878,97878,97878,97878,97878,97878,97878,97878],"l6":[69962,72060,74222,76449,78742,81104,83538,86044,88626,91285,94023,96844,99750,102742,105824,105824,105824,105824,105824,105824,105824,105824,105824,105824,105824,105824,105824,105824,105824,105824,105824]},{"d":"Ashford","peer":true,"start":48678,"ma10":79708,"top":92351,"ytm":12,"lba":[48678,50111,51726,53519,55491,57641,59974,62484,65197,68070,73347,77199,81051,81051,81051,81051,81051,81051,81051,81051,81051,81051,81051,81051,81051,81051,81051,81051,81051,81051,81051],"lma":[51940,53375,54984,57071,59662,62153,64549,67680,70762,74643,79708,84211,88714,88714,88714,88714,88714,88714,88714,88714,88714,88714,88714,88714,88714,88714,88714,88714,88714,88714,88714],"l6":[55198,56782,58247,60745,63585,65762,68673,72132,74467,78612,84180,88266,92351,92351,92351,92351,92351,92351,92351,92351,92351,92351,92351,92351,92351,92351,92351,92351,92351,92351,92351]},{"d":"Avon","peer":false,"start":68104,"ma10":101509,"top":126208,"ytm":11,"lba":[68104,70225,72347,74469,76591,78713,80834,82956,85078,87200,89322,89322,89322,89322,89322,89322,89322,89322,89322,89322,89322,89322,89322,89322,89322,89322,89322,89322,89322,89322,89322],"lma":[74986,77638,80291,82943,85595,88247,90900,93552,96204,98856,101509,114884,114884,114884,114884,114884,114884,114884,114884,114884,114884,114884,114884,114884,114884,114884,114884,114884,114884,114884,114884],"l6":[79647,82830,86012,89195,92378,95560,98743,101926,105108,108291,111474,126208,126208,126208,126208,126208,126208,126208,126208,126208,126208,126208,126208,126208,126208,126208,126208,126208,126208,126208,126208]},{"d":"Barkhamsted","peer":true,"start":45348,"ma10":84080,"top":109121,"ytm":13,"lba":[45348,47531,49819,52216,54730,57365,60125,63019,66053,70882,75711,75711,75711,75711,75711,75711,75711,75711,75711,75711,75711,75711,75711,75711,75711,75711,75711,75711,75711,75711,75711],"lma":[50783,53410,56171,59076,62132,65345,68694,72277,76015,79945,84080,90875,96915,102955,102955,102955,102955,102955,102955,102955,102955,102955,102955,102955,102955,102955,102955,102955,102955,102955,102955],"l6":[56166,58846,61654,64594,67676,70905,74288,77831,81545,85433,89510,96515,102818,109121,109121,109121,109121,109121,109121,109121,109121,109121,109121,109121,109121,109121,109121,109121,109121,109121,109121]},{"d":"Berlin","peer":false,"start":54797,"ma10":97742,"top":110926,"ytm":12,"lba":[54797,56646,58551,60527,62577,64695,67679,71328,75077,80127,84793,84793,84793,84793,84793,84793,84793,84793,84793,84793,84793,84793,84793,84793,84793,84793,84793,84793,84793,84793,84793],"lma":[60507,62668,64913,67235,69646,72148,75809,80733,85588,91430,97742,103583,103583,103583,103583,103583,103583,103583,103583,103583,103583,103583,103583,103583,103583,103583,103583,103583,103583,103583,103583],"l6":[63863,66153,68524,70983,73533,76180,80109,84661,88969,93972,98661,105045,110926,110926,110926,110926,110926,110926,110926,110926,110926,110926,110926,110926,110926,110926,110926,110926,110926,110926,110926]},{"d":"Bethany","peer":true,"start":57934,"ma10":78401,"top":100650,"ytm":15,"lba":[57934,59441,60986,62573,64199,65869,67581,69339,71518,73663,76242,78910,82066,85350,88764,92768,92768,92768,92768,92768,92768,92768,92768,92768,92768,92768,92768,92768,92768,92768,92768],"lma":[59604,61153,62743,64374,66049,67766,69527,71335,73543,75749,78401,81145,84391,87766,91277,95394,95394,95394,95394,95394,95394,95394,95394,95394,95394,95394,95394,95394,95394,95394,95394],"l6":[62944,64580,66260,67983,69751,71565,73425,75333,77594,79922,82720,85616,89041,92602,96306,100650,100650,100650,100650,100650,100650,100650,100650,100650,100650,100650,100650,100650,100650,100650,100650]},{"d":"Bethel","peer":false,"start":55455,"ma10":79126,"top":116576,"ytm":16,"lba":[55455,56405,57372,58356,59357,60373,61407,62460,63533,64621,65729,66856,74732,74732,74732,74732,74732,74732,74732,74732,74732,74732,74732,74732,74732,74732,74732,74732,74732,74732,74732],"lma":[60189,61857,63574,65338,67149,69011,70926,72894,74913,76992,79126,81321,83577,85893,88276,90724,102468,102468,102468,102468,102468,102468,102468,102468,102468,102468,102468,102468,102468,102468,102468],"l6":[67967,69886,71858,73884,75968,78111,80316,82580,84910,87308,89769,92301,94906,97584,100336,103167,116576,116576,116576,116576,116576,116576,116576,116576,116576,116576,116576,116576,116576,116576,116576]},{"d":"Bloomfield","peer":false,"start":54999,"ma10":93047,"top":112147,"ytm":11,"lba":[54999,57039,59079,61119,63159,65200,68683,72193,75594,78989,83936,94985,94985,94985,94985,94985,94985,94985,94985,94985,94985,94985,94985,94985,94985,94985,94985,94985,94985,94985,94985],"lma":[57350,59390,61790,64659,67783,71141,75120,79221,83245,87287,93047,105388,105388,105388,105388,105388,105388,105388,105388,105388,105388,105388,105388,105388,105388,105388,105388,105388,105388,105388,105388],"l6":[60960,63246,66108,69998,74094,77883,82017,85970,89761,93551,99170,112147,112147,112147,112147,112147,112147,112147,112147,112147,112147,112147,112147,112147,112147,112147,112147,112147,112147,112147,112147]},{"d":"Bolton","peer":false,"start":52334,"ma10":95624,"top":100580,"ytm":9,"lba":[52334,54814,57417,60139,62991,65980,69108,72389,75327,82953,82953,82953,82953,82953,82953,82953,82953,82953,82953,82953,82953,82953,82953,82953,82953,82953,82953,82953,82953,82953,82953],"lma":[59892,62789,65827,69011,72350,75849,79517,83365,86792,95624,95624,95624,95624,95624,95624,95624,95624,95624,95624,95624,95624,95624,95624,95624,95624,95624,95624,95624,95624,95624,95624],"l6":[64662,67568,70606,73783,77097,80565,84187,87973,91433,100580,100580,100580,100580,100580,100580,100580,100580,100580,100580,100580,100580,100580,100580,100580,100580,100580,100580,100580,100580,100580,100580]},{"d":"Bozrah","peer":true,"start":49878,"ma10":86664,"top":98485,"ytm":12,"lba":[49878,51945,54264,56818,59611,62623,65870,69510,73063,76988,80810,84898,90350,90350,90350,90350,90350,90350,90350,90350,90350,90350,90350,90350,90350,90350,90350,90350,90350,90350,90350],"lma":[54676,56859,59267,61931,64810,67909,71265,74860,78651,82754,86664,90839,96674,96674,96674,96674,96674,96674,96674,96674,96674,96674,96674,96674,96674,96674,96674,96674,96674,96674,96674],"l6":[56322,58507,60911,63551,66438,69534,72891,76463,80273,84419,88347,92543,98485,98485,98485,98485,98485,98485,98485,98485,98485,98485,98485,98485,98485,98485,98485,98485,98485,98485,98485]},{"d":"Branford","peer":false,"start":56974,"ma10":88172,"top":108962,"ytm":12,"lba":[56974,58163,59809,61291,63342,64741,67643,71044,75013,79843,84668,89108,100989,100989,100989,100989,100989,100989,100989,100989,100989,100989,100989,100989,100989,100989,100989,100989,100989,100989,100989],"lma":[59916,61102,62524,64240,66290,67680,70590,73994,77954,82786,88172,93155,104410,104410,104410,104410,104410,104410,104410,104410,104410,104410,104410,104410,104410,104410,104410,104410,104410,104410,104410],"l6":[63845,65032,66454,68161,70217,71611,74510,77921,81885,86714,92230,97323,108962,108962,108962,108962,108962,108962,108962,108962,108962,108962,108962,108962,108962,108962,108962,108962,108962,108962,108962]},{"d":"Bridgeport","peer":false,"start":51079,"ma10":97635,"top":107539,"ytm":10,"lba":[51079,52825,54571,56317,58064,59810,61730,66100,70459,73770,83715,83715,83715,83715,83715,83715,83715,83715,83715,83715,83715,83715,83715,83715,83715,83715,83715,83715,83715,83715,83715],"lma":[53699,55821,58209,61251,64292,67331,70372,76280,81770,85833,97635,97635,97635,97635,97635,97635,97635,97635,97635,97635,97635,97635,97635,97635,97635,97635,97635,97635,97635,97635,97635],"l6":[55444,57774,60815,65160,69504,73848,78191,84357,90235,94626,107539,107539,107539,107539,107539,107539,107539,107539,107539,107539,107539,107539,107539,107539,107539,107539,107539,107539,107539,107539,107539]},{"d":"Bristol","peer":false,"start":52617,"ma10":96603,"top":115520,"ytm":11,"lba":[52617,56048,59478,62907,66338,69768,73197,76628,80058,83568,87078,97122,97122,97122,97122,97122,97122,97122,97122,97122,97122,97122,97122,97122,97122,97122,97122,97122,97122,97122,97122],"lma":[58563,62344,66124,69905,73684,77466,81248,85028,88809,92706,96603,107750,107750,107750,107750,107750,107750,107750,107750,107750,107750,107750,107750,107750,107750,107750,107750,107750,107750,107750,107750],"l6":[62687,66753,70818,74886,78951,83017,87083,91151,95216,99393,103570,115520,115520,115520,115520,115520,115520,115520,115520,115520,115520,115520,115520,115520,115520,115520,115520,115520,115520,115520,115520]},{"d":"Brookfield","peer":false,"start":58948,"ma10":95044,"top":116247,"ytm":13,"lba":[58948,61713,64240,66873,69618,72481,75575,78729,81977,84821,84821,84821,84821,84821,84821,84821,84821,84821,84821,84821,84821,84821,84821,84821,84821,84821,84821,84821,84821,84821,84821],"lma":[62526,65497,68215,71050,74006,77091,80429,83831,87337,90993,95044,99353,103550,108105,108105,108105,108105,108105,108105,108105,108105,108105,108105,108105,108105,108105,108105,108105,108105,108105,108105],"l6":[67068,70260,73183,76231,79411,82729,86317,89973,93746,97678,102031,106660,111262,116247,116247,116247,116247,116247,116247,116247,116247,116247,116247,116247,116247,116247,116247,116247,116247,116247,116247]},{"d":"Brooklyn","peer":true,"start":52144,"ma10":96265,"top":98211,"ytm":10,"lba":[52144,54263,56384,58503,61045,63588,66130,69097,72064,78025,86061,86061,86061,86061,86061,86061,86061,86061,86061,86061,86061,86061,86061,86061,86061,86061,86061,86061,86061,86061,86061],"lma":[57655,59773,61894,64435,66978,69944,73334,76725,80115,87029,96265,96265,96265,96265,96265,96265,96265,96265,96265,96265,96265,96265,96265,96265,96265,96265,96265,96265,96265,96265,96265],"l6":[61894,64012,66130,68674,71216,73758,76725,79693,82660,89251,98211,98211,98211,98211,98211,98211,98211,98211,98211,98211,98211,98211,98211,98211,98211,98211,98211,98211,98211,98211,98211]},{"d":"Canaan","peer":true,"start":53526,"ma10":97427,"top":103597,"ytm":9,"lba":[53526,55532,57615,59775,62165,64653,67466,71779,75690,83678,83678,83678,83678,83678,83678,83678,83678,83678,83678,83678,83678,83678,83678,83678,83678,83678,83678,83678,83678,83678,83678],"lma":[60149,63158,66314,69630,73113,76767,80349,85047,89152,97427,97427,97427,97427,97427,97427,97427,97427,97427,97427,97427,97427,97427,97427,97427,97427,97427,97427,97427,97427,97427,97427],"l6":[62786,65958,69222,72683,77407,82437,85985,90930,95155,103597,103597,103597,103597,103597,103597,103597,103597,103597,103597,103597,103597,103597,103597,103597,103597,103597,103597,103597,103597,103597,103597]},{"d":"Canterbury","peer":true,"start":49820,"ma10":79107,"top":102751,"ytm":14,"lba":[49820,51205,52587,53971,55355,56936,58514,60098,61675,63259,64841,66420,68640,73864,73864,73864,73864,73864,73864,73864,73864,73864,73864,73864,73864,73864,73864,73864,73864,73864,73864],"lma":[59840,61671,63499,65335,67165,68998,70834,72685,74535,76842,79107,81917,85795,91927,97515,97515,97515,97515,97515,97515,97515,97515,97515,97515,97515,97515,97515,97515,97515,97515,97515],"l6":[64977,66687,68450,70266,72135,73979,75964,78003,80102,82268,84495,86786,90716,96898,102751,102751,102751,102751,102751,102751,102751,102751,102751,102751,102751,102751,102751,102751,102751,102751,102751]},{"d":"Canton","peer":false,"start":50227,"ma10":96077,"top":111999,"ytm":11,"lba":[50227,51661,53198,54062,55597,57262,59117,62637,66611,72826,79041,79041,79041,79041,79041,79041,79041,79041,79041,79041,79041,79041,79041,79041,79041,79041,79041,79041,79041,79041,79041],"lma":[55720,57385,59059,60711,63876,67828,72055,77457,82296,87499,96077,104654,104654,104654,104654,104654,104654,104654,104654,104654,104654,104654,104654,104654,104654,104654,104654,104654,104654,104654,104654],"l6":[58348,60318,62855,65228,69267,73588,78269,84094,88920,94111,103055,111999,111999,111999,111999,111999,111999,111999,111999,111999,111999,111999,111999,111999,111999,111999,111999,111999,111999,111999,111999]},{"d":"Cheshire","peer":false,"start":55279,"ma10":94048,"top":110397,"ytm":12,"lba":[55279,56746,58214,59683,60906,62250,63962,66164,68610,73747,79005,83531,88067,88067,88067,88067,88067,88067,88067,88067,88067,88067,88067,88067,88067,88067,88067,88067,88067,88067,88067],"lma":[59804,62129,64330,66654,68977,71790,74480,77538,81452,87812,94048,97229,103288,103288,103288,103288,103288,103288,103288,103288,103288,103288,103288,103288,103288,103288,103288,103288,103288,103288,103288],"l6":[65553,68121,70322,73013,75459,78517,82064,85365,89034,95150,101142,104201,110397,110397,110397,110397,110397,110397,110397,110397,110397,110397,110397,110397,110397,110397,110397,110397,110397,110397,110397]},{"d":"Chester","peer":true,"start":54540,"ma10":99837,"top":104830,"ytm":10,"lba":[54540,56722,58991,61350,63804,66356,69010,71770,74642,80344,85237,85237,85237,85237,85237,85237,85237,85237,85237,85237,85237,85237,85237,85237,85237,85237,85237,85237,85237,85237,85237],"lma":[60657,63448,66366,69419,72613,75953,79447,83101,86924,94106,99837,99837,99837,99837,99837,99837,99837,99837,99837,99837,99837,99837,99837,99837,99837,99837,99837,99837,99837,99837,99837],"l6":[64244,67134,70156,73313,76611,80059,83661,87426,91360,98813,104830,104830,104830,104830,104830,104830,104830,104830,104830,104830,104830,104830,104830,104830,104830,104830,104830,104830,104830,104830,104830]},{"d":"Clinton","peer":false,"start":52283,"ma10":99834,"top":107214,"ytm":9,"lba":[52283,55874,59427,63868,68639,71171,73704,76472,79624,91266,91266,91266,91266,91266,91266,91266,91266,91266,91266,91266,91266,91266,91266,91266,91266,91266,91266,91266,91266,91266,91266],"lma":[56624,60626,64655,69609,74946,77785,80621,83649,87098,99834,99834,99834,99834,99834,99834,99834,99834,99834,99834,99834,99834,99834,99834,99834,99834,99834,99834,99834,99834,99834,99834],"l6":[59414,63901,68494,74078,80119,83351,86583,89833,93536,107214,107214,107214,107214,107214,107214,107214,107214,107214,107214,107214,107214,107214,107214,107214,107214,107214,107214,107214,107214,107214,107214]},{"d":"Colchester","peer":false,"start":57856,"ma10":97378,"top":99877,"ytm":11,"lba":[57856,58941,60147,61884,63621,66206,68701,72143,75773,79603,83644,81776,81776,81776,81776,81776,81776,81776,81776,81776,81776,81776,81776,81776,81776,81776,81776,81776,81776,81776,81776],"lma":[59467,60527,61704,63416,65249,69534,74457,79581,85090,91012,97378,98091,98091,98091,98091,98091,98091,98091,98091,98091,98091,98091,98091,98091,98091,98091,98091,98091,98091,98091,98091],"l6":[61083,62113,63271,64950,66670,70691,75702,80920,86529,92559,99040,99877,99877,99877,99877,99877,99877,99877,99877,99877,99877,99877,99877,99877,99877,99877,99877,99877,99877,99877,99877]},{"d":"Colebrook","peer":true,"start":47020,"ma10":83342,"top":108134,"ytm":14,"lba":[47020,50001,52982,55961,58941,61920,64902,67881,73108,73108,73108,73108,73108,73108,73108,73108,73108,73108,73108,73108,73108,73108,73108,73108,73108,73108,73108,73108,73108,73108,73108],"lma":[51520,54702,57888,61068,64252,67433,70613,73797,76980,80160,83342,86522,90255,95995,102214,102214,102214,102214,102214,102214,102214,102214,102214,102214,102214,102214,102214,102214,102214,102214,102214],"l6":[55897,59153,62410,65668,68923,72472,75437,78691,81951,85206,88461,91719,95578,101523,108134,108134,108134,108134,108134,108134,108134,108134,108134,108134,108134,108134,108134,108134,108134,108134,108134]},{"d":"Columbia","peer":true,"start":52928,"ma10":102093,"top":105238,"ytm":10,"lba":[52928,55699,58614,61681,64912,68309,71886,75648,79608,83774,92096,92096,92096,92096,92096,92096,92096,92096,92096,92096,92096,92096,92096,92096,92096,92096,92096,92096,92096,92096,92096],"lma":[53568,56887,60414,64156,68133,72355,76840,81602,86659,92030,102093,102093,102093,102093,102093,102093,102093,102093,102093,102093,102093,102093,102093,102093,102093,102093,102093,102093,102093,102093,102093],"l6":[57279,60543,63992,67639,71494,75569,79877,84427,89239,94326,105238,105238,105238,105238,105238,105238,105238,105238,105238,105238,105238,105238,105238,105238,105238,105238,105238,105238,105238,105238,105238]},{"d":"Cornwall","peer":true,"start":51826,"ma10":94803,"top":107356,"ytm":11,"lba":[51826,53643,55529,57482,59510,61754,64091,66247,70963,75970,80652,85617,85617,85617,85617,85617,85617,85617,85617,85617,85617,85617,85617,85617,85617,85617,85617,85617,85617,85617,85617],"lma":[57306,59860,62686,65650,68761,72032,75463,80222,84565,89251,94803,100690,100690,100690,100690,100690,100690,100690,100690,100690,100690,100690,100690,100690,100690,100690,100690,100690,100690,100690,100690],"l6":[58844,61537,64375,67517,71104,74694,79250,83808,89284,95123,101060,107356,107356,107356,107356,107356,107356,107356,107356,107356,107356,107356,107356,107356,107356,107356,107356,107356,107356,107356,107356]},{"d":"Cromwell","peer":false,"start":54171,"ma10":95452,"top":107086,"ytm":11,"lba":[54171,56041,57980,59995,62083,64407,66999,68750,73329,77908,82488,82488,82488,82488,82488,82488,82488,82488,82488,82488,82488,82488,82488,82488,82488,82488,82488,82488,82488,82488,82488],"lma":[58642,60813,63215,65724,68338,71232,74448,78004,82882,89167,95452,101736,101736,101736,101736,101736,101736,101736,101736,101736,101736,101736,101736,101736,101736,101736,101736,101736,101736,101736,101736],"l6":[61834,64240,66744,69351,72071,75093,78440,82162,87268,93874,100480,107086,107086,107086,107086,107086,107086,107086,107086,107086,107086,107086,107086,107086,107086,107086,107086,107086,107086,107086,107086]},{"d":"Danbury","peer":false,"start":55781,"ma10":92235,"top":115504,"ytm":14,"lba":[55781,58164,60647,63239,65939,68756,71692,74753,77947,83246,88545,93844,93844,93844,93844,93844,93844,93844,93844,93844,93844,93844,93844,93844,93844,93844,93844,93844,93844,93844,93844],"lma":[60999,63321,65731,68232,70828,73525,76324,79229,82243,87239,92235,97231,102227,107224,107224,107224,107224,107224,107224,107224,107224,107224,107224,107224,107224,107224,107224,107224,107224,107224,107224],"l6":[66308,68620,71011,73486,76048,78699,81442,84282,87221,91935,96649,101363,106077,110791,115504,115504,115504,115504,115504,115504,115504,115504,115504,115504,115504,115504,115504,115504,115504,115504,115504]},{"d":"Darien","peer":false,"start":62250,"ma10":109750,"top":129150,"ytm":14,"lba":[62250,65750,69250,72750,76250,79750,83750,87750,91750,95750,95750,95750,95750,95750,95750,95750,95750,95750,95750,95750,95750,95750,95750,95750,95750,95750,95750,95750,95750,95750,95750],"lma":[72250,75750,79250,82750,86250,89750,93750,97750,101750,105750,109750,113750,117750,121750,124650,124650,124650,124650,124650,124650,124650,124650,124650,124650,124650,124650,124650,124650,124650,124650,124650],"l6":[76750,80250,83750,87250,90750,94250,98250,102250,106250,110250,114250,118250,122250,126250,129150,129150,129150,129150,129150,129150,129150,129150,129150,129150,129150,129150,129150,129150,129150,129150,129150]},{"d":"Deep River","peer":true,"start":54540,"ma10":99837,"top":104830,"ytm":10,"lba":[54540,56722,58991,61350,63804,66356,69010,71770,74642,80344,85237,85237,85237,85237,85237,85237,85237,85237,85237,85237,85237,85237,85237,85237,85237,85237,85237,85237,85237,85237,85237],"lma":[60657,63448,66366,69419,72613,75953,79447,83101,86924,94106,99837,99837,99837,99837,99837,99837,99837,99837,99837,99837,99837,99837,99837,99837,99837,99837,99837,99837,99837,99837,99837],"l6":[64244,67134,70156,73313,76611,80059,83661,87426,91360,98813,104830,104830,104830,104830,104830,104830,104830,104830,104830,104830,104830,104830,104830,104830,104830,104830,104830,104830,104830,104830,104830]},{"d":"Derby","peer":false,"start":56416,"ma10":88091,"top":108687,"ytm":14,"lba":[56416,58109,59853,61679,63622,65659,67759,69927,72165,74475,76857,79317,81854,84474,88016,88016,88016,88016,88016,88016,88016,88016,88016,88016,88016,88016,88016,88016,88016,88016,88016],"lma":[60708,62985,65367,67851,70429,73105,75883,78766,81760,84867,88091,91439,94913,98521,103313,103313,103313,103313,103313,103313,103313,103313,103313,103313,103313,103313,103313,103313,103313,103313,103313],"l6":[66745,68881,71085,73359,75707,78130,80631,83211,85874,88621,91457,94749,98539,103170,108687,108687,108687,108687,108687,108687,108687,108687,108687,108687,108687,108687,108687,108687,108687,108687,108687]},{"d":"East Granby","peer":false,"start":57647,"ma10":91876,"top":109817,"ytm":12,"lba":[57647,59614,61581,63613,65712,67880,70120,72434,74824,77293,79844,84497,89044,89044,89044,89044,89044,89044,89044,89044,89044,89044,89044,89044,89044,89044,89044,89044,89044,89044,89044],"lma":[63184,65680,68176,70767,73456,76247,79144,82151,85273,88513,91876,96759,102064,102064,102064,102064,102064,102064,102064,102064,102064,102064,102064,102064,102064,102064,102064,102064,102064,102064,102064],"l6":[68529,71073,73617,76252,78982,81810,84739,87773,90915,94170,97541,104058,109817,109817,109817,109817,109817,109817,109817,109817,109817,109817,109817,109817,109817,109817,109817,109817,109817,109817,109817]},{"d":"East Haddam","peer":false,"start":54754,"ma10":88038,"top":103620,"ytm":11,"lba":[54754,56398,58461,60604,63568,66685,69490,73196,79685,79685,79685,79685,79685,79685,79685,79685,79685,79685,79685,79685,79685,79685,79685,79685,79685,79685,79685,79685,79685,79685,79685],"lma":[58043,59604,61628,63926,66555,69206,71701,74808,78939,83321,88038,98867,98867,98867,98867,98867,98867,98867,98867,98867,98867,98867,98867,98867,98867,98867,98867,98867,98867,98867,98867],"l6":[60950,62654,64847,66818,69324,72028,74969,78579,82894,87460,92289,103620,103620,103620,103620,103620,103620,103620,103620,103620,103620,103620,103620,103620,103620,103620,103620,103620,103620,103620,103620]},{"d":"East Hampton","peer":false,"start":55428,"ma10":103335,"top":115603,"ytm":11,"lba":[55428,59543,62677,65347,68141,71054,74096,77276,80596,84064,87687,92700,92700,92700,92700,92700,92700,92700,92700,92700,92700,92700,92700,92700,92700,92700,92700,92700,92700,92700,92700],"lma":[65199,70153,73845,76996,80282,83721,87306,91051,94975,99065,103335,109250,109250,109250,109250,109250,109250,109250,109250,109250,109250,109250,109250,109250,109250,109250,109250,109250,109250,109250,109250],"l6":[69150,74183,78087,81422,84909,88552,92352,96324,100474,104814,109343,115603,115603,115603,115603,115603,115603,115603,115603,115603,115603,115603,115603,115603,115603,115603,115603,115603,115603,115603,115603]},{"d":"East Hartford","peer":false,"start":57130,"ma10":98625,"top":111414,"ytm":11,"lba":[57130,59414,61702,63987,66932,69240,72125,75007,77894,81457,83694,87627,87627,87627,87627,87627,87627,87627,87627,87627,87627,87627,87627,87627,87627,87627,87627,87627,87627,87627,87627],"lma":[65700,68557,71415,74268,77894,81355,84816,88278,91739,95971,98625,103278,103278,103278,103278,103278,103278,103278,103278,103278,103278,103278,103278,103278,103278,103278,103278,103278,103278,103278,103278],"l6":[68557,71985,75410,78840,83087,86547,90584,94626,98665,103381,106318,111414,111414,111414,111414,111414,111414,111414,111414,111414,111414,111414,111414,111414,111414,111414,111414,111414,111414,111414,111414]},{"d":"East Haven","peer":false,"start":54935,"ma10":99505,"top":103687,"ytm":10,"lba":[54935,57940,60807,63814,66971,70284,74479,78925,83636,88629,95321,95321,95321,95321,95321,95321,95321,95321,95321,95321,95321,95321,95321,95321,95321,95321,95321,95321,95321,95321,95321],"lma":[56085,59431,62663,66071,69664,73452,77819,82446,87348,92540,99505,99505,99505,99505,99505,99505,99505,99505,99505,99505,99505,99505,99505,99505,99505,99505,99505,99505,99505,99505,99505],"l6":[59756,63184,66477,69941,73585,77419,81834,86501,91435,96650,103687,103687,103687,103687,103687,103687,103687,103687,103687,103687,103687,103687,103687,103687,103687,103687,103687,103687,103687,103687,103687]},{"d":"East Lyme","peer":false,"start":49893,"ma10":93394,"top":99931,"ytm":10,"lba":[49893,52317,54859,57528,60380,63276,66363,69602,73004,78096,86380,86380,86380,86380,86380,86380,86380,86380,86380,86380,86380,86380,86380,86380,86380,86380,86380,86380,86380,86380,86380],"lma":[54390,57013,59765,62658,65693,68882,72227,75739,79425,84691,93394,93394,93394,93394,93394,93394,93394,93394,93394,93394,93394,93394,93394,93394,93394,93394,93394,93394,93394,93394,93394],"l6":[58390,61211,64175,67292,70559,73994,77595,81384,85354,90802,99931,99931,99931,99931,99931,99931,99931,99931,99931,99931,99931,99931,99931,99931,99931,99931,99931,99931,99931,99931,99931]},{"d":"East Windsor","peer":false,"start":57081,"ma10":87033,"top":113286,"ytm":14,"lba":[57081,58629,60174,62270,66274,68097,69641,71736,73285,75377,77562,79020,80478,81639,82800,82800,82800,82800,82800,82800,82800,82800,82800,82800,82800,82800,82800,82800,82800,82800,82800],"lma":[62817,64636,66457,68277,71553,73194,75197,77927,79748,83391,87033,92494,96499,101706,106912,106912,106912,106912,106912,106912,106912,106912,106912,106912,106912,106912,106912,106912,106912,106912,106912],"l6":[68277,70100,71920,73741,81024,84666,88308,91946,94678,97410,100140,102871,105602,109445,113286,113286,113286,113286,113286,113286,113286,113286,113286,113286,113286,113286,113286,113286,113286,113286,113286]},{"d":"Eastford","peer":true,"start":53414,"ma10":80909,"top":102740,"ytm":12,"lba":[53414,55380,57344,59308,61273,63236,65197,67160,71024,78278,78278,78278,78278,78278,78278,78278,78278,78278,78278,78278,78278,78278,78278,78278,78278,78278,78278,78278,78278,78278,78278],"lma":[59090,61273,63452,65635,67816,70001,72176,74358,76543,78727,80909,83084,99032,99032,99032,99032,99032,99032,99032,99032,99032,99032,99032,99032,99032,99032,99032,99032,99032,99032,99032],"l6":[62360,64543,66723,68906,71086,73272,75451,77635,79815,81998,84179,86362,102740,102740,102740,102740,102740,102740,102740,102740,102740,102740,102740,102740,102740,102740,102740,102740,102740,102740,102740]},{"d":"Easton","peer":true,"start":56168,"ma10":84852,"top":116996,"ytm":15,"lba":[56168,57464,58796,60161,61562,62999,64477,65992,70040,77087,77087,77087,77087,77087,77087,77087,77087,77087,77087,77087,77087,77087,77087,77087,77087,77087,77087,77087,77087,77087,77087],"lma":[60845,62868,64966,67145,69402,71745,74179,76697,79316,82033,84852,87776,90808,93954,99968,108982,108982,108982,108982,108982,108982,108982,108982,108982,108982,108982,108982,108982,108982,108982,108982],"l6":[66298,68448,70679,72988,75386,77864,80438,83104,85863,88725,91692,94766,97954,101251,107624,116996,116996,116996,116996,116996,116996,116996,116996,116996,116996,116996,116996,116996,116996,116996,116996]},{"d":"Ellington","peer":false,"start":57815,"ma10":95942,"top":105884,"ytm":11,"lba":[57815,59980,62147,64310,66475,68640,70804,72969,74832,74832,74832,74832,74832,74832,74832,74832,74832,74832,74832,74832,74832,74832,74832,74832,74832,74832,74832,74832,74832,74832,74832],"lma":[62227,65543,68858,72174,75489,78808,82123,85438,89072,94020,95942,98786,98786,98786,98786,98786,98786,98786,98786,98786,98786,98786,98786,98786,98786,98786,98786,98786,98786,98786,98786],"l6":[65774,69428,73082,76737,80392,84044,87700,91355,95324,100553,102757,105884,105884,105884,105884,105884,105884,105884,105884,105884,105884,105884,105884,105884,105884,105884,105884,105884,105884,105884,105884]},{"d":"Enfield","peer":false,"start":51515,"ma10":93303,"top":106104,"ytm":11,"lba":[51515,52479,55423,58564,61918,65495,69315,73393,77744,82393,87746,93099,93099,93099,93099,93099,93099,93099,93099,93099,93099,93099,93099,93099,93099,93099,93099,93099,93099,93099,93099],"lma":[54588,55632,58779,62139,65732,69563,73646,78008,82664,87609,93303,98997,98997,98997,98997,98997,98997,98997,98997,98997,98997,98997,98997,98997,98997,98997,98997,98997,98997,98997,98997],"l6":[58665,59813,63184,67279,70614,74698,79052,83699,88646,93924,100014,106104,106104,106104,106104,106104,106104,106104,106104,106104,106104,106104,106104,106104,106104,106104,106104,106104,106104,106104,106104]},{"d":"Essex","peer":true,"start":54540,"ma10":99837,"top":104830,"ytm":10,"lba":[54540,56722,58991,61350,63804,66356,69010,71770,74642,80344,85237,85237,85237,85237,85237,85237,85237,85237,85237,85237,85237,85237,85237,85237,85237,85237,85237,85237,85237,85237,85237],"lma":[60657,63448,66366,69419,72613,75953,79447,83101,86924,94106,99837,99837,99837,99837,99837,99837,99837,99837,99837,99837,99837,99837,99837,99837,99837,99837,99837,99837,99837,99837,99837],"l6":[64244,67134,70156,73313,76611,80059,83661,87426,91360,98813,104830,104830,104830,104830,104830,104830,104830,104830,104830,104830,104830,104830,104830,104830,104830,104830,104830,104830,104830,104830,104830]},{"d":"Fairfield","peer":false,"start":57515,"ma10":94931,"top":121529,"ytm":15,"lba":[57515,59191,61429,64776,70360,72037,73712,76502,78179,79853,81529,84322,87626,90930,90930,90930,90930,90930,90930,90930,90930,90930,90930,90930,90930,90930,90930,90930,90930,90930,90930],"lma":[63100,64776,67010,70360,74268,78179,82087,85998,91581,93254,94931,97722,101072,104838,108456,112072,112072,112072,112072,112072,112072,112072,112072,112072,112072,112072,112072,112072,112072,112072,112072],"l6":[68684,70360,72594,75943,79853,83762,87673,91581,95489,101072,102750,104422,108891,112653,117091,121529,121529,121529,121529,121529,121529,121529,121529,121529,121529,121529,121529,121529,121529,121529,121529]},{"d":"Farmington","peer":false,"start":56018,"ma10":93614,"top":114029,"ytm":11,"lba":[56018,59052,62209,65856,70502,71655,72828,74022,74022,74022,75114,85379,85379,85379,85379,85379,85379,85379,85379,85379,85379,85379,85379,85379,85379,85379,85379,85379,85379,85379,85379],"lma":[59968,62664,65237,67809,70666,73689,76166,79619,83199,87053,93614,106550,106550,106550,106550,106550,106550,106550,106550,106550,106550,106550,106550,106550,106550,106550,106550,106550,106550,106550,106550],"l6":[64445,67477,70384,73292,76081,79111,82226,85955,89806,93534,100467,114029,114029,114029,114029,114029,114029,114029,114029,114029,114029,114029,114029,114029,114029,114029,114029,114029,114029,114029,114029]},{"d":"Glastonbury","peer":false,"start":56795,"ma10":94839,"top":119863,"ytm":11,"lba":[56795,58550,60595,63882,66622,69376,72118,74358,76832,82732,97256,97256,97256,97256,97256,97256,97256,97256,97256,97256,97256,97256,97256,97256,97256,97256,97256,97256,97256,97256,97256],"lma":[60238,62280,65073,67761,70688,73945,76637,79653,82508,87094,94839,111930,111930,111930,111930,111930,111930,111930,111930,111930,111930,111930,111930,111930,111930,111930,111930,111930,111930,111930,111930],"l6":[63804,66187,69042,72442,75897,79461,83186,86914,89461,95174,103550,119863,119863,119863,119863,119863,119863,119863,119863,119863,119863,119863,119863,119863,119863,119863,119863,119863,119863,119863,119863]},{"d":"Granby","peer":false,"start":52547,"ma10":86823,"top":104919,"ytm":12,"lba":[52547,54648,56834,59108,61472,64404,67477,70695,73524,76277,79718,84693,89667,89667,89667,89667,89667,89667,89667,89667,89667,89667,89667,89667,89667,89667,89667,89667,89667,89667,89667],"lma":[55368,57748,60231,62822,65522,68845,72337,76006,79389,82719,86823,92660,98496,98496,98496,98496,98496,98496,98496,98496,98496,98496,98496,98496,98496,98496,98496,98496,98496,98496,98496],"l6":[59646,62212,64886,67677,70587,74168,77930,81883,85444,88942,93267,99093,104919,104919,104919,104919,104919,104919,104919,104919,104919,104919,104919,104919,104919,104919,104919,104919,104919,104919,104919]},{"d":"Greenwich","peer":false,"start":61635,"ma10":108447,"top":140151,"ytm":14,"lba":[61635,64345,67590,70837,74092,77339,80579,83832,87070,88894,93975,95774,109758,109758,109758,109758,109758,109758,109758,109758,109758,109758,109758,109758,109758,109758,109758,109758,109758,109758,109758],"lma":[68028,70837,74092,78303,82378,86530,91370,95522,99445,104324,108447,111177,114076,128741,128741,128741,128741,128741,128741,128741,128741,128741,128741,128741,128741,128741,128741,128741,128741,128741,128741],"l6":[74430,77344,80579,84793,88872,93016,97871,102027,105942,110823,114948,118598,121873,124405,140151,140151,140151,140151,140151,140151,140151,140151,140151,140151,140151,140151,140151,140151,140151,140151,140151]},{"d":"Griswold","peer":false,"start":53866,"ma10":81388,"top":96517,"ytm":13,"lba":[53866,55937,58203,60518,62741,65170,67364,70138,73231,75671,78736,81412,85149,90302,90302,90302,90302,90302,90302,90302,90302,90302,90302,90302,90302,90302,90302,90302,90302,90302,90302],"lma":[56549,58667,60985,63314,65498,67892,70049,72811,75905,78319,81388,84049,87807,93965,93965,93965,93965,93965,93965,93965,93965,93965,93965,93965,93965,93965,93965,93965,93965,93965,93965],"l6":[59232,61626,63765,66115,68251,70618,72735,75482,78576,80970,84035,86685,90466,96517,96517,96517,96517,96517,96517,96517,96517,96517,96517,96517,96517,96517,96517,96517,96517,96517,96517]},{"d":"Groton","peer":false,"start":53852,"ma10":85535,"top":104118,"ytm":13,"lba":[53852,55730,57607,59485,61360,63239,65214,67357,70296,73433,79327,83832,88257,92681,92681,92681,92681,92681,92681,92681,92681,92681,92681,92681,92681,92681,92681,92681,92681,92681,92681],"lma":[57997,60254,62512,64768,67025,69281,71639,74161,77480,80997,85535,90696,95633,100569,100569,100569,100569,100569,100569,100569,100569,100569,100569,100569,100569,100569,100569,100569,100569,100569,100569],"l6":[59883,62259,64635,67013,69389,71768,74243,76886,80326,83962,88637,93937,99028,104118,104118,104118,104118,104118,104118,104118,104118,104118,104118,104118,104118,104118,104118,104118,104118,104118,104118]},{"d":"Guilford","peer":false,"start":55757,"ma10":94752,"top":108479,"ytm":11,"lba":[55757,58382,61007,63107,64997,67202,69407,71612,74237,79283,84328,90030,90030,90030,90030,90030,90030,90030,90030,90030,90030,90030,90030,90030,90030,90030,90030,90030,90030,90030,90030],"lma":[62477,65365,68252,70353,72453,75078,77702,80590,83478,89115,94752,101159,101159,101159,101159,101159,101159,101159,101159,101159,101159,101159,101159,101159,101159,101159,101159,101159,101159,101159,101159],"l6":[67727,71402,75078,79015,81641,84265,86628,88990,92201,96904,101608,108479,108479,108479,108479,108479,108479,108479,108479,108479,108479,108479,108479,108479,108479,108479,108479,108479,108479,108479,108479]},{"d":"Hamden","peer":false,"start":49723,"ma10":87354,"top":108899,"ytm":12,"lba":[49723,51365,53750,55895,58047,59943,62093,64406,69027,75308,82514,89720,96926,96926,96926,96926,96926,96926,96926,96926,96926,96926,96926,96926,96926,96926,96926,96926,96926,96926,96926],"lma":[54102,55785,58047,59944,62101,64005,66150,68581,73282,79829,87354,94879,102404,102404,102404,102404,102404,102404,102404,102404,102404,102404,102404,102404,102404,102404,102404,102404,102404,102404,102404],"l6":[58955,60558,62215,64245,66388,68299,70442,72781,77828,84816,92844,100871,108899,108899,108899,108899,108899,108899,108899,108899,108899,108899,108899,108899,108899,108899,108899,108899,108899,108899,108899]},{"d":"Hampton","peer":true,"start":50319,"ma10":81957,"top":101182,"ytm":11,"lba":[50319,52740,55166,57584,60006,62426,64835,68153,71456,74758,78063,90182,90182,90182,90182,90182,90182,90182,90182,90182,90182,90182,90182,90182,90182,90182,90182,90182,90182,90182,90182],"lma":[54989,56837,59204,61623,64047,66467,68744,72046,75351,78652,81957,96977,96977,96977,96977,96977,96977,96977,96977,96977,96977,96977,96977,96977,96977,96977,96977,96977,96977,96977,96977],"l6":[58114,60528,62952,65371,67794,70218,72495,75793,79099,82402,85706,101182,101182,101182,101182,101182,101182,101182,101182,101182,101182,101182,101182,101182,101182,101182,101182,101182,101182,101182,101182]},{"d":"Hartford","peer":false,"start":55643,"ma10":97003,"top":105490,"ytm":11,"lba":[55643,58038,60876,63362,66228,69788,72361,76301,78741,85398,86235,87926,87926,87926,87926,87926,87926,87926,87926,87926,87926,87926,87926,87926,87926,87926,87926,87926,87926,87926,87926],"lma":[61955,65122,68334,71512,74694,78833,81818,86343,88898,96062,97003,98905,98905,98905,98905,98905,98905,98905,98905,98905,98905,98905,98905,98905,98905,98905,98905,98905,98905,98905,98905],"l6":[66491,69667,72945,76201,79767,84110,87412,92368,94991,102458,103462,105490,105490,105490,105490,105490,105490,105490,105490,105490,105490,105490,105490,105490,105490,105490,105490,105490,105490,105490,105490]},{"d":"Hebron","peer":true,"start":56428,"ma10":99431,"top":105604,"ytm":10,"lba":[56428,58698,61075,63549,66136,68831,71648,74583,77645,80840,93207,93207,93207,93207,93207,93207,93207,93207,93207,93207,93207,93207,93207,93207,93207,93207,93207,93207,93207,93207,93207],"lma":[60089,62517,65057,67706,70473,73360,76365,79509,82789,86205,99431,99431,99431,99431,99431,99431,99431,99431,99431,99431,99431,99431,99431,99431,99431,99431,99431,99431,99431,99431,99431],"l6":[63747,66335,69043,71865,74808,77888,81093,84444,87932,91572,105604,105604,105604,105604,105604,105604,105604,105604,105604,105604,105604,105604,105604,105604,105604,105604,105604,105604,105604,105604,105604]},{"d":"Kent","peer":true,"start":51175,"ma10":94105,"top":109684,"ytm":11,"lba":[51175,52958,54809,56726,59301,61998,64829,67797,70908,74177,79138,86621,86621,86621,86621,86621,86621,86621,86621,86621,86621,86621,86621,86621,86621,86621,86621,86621,86621,86621,86621],"lma":[56172,58537,61140,64015,67500,71182,75080,79201,83562,88166,94105,102582,102582,102582,102582,102582,102582,102582,102582,102582,102582,102582,102582,102582,102582,102582,102582,102582,102582,102582,102582],"l6":[58081,60800,63660,66692,70637,74833,79288,84024,89057,94407,100773,109684,109684,109684,109684,109684,109684,109684,109684,109684,109684,109684,109684,109684,109684,109684,109684,109684,109684,109684,109684]},{"d":"Killingly","peer":false,"start":50969,"ma10":92734,"top":96496,"ytm":10,"lba":[50969,54414,57862,61309,64755,68201,71650,75097,79323,83631,90116,90116,90116,90116,90116,90116,90116,90116,90116,90116,90116,90116,90116,90116,90116,90116,90116,90116,90116,90116,90116],"lma":[53140,56602,60060,63521,66979,70440,73899,77361,81627,86060,92734,92734,92734,92734,92734,92734,92734,92734,92734,92734,92734,92734,92734,92734,92734,92734,92734,92734,92734,92734,92734],"l6":[56317,59790,63263,66736,70208,73683,77156,80628,84939,89552,96496,96496,96496,96496,96496,96496,96496,96496,96496,96496,96496,96496,96496,96496,96496,96496,96496,96496,96496,96496,96496]},{"d":"Ledyard","peer":false,"start":53013,"ma10":84698,"top":107695,"ytm":14,"lba":[53013,55049,57163,59358,61637,64005,66463,69015,71666,74417,77276,80243,83325,86524,92035,92035,92035,92035,92035,92035,92035,92035,92035,92035,92035,92035,92035,92035,92035,92035,92035],"lma":[55554,57948,60445,63048,65763,68596,71551,74633,77848,81201,84698,88345,92153,96120,102702,102702,102702,102702,102702,102702,102702,102702,102702,102702,102702,102702,102702,102702,102702,102702,102702],"l6":[60406,62845,65381,68022,70769,73626,76599,79691,82910,86257,89739,93363,97133,101054,107695,107695,107695,107695,107695,107695,107695,107695,107695,107695,107695,107695,107695,107695,107695,107695,107695]},{"d":"Lisbon","peer":true,"start":60316,"ma10":89664,"top":103067,"ytm":12,"lba":[60316,62501,64770,67119,69553,72076,74690,77400,80205,80205,80205,80205,80205,80205,80205,80205,80205,80205,80205,80205,80205,80205,80205,80205,80205,80205,80205,80205,80205,80205,80205],"lma":[62788,65066,67427,69871,72405,75032,77752,80571,83494,86522,89664,92913,98806,98806,98806,98806,98806,98806,98806,98806,98806,98806,98806,98806,98806,98806,98806,98806,98806,98806,98806],"l6":[65493,67871,70332,72881,75525,78265,81104,84047,87094,90254,93527,96920,103067,103067,103067,103067,103067,103067,103067,103067,103067,103067,103067,103067,103067,103067,103067,103067,103067,103067,103067]},{"d":"Madison","peer":false,"start":61000,"ma10":87000,"top":111000,"ytm":12,"lba":[61000,62500,63500,64500,65500,66500,67500,68500,69500,70500,71500,71500,90500,90500,90500,90500,90500,90500,90500,90500,90500,90500,90500,90500,90500,90500,90500,90500,90500,90500,90500],"lma":[62000,63500,64500,66000,67500,69500,71500,73500,75500,78000,87000,92000,102000,102000,102000,102000,102000,102000,102000,102000,102000,102000,102000,102000,102000,102000,102000,102000,102000,102000,102000],"l6":[70000,71000,72000,73000,74000,75000,76000,77000,79000,84000,91000,101000,111000,111000,111000,111000,111000,111000,111000,111000,111000,111000,111000,111000,111000,111000,111000,111000,111000,111000,111000]},{"d":"Manchester","peer":false,"start":54076,"ma10":98932,"top":105857,"ytm":9,"lba":[54076,55911,57743,59579,62784,66450,70029,72315,74600,85055,85055,85055,85055,85055,85055,85055,85055,85055,85055,85055,85055,85055,85055,85055,85055,85055,85055,85055,85055,85055,85055],"lma":[57743,60034,62784,65535,68744,71951,77450,81534,85483,98932,98932,98932,98932,98932,98932,98932,98932,98932,98932,98932,98932,98932,98932,98932,98932,98932,98932,98932,98932,98932,98932],"l6":[62327,64618,67368,70116,73325,76993,82491,87050,91370,105857,105857,105857,105857,105857,105857,105857,105857,105857,105857,105857,105857,105857,105857,105857,105857,105857,105857,105857,105857,105857,105857]},{"d":"Mansfield","peer":true,"start":60973,"ma10":86906,"top":113114,"ytm":13,"lba":[60973,64239,65963,67987,70009,72058,74054,76074,78314,80119,82138,86855,94573,94573,94573,94573,94573,94573,94573,94573,94573,94573,94573,94573,94573,94573,94573,94573,94573,94573,94573],"lma":[63514,67315,69485,71656,73824,76000,78337,80513,82680,84858,86906,89196,95329,107722,107722,107722,107722,107722,107722,107722,107722,107722,107722,107722,107722,107722,107722,107722,107722,107722,107722],"l6":[66902,70637,72961,75281,77603,79926,82257,84572,86894,89214,91540,93858,98877,113114,113114,113114,113114,113114,113114,113114,113114,113114,113114,113114,113114,113114,113114,113114,113114,113114,113114]},{"d":"Marlborough","peer":true,"start":61273,"ma10":99101,"top":117820,"ytm":12,"lba":[61273,63138,65269,67671,70331,73253,76463,79924,83655,87649,92975,97930,101880,101880,101880,101880,101880,101880,101880,101880,101880,101880,101880,101880,101880,101880,101880,101880,101880,101880,101880],"lma":[67399,69269,71401,73791,76463,79383,82584,86050,89782,93772,99101,104138,108094,108094,108094,108094,108094,108094,108094,108094,108094,108094,108094,108094,108094,108094,108094,108094,108094,108094,108094],"l6":[74594,76726,79123,81786,84715,87913,91381,95104,99101,103367,108697,113847,117820,117820,117820,117820,117820,117820,117820,117820,117820,117820,117820,117820,117820,117820,117820,117820,117820,117820,117820]},{"d":"Meriden","peer":false,"start":55048,"ma10":97119,"top":107338,"ytm":12,"lba":[55048,57234,59106,60876,63581,67744,71802,77004,82208,88452,90221,92025,93866,93866,93866,93866,93866,93866,93866,93866,93866,93866,93866,93866,93866,93866,93866,93866,93866,93866,93866],"lma":[58274,60148,61916,64517,67952,72842,78046,83248,88972,95215,97119,99061,101042,101042,101042,101042,101042,101042,101042,101042,101042,101042,101042,101042,101042,101042,101042,101042,101042,101042,101042],"l6":[62748,65038,67119,69512,73050,78046,83248,88556,94382,101147,103170,105233,107338,107338,107338,107338,107338,107338,107338,107338,107338,107338,107338,107338,107338,107338,107338,107338,107338,107338,107338]},{"d":"Middletown","peer":false,"start":51358,"ma10":97275,"top":106037,"ytm":9,"lba":[51358,52391,54246,57338,61460,62275,66112,69947,76074,84296,84296,84296,84296,84296,84296,84296,84296,84296,84296,84296,84296,84296,84296,84296,84296,84296,84296,84296,84296,84296,84296],"lma":[56514,58060,60431,62491,65582,70527,76565,80473,86496,97275,97275,97275,97275,97275,97275,97275,97275,97275,97275,97275,97275,97275,97275,97275,97275,97275,97275,97275,97275,97275,97275],"l6":[58372,61460,63521,66610,70735,76918,82910,88904,97187,106037,106037,106037,106037,106037,106037,106037,106037,106037,106037,106037,106037,106037,106037,106037,106037,106037,106037,106037,106037,106037,106037]},{"d":"Milford","peer":false,"start":52526,"ma10":88607,"top":111147,"ytm":11,"lba":[52526,54587,56645,58702,60824,62931,65047,68894,72742,76591,80438,91828,91828,91828,91828,91828,91828,91828,91828,91828,91828,91828,91828,91828,91828,91828,91828,91828,91828,91828,91828],"lma":[56988,58993,61080,63237,65402,67539,69697,74425,79153,83879,88607,101686,101686,101686,101686,101686,101686,101686,101686,101686,101686,101686,101686,101686,101686,101686,101686,101686,101686,101686,101686],"l6":[63415,65777,68191,70603,72995,75409,77832,82670,87505,92343,97181,111147,111147,111147,111147,111147,111147,111147,111147,111147,111147,111147,111147,111147,111147,111147,111147,111147,111147,111147,111147]},{"d":"Monroe","peer":false,"start":65123,"ma10":100962,"top":128257,"ytm":14,"lba":[65123,67661,70326,72982,75637,78414,81183,83951,83951,86711,89469,92344,95218,98087,101696,101696,101696,101696,101696,101696,101696,101696,101696,101696,101696,101696,101696,101696,101696,101696,101696],"lma":[72677,75734,78776,81944,85108,88264,91415,94558,94558,97697,100962,104207,107457,110695,114788,114788,114788,114788,114788,114788,114788,114788,114788,114788,114788,114788,114788,114788,114788,114788,114788],"l6":[81405,84832,88264,91684,95096,98630,102163,105679,105679,109198,112835,116462,120086,123702,128257,128257,128257,128257,128257,128257,128257,128257,128257,128257,128257,128257,128257,128257,128257,128257,128257]},{"d":"Montville","peer":false,"start":54305,"ma10":88236,"top":100409,"ytm":12,"lba":[54305,57195,60087,62980,65872,68761,71650,74545,78397,82101,85401,88834,94235,94235,94235,94235,94235,94235,94235,94235,94235,94235,94235,94235,94235,94235,94235,94235,94235,94235,94235],"lma":[57004,59894,62786,65676,68572,71460,74352,77245,81099,84858,88236,91747,97328,97328,97328,97328,97328,97328,97328,97328,97328,97328,97328,97328,97328,97328,97328,97328,97328,97328,97328],"l6":[59698,62593,65486,68377,71460,74159,77054,79940,83796,87612,91065,94652,100409,100409,100409,100409,100409,100409,100409,100409,100409,100409,100409,100409,100409,100409,100409,100409,100409,100409,100409]},{"d":"Naugatuck","peer":false,"start":53396,"ma10":89011,"top":109957,"ytm":13,"lba":[53396,55684,58098,60618,63246,65988,68850,71834,74950,78201,81591,85130,89494,96187,96187,96187,96187,96187,96187,96187,96187,96187,96187,96187,96187,96187,96187,96187,96187,96187,96187],"lma":[58425,60938,63557,66290,69141,72113,75215,78448,81821,85341,89011,92837,96773,103207,103207,103207,103207,103207,103207,103207,103207,103207,103207,103207,103207,103207,103207,103207,103207,103207,103207],"l6":[63803,66366,69029,71803,74685,77684,80801,84046,87422,90931,94583,98379,102836,109957,109957,109957,109957,109957,109957,109957,109957,109957,109957,109957,109957,109957,109957,109957,109957,109957,109957]},{"d":"New Britain","peer":false,"start":54131,"ma10":104039,"top":111615,"ytm":10,"lba":[54131,57413,60698,63979,67263,70548,73830,76688,81328,87721,93063,93063,93063,93063,93063,93063,93063,93063,93063,93063,93063,93063,93063,93063,93063,93063,93063,93063,93063,93063,93063],"lma":[60015,63780,67567,71353,75138,78925,82711,85820,90962,98067,104039,104039,104039,104039,104039,104039,104039,104039,104039,104039,104039,104039,104039,104039,104039,104039,104039,104039,104039,104039,104039],"l6":[64168,68282,72401,76515,80630,84742,88856,92130,97616,105208,111615,111615,111615,111615,111615,111615,111615,111615,111615,111615,111615,111615,111615,111615,111615,111615,111615,111615,111615,111615,111615]},{"d":"New Canaan","peer":false,"start":55817,"ma10":92525,"top":121347,"ytm":14,"lba":[55817,58785,61777,64782,67807,70848,74280,78452,84076,84076,84076,84076,84076,84076,84076,84076,84076,84076,84076,84076,84076,84076,84076,84076,84076,84076,84076,84076,84076,84076,84076],"lma":[60727,63826,66942,70079,73230,76404,79590,82796,86023,89263,92525,95903,100551,106197,113810,113810,113810,113810,113810,113810,113810,113810,113810,113810,113810,113810,113810,113810,113810,113810,113810],"l6":[65638,68865,72111,75373,78657,81956,85273,88614,91970,95346,98741,102255,107208,113228,121347,121347,121347,121347,121347,121347,121347,121347,121347,121347,121347,121347,121347,121347,121347,121347,121347]},{"d":"New Fairfield","peer":false,"start":54495,"ma10":97327,"top":115248,"ytm":12,"lba":[54495,56673,58942,61301,63754,66307,69431,74787,77539,82194,82194,82194,82194,82194,82194,82194,82194,82194,82194,82194,82194,82194,82194,82194,82194,82194,82194,82194,82194,82194,82194],"lma":[60900,63767,66770,69910,73201,76646,80257,84034,87989,92458,97327,102297,109809,109809,109809,109809,109809,109809,109809,109809,109809,109809,109809,109809,109809,109809,109809,109809,109809,109809,109809],"l6":[64236,67222,70348,73616,77040,80621,84367,88292,92396,97061,102159,107369,115248,115248,115248,115248,115248,115248,115248,115248,115248,115248,115248,115248,115248,115248,115248,115248,115248,115248,115248]},{"d":"New Hartford","peer":true,"start":47272,"ma10":87750,"top":106270,"ytm":12,"lba":[47272,49231,51809,54381,56740,59390,62042,66120,70200,75536,79543,85751,91959,91959,91959,91959,91959,91959,91959,91959,91959,91959,91959,91959,91959,91959,91959,91959,91959,91959,91959],"lma":[51372,53796,56219,58736,61756,65028,68304,72767,77220,83308,87750,94295,100839,100839,100839,100839,100839,100839,100839,100839,100839,100839,100839,100839,100839,100839,100839,100839,100839,100839,100839],"l6":[56984,60188,63385,66584,69784,72984,76185,79568,83629,89096,93287,99779,106270,106270,106270,106270,106270,106270,106270,106270,106270,106270,106270,106270,106270,106270,106270,106270,106270,106270,106270]},{"d":"New London","peer":false,"start":48703,"ma10":81847,"top":95884,"ytm":13,"lba":[48703,49477,51149,52832,54519,56222,57936,59974,61958,64195,66234,68464,70304,72144,79360,79360,79360,79360,79360,79360,79360,79360,79360,79360,79360,79360,79360,79360,79360,79360,79360],"lma":[53963,54743,57749,60776,63828,66900,69989,73097,76234,79527,81847,84168,88488,92807,92807,92807,92807,92807,92807,92807,92807,92807,92807,92807,92807,92807,92807,92807,92807,92807,92807],"l6":[58284,59041,61147,63578,66640,69718,72820,75942,79082,82315,84661,87005,91445,95884,95884,95884,95884,95884,95884,95884,95884,95884,95884,95884,95884,95884,95884,95884,95884,95884,95884]},{"d":"New Milford","peer":false,"start":54690,"ma10":83271,"top":102312,"ytm":13,"lba":[54690,56035,57394,58768,60311,62768,65373,68238,71535,75444,79139,82982,88190,95537,95537,95537,95537,95537,95537,95537,95537,95537,95537,95537,95537,95537,95537,95537,95537,95537,95537],"lma":[57420,58847,60302,61784,63458,66065,68828,71874,75371,79433,83271,87265,92691,100367,100367,100367,100367,100367,100367,100367,100367,100367,100367,100367,100367,100367,100367,100367,100367,100367,100367],"l6":[58520,59979,61476,63002,64723,67391,70223,73338,76918,81040,84935,88990,94503,102312,102312,102312,102312,102312,102312,102312,102312,102312,102312,102312,102312,102312,102312,102312,102312,102312,102312]},{"d":"Newington","peer":false,"start":50559,"ma10":85505,"top":114715,"ytm":12,"lba":[50559,51605,53685,55938,58346,60966,63796,66842,70143,73892,76073,80553,93286,93286,93286,93286,93286,93286,93286,93286,93286,93286,93286,93286,93286,93286,93286,93286,93286,93286,93286],"lma":[54641,55773,58023,60463,63069,65915,68980,72278,75843,82055,85505,91084,106043,106043,106043,106043,106043,106043,106043,106043,106043,106043,106043,106043,106043,106043,106043,106043,106043,106043,106043],"l6":[59057,60291,62729,65355,68204,71274,74586,78169,82029,88756,92494,98530,114715,114715,114715,114715,114715,114715,114715,114715,114715,114715,114715,114715,114715,114715,114715,114715,114715,114715,114715]},{"d":"Newtown","peer":false,"start":53871,"ma10":88097,"top":110799,"ytm":13,"lba":[53871,56965,59296,62447,65597,68748,68748,68748,68748,68748,68748,68748,68748,68748,68748,68748,68748,68748,68748,68748,68748,68748,68748,68748,68748,68748,68748,68748,68748,68748,68748],"lma":[58235,61076,63402,65766,69458,70937,73742,76891,80658,84629,88097,94245,100393,106541,106541,106541,106541,106541,106541,106541,106541,106541,106541,106541,106541,106541,106541,106541,106541,106541,106541],"l6":[62015,64909,67237,69599,72097,74769,77576,80726,84492,88464,91930,98220,104509,110799,110799,110799,110799,110799,110799,110799,110799,110799,110799,110799,110799,110799,110799,110799,110799,110799,110799]},{"d":"North Branford","peer":false,"start":55600,"ma10":91150,"top":99900,"ytm":11,"lba":[55600,57600,59600,61600,63600,65600,67600,69600,71600,73600,77150,80700,80700,80700,80700,80700,80700,80700,80700,80700,80700,80700,80700,80700,80700,80700,80700,80700,80700,80700,80700],"lma":[59600,62600,65600,68600,71600,74600,77600,80600,83600,86600,91150,95700,95700,95700,95700,95700,95700,95700,95700,95700,95700,95700,95700,95700,95700,95700,95700,95700,95700,95700,95700],"l6":[62700,65800,68900,72000,75100,78200,81300,84400,87500,90600,95250,99900,99900,99900,99900,99900,99900,99900,99900,99900,99900,99900,99900,99900,99900,99900,99900,99900,99900,99900,99900]},{"d":"North Canaan","peer":true,"start":48255,"ma10":92242,"top":103205,"ytm":11,"lba":[48255,50065,51966,53892,56047,58577,62602,67679,71205,75155,77969,81658,81658,81658,81658,81658,81658,81658,81658,81658,81658,81658,81658,81658,81658,81658,81658,81658,81658,81658,81658],"lma":[54228,56939,59784,62775,65911,69500,74774,80403,84383,88960,92242,96557,96557,96557,96557,96557,96557,96557,96557,96557,96557,96557,96557,96557,96557,96557,96557,96557,96557,96557,96557],"l6":[56604,59465,62405,65526,69787,74609,80264,86109,90279,95128,98614,103205,103205,103205,103205,103205,103205,103205,103205,103205,103205,103205,103205,103205,103205,103205,103205,103205,103205,103205,103205]},{"d":"North Haven","peer":false,"start":48373,"ma10":82013,"top":106373,"ytm":12,"lba":[48373,50220,52139,54129,56196,58342,60570,62884,65287,74344,74344,74344,74344,74344,74344,74344,74344,74344,74344,74344,74344,74344,74344,74344,74344,74344,74344,74344,74344,74344,74344],"lma":[52602,54991,57488,60098,62829,65681,68665,71782,75043,78450,82013,85738,98317,98317,98317,98317,98317,98317,98317,98317,98317,98317,98317,98317,98317,98317,98317,98317,98317,98317,98317],"l6":[55273,57923,60702,63613,66665,69862,73214,76725,80405,84262,88304,92539,106373,106373,106373,106373,106373,106373,106373,106373,106373,106373,106373,106373,106373,106373,106373,106373,106373,106373,106373]},{"d":"North Stonington","peer":false,"start":49888,"ma10":88152,"top":99686,"ytm":11,"lba":[49888,52321,54873,57552,60358,63304,66393,69632,73031,76149,79447,84001,84001,84001,84001,84001,84001,84001,84001,84001,84001,84001,84001,84001,84001,84001,84001,84001,84001,84001,84001],"lma":[55269,57993,60851,63850,66998,70303,73767,77405,81220,84687,88152,93423,93423,93423,93423,93423,93423,93423,93423,93423,93423,93423,93423,93423,93423,93423,93423,93423,93423,93423,93423],"l6":[60254,63058,65989,69060,72271,75632,79148,82828,86679,90433,94189,99686,99686,99686,99686,99686,99686,99686,99686,99686,99686,99686,99686,99686,99686,99686,99686,99686,99686,99686,99686]},{"d":"Norwalk","peer":false,"start":57089,"ma10":92699,"top":120957,"ytm":18,"lba":[57089,59407,61980,64555,67733,70734,72278,73823,75367,76912,78456,80001,80001,86189,86189,86189,86189,86189,86189,86189,86189,86189,86189,86189,86189,86189,86189,86189,86189,86189,86189],"lma":[63583,65642,68475,71306,74138,77330,80522,83714,86906,90099,92699,95299,97899,99939,101979,104019,106059,108099,111283,111283,111283,111283,111283,111283,111283,111283,111283,111283,111283,111283,111283],"l6":[70019,72078,74807,77535,80265,82993,85722,88965,92209,95453,99005,102558,104617,106677,108717,110757,112797,114837,120957,120957,120957,120957,120957,120957,120957,120957,120957,120957,120957,120957,120957]},{"d":"Norwich","peer":false,"start":53453,"ma10":87409,"top":101646,"ytm":12,"lba":[53453,55142,56269,57510,59658,61446,64661,67878,72074,76139,81131,85108,91742,91742,91742,91742,91742,91742,91742,91742,91742,91742,91742,91742,91742,91742,91742,91742,91742,91742,91742],"lma":[55724,57510,59658,61805,63952,66096,69701,73306,78148,82308,87409,91549,98545,98545,98545,98545,98545,98545,98545,98545,98545,98545,98545,98545,98545,98545,98545,98545,98545,98545,98545],"l6":[58351,60373,62518,64665,66990,69315,72663,76003,81187,85253,90336,94518,101646,101646,101646,101646,101646,101646,101646,101646,101646,101646,101646,101646,101646,101646,101646,101646,101646,101646,101646]},{"d":"Old Saybrook","peer":false,"start":51411,"ma10":87785,"top":108182,"ytm":12,"lba":[51411,52702,53993,55285,56574,58214,60491,65719,65719,65719,65719,65719,65719,65719,65719,65719,65719,65719,65719,65719,65719,65719,65719,65719,65719,65719,65719,65719,65719,65719,65719],"lma":[60132,62423,64715,67006,69298,71607,73917,76500,79083,83395,87785,93675,100791,100791,100791,100791,100791,100791,100791,100791,100791,100791,100791,100791,100791,100791,100791,100791,100791,100791,100791],"l6":[63304,65836,68368,70899,73432,75952,78472,81262,84053,89072,93942,100547,108182,108182,108182,108182,108182,108182,108182,108182,108182,108182,108182,108182,108182,108182,108182,108182,108182,108182,108182]},{"d":"Orange","peer":true,"start":51916,"ma10":77635,"top":105623,"ytm":14,"lba":[51916,53816,55794,57030,58259,59906,61666,63957,66947,71000,75577,77208,80231,83733,92057,92057,92057,92057,92057,92057,92057,92057,92057,92057,92057,92057,92057,92057,92057,92057,92057],"lma":[53828,55797,57847,59084,60319,61964,63727,66014,69007,73056,77635,82743,86863,91100,100606,100606,100606,100606,100606,100606,100606,100606,100606,100606,100606,100606,100606,100606,100606,100606,100606],"l6":[58423,60561,62786,64022,65259,66907,68666,70955,73946,78000,82574,87681,91602,95846,105623,105623,105623,105623,105623,105623,105623,105623,105623,105623,105623,105623,105623,105623,105623,105623,105623]},{"d":"Oxford","peer":false,"start":51747,"ma10":86636,"top":106359,"ytm":13,"lba":[51747,53683,56284,59013,61876,64876,68023,71323,74782,78407,82212,85647,90439,93027,93027,93027,93027,93027,93027,93027,93027,93027,93027,93027,93027,93027,93027,93027,93027,93027,93027],"lma":[54639,56682,59425,62304,65320,68483,71800,75275,78919,82740,86636,91253,97606,100507,100507,100507,100507,100507,100507,100507,100507,100507,100507,100507,100507,100507,100507,100507,100507,100507,100507],"l6":[57821,59984,62888,65933,69125,72471,75981,79661,83517,87559,91683,96566,103288,106359,106359,106359,106359,106359,106359,106359,106359,106359,106359,106359,106359,106359,106359,106359,106359,106359,106359]},{"d":"Plainfield","peer":false,"start":51886,"ma10":88926,"top":96509,"ytm":11,"lba":[51886,54036,56721,59406,62630,66926,69827,74124,78123,82122,86121,90120,90120,90120,90120,90120,90120,90120,90120,90120,90120,90120,90120,90120,90120,90120,90120,90120,90120,90120,90120],"lma":[55109,57258,59406,61991,64778,68000,71974,76272,80490,84708,88926,93144,93144,93144,93144,93144,93144,93144,93144,93144,93144,93144,93144,93144,93144,93144,93144,93144,93144,93144,93144],"l6":[58332,60480,62630,65314,68000,71224,75199,79495,83749,88003,92257,96509,96509,96509,96509,96509,96509,96509,96509,96509,96509,96509,96509,96509,96509,96509,96509,96509,96509,96509,96509]},{"d":"Plainville","peer":false,"start":52385,"ma10":81863,"top":108727,"ytm":14,"lba":[52385,54000,55642,57170,58493,60119,61795,63606,65018,66857,69395,72938,76350,78581,85508,85508,85508,85508,85508,85508,85508,85508,85508,85508,85508,85508,85508,85508,85508,85508,85508],"lma":[57000,57000,59496,61488,63548,65667,67877,70157,71781,74203,77371,81863,85970,91070,94329,102040,102040,102040,102040,102040,102040,102040,102040,102040,102040,102040,102040,102040,102040,102040,102040],"l6":[61000,61000,63484,65582,67728,70014,72401,74963,77141,79853,83074,87654,91856,97122,100553,108727,108727,108727,108727,108727,108727,108727,108727,108727,108727,108727,108727,108727,108727,108727,108727]},{"d":"Plymouth","peer":false,"start":51485,"ma10":88419,"top":100587,"ytm":11,"lba":[51485,54777,58066,61358,64649,67938,71229,74519,77812,81101,84532,92255,92255,92255,92255,92255,92255,92255,92255,92255,92255,92255,92255,92255,92255,92255,92255,92255,92255,92255,92255],"lma":[54875,58212,61547,64884,68218,71555,74890,78225,81560,84897,88419,96427,96427,96427,96427,96427,96427,96427,96427,96427,96427,96427,96427,96427,96427,96427,96427,96427,96427,96427,96427],"l6":[58253,61632,65013,68393,71773,75154,78534,81915,85296,88676,92292,100587,100587,100587,100587,100587,100587,100587,100587,100587,100587,100587,100587,100587,100587,100587,100587,100587,100587,100587,100587]},{"d":"Portland","peer":false,"start":53524,"ma10":91075,"top":99267,"ytm":11,"lba":[53524,55806,58789,62310,65831,69351,72872,76392,80313,83351,86388,90826,90826,90826,90826,90826,90826,90826,90826,90826,90826,90826,90826,90826,90826,90826,90826,90826,90826,90826,90826],"lma":[58394,60439,62601,66224,69847,73470,77093,80716,84760,87918,91075,95753,95753,95753,95753,95753,95753,95753,95753,95753,95753,95753,95753,95753,95753,95753,95753,95753,95753,95753,95753],"l6":[61671,63600,65872,69489,73105,76723,80339,83956,88010,91214,94418,99267,99267,99267,99267,99267,99267,99267,99267,99267,99267,99267,99267,99267,99267,99267,99267,99267,99267,99267,99267]},{"d":"Preston","peer":true,"start":59884,"ma10":89990,"top":109636,"ytm":13,"lba":[59884,60639,61398,62155,62908,63674,64429,66024,66024,66024,66024,66024,66024,66024,66024,66024,66024,66024,66024,66024,66024,66024,66024,66024,66024,66024,66024,66024,66024,66024,66024],"lma":[69597,71586,73556,75564,77562,79554,81544,83535,85531,87525,89990,92456,95222,99252,99252,99252,99252,99252,99252,99252,99252,99252,99252,99252,99252,99252,99252,99252,99252,99252,99252],"l6":[79360,81323,83136,85256,87226,89195,91168,93139,95111,97082,99684,102283,105263,109636,109636,109636,109636,109636,109636,109636,109636,109636,109636,109636,109636,109636,109636,109636,109636,109636,109636]},{"d":"Putnam","peer":false,"start":56198,"ma10":90316,"top":97719,"ytm":11,"lba":[56198,58840,61605,64609,67535,70710,72536,78539,78539,78539,78539,78539,78539,78539,78539,78539,78539,78539,78539,78539,78539,78539,78539,78539,78539,78539,78539,78539,78539,78539,78539],"lma":[58625,61145,63774,66518,69378,72361,75472,78718,82102,85953,90316,94679,94679,94679,94679,94679,94679,94679,94679,94679,94679,94679,94679,94679,94679,94679,94679,94679,94679,94679,94679],"l6":[61392,63928,66569,69321,72185,75167,78273,81509,84875,88781,93250,97719,97719,97719,97719,97719,97719,97719,97719,97719,97719,97719,97719,97719,97719,97719,97719,97719,97719,97719,97719]},{"d":"Redding","peer":true,"start":56095,"ma10":92476,"top":130580,"ytm":13,"lba":[56095,58553,59783,61011,63468,65926,67154,68382,70841,86016,86016,86016,86016,86016,86016,86016,86016,86016,86016,86016,86016,86016,86016,86016,86016,86016,86016,86016,86016,86016,86016],"lma":[66944,70204,71562,72917,76176,79436,80944,82451,85712,88972,92476,96755,99439,117859,117859,117859,117859,117859,117859,117859,117859,117859,117859,117859,117859,117859,117859,117859,117859,117859,117859],"l6":[74918,78446,80209,81972,85499,89025,90789,92552,96079,99606,103132,106659,110173,130580,130580,130580,130580,130580,130580,130580,130580,130580,130580,130580,130580,130580,130580,130580,130580,130580,130580]},{"d":"Regional 01","peer":false,"start":55087,"ma10":98897,"top":111018,"ytm":11,"lba":[55087,57576,60176,62895,65736,68704,71806,75050,78440,81983,84016,87591,87591,87591,87591,87591,87591,87591,87591,87591,87591,87591,87591,87591,87591,87591,87591,87591,87591,87591,87591],"lma":[60989,64155,67487,70991,74677,78555,82634,86924,91438,96186,98897,103430,103430,103430,103430,103430,103430,103430,103430,103430,103430,103430,103430,103430,103430,103430,103430,103430,103430,103430,103430],"l6":[63555,67052,70743,74638,78745,83080,87652,92477,97568,102937,106000,111018,111018,111018,111018,111018,111018,111018,111018,111018,111018,111018,111018,111018,111018,111018,111018,111018,111018,111018,111018]},{"d":"Regional 04","peer":false,"start":54540,"ma10":99837,"top":104830,"ytm":10,"lba":[54540,56722,58991,61350,63804,66356,69010,71770,74642,80344,85237,85237,85237,85237,85237,85237,85237,85237,85237,85237,85237,85237,85237,85237,85237,85237,85237,85237,85237,85237,85237],"lma":[60657,63448,66366,69419,72613,75953,79447,83101,86924,94106,99837,99837,99837,99837,99837,99837,99837,99837,99837,99837,99837,99837,99837,99837,99837,99837,99837,99837,99837,99837,99837],"l6":[64244,67134,70156,73313,76611,80059,83661,87426,91360,98813,104830,104830,104830,104830,104830,104830,104830,104830,104830,104830,104830,104830,104830,104830,104830,104830,104830,104830,104830,104830,104830]},{"d":"Regional 05","peer":false,"start":56747,"ma10":102336,"top":108199,"ytm":11,"lba":[56747,59351,62075,64924,67904,71022,74282,77690,81256,85280,89303,91069,91069,91069,91069,91069,91069,91069,91069,91069,91069,91069,91069,91069,91069,91069,91069,91069,91069,91069,91069],"lma":[60967,64223,67652,71266,75071,79080,83302,87750,92436,97386,102336,104360,104360,104360,104360,104360,104360,104360,104360,104360,104360,104360,104360,104360,104360,104360,104360,104360,104360,104360,104360],"l6":[63359,66686,70187,73873,77751,81833,86129,90650,95409,100499,105588,108199,108199,108199,108199,108199,108199,108199,108199,108199,108199,108199,108199,108199,108199,108199,108199,108199,108199,108199,108199]},{"d":"Regional 08","peer":false,"start":50703,"ma10":79747,"top":103617,"ytm":11,"lba":[50703,52260,53865,55518,57223,58980,60791,62658,64580,66564,77318,77318,77318,77318,77318,77318,77318,77318,77318,77318,77318,77318,77318,77318,77318,77318,77318,77318,77318,77318,77318],"lma":[53873,56029,58269,60600,63025,65545,68168,70893,73729,76678,79747,94960,94960,94960,94960,94960,94960,94960,94960,94960,94960,94960,94960,94960,94960,94960,94960,94960,94960,94960,94960],"l6":[56803,59303,61913,64636,67481,70451,73551,76787,80165,83693,87375,103617,103617,103617,103617,103617,103617,103617,103617,103617,103617,103617,103617,103617,103617,103617,103617,103617,103617,103617,103617]},{"d":"Regional 09","peer":false,"start":59445,"ma10":94151,"top":129850,"ytm":15,"lba":[59445,65521,67372,69277,71238,73251,75246,77770,80801,83863,88500,95545,95545,95545,95545,95545,95545,95545,95545,95545,95545,95545,95545,95545,95545,95545,95545,95545,95545,95545,95545],"lma":[66275,70076,72243,74479,76782,79157,81815,84739,87765,90902,94151,97410,100997,104607,110658,119725,119725,119725,119725,119725,119725,119725,119725,119725,119725,119725,119725,119725,119725,119725,119725],"l6":[70479,74443,77022,80025,82287,85230,88274,91520,94793,98281,101795,105539,109654,113100,119839,129850,129850,129850,129850,129850,129850,129850,129850,129850,129850,129850,129850,129850,129850,129850,129850]},{"d":"Regional 10","peer":false,"start":50873,"ma10":100240,"top":105820,"ytm":10,"lba":[50873,52245,53813,55412,57218,63175,65094,67962,67962,67962,67962,67962,67962,67962,67962,67962,67962,67962,67962,67962,67962,67962,67962,67962,67962,67962,67962,67962,67962,67962,67962],"lma":[56832,58245,59772,61371,63526,66276,69244,72285,75639,82423,100240,100240,100240,100240,100240,100240,100240,100240,100240,100240,100240,100240,100240,100240,100240,100240,100240,100240,100240,100240,100240],"l6":[59742,61135,62682,64281,66951,68859,73081,76306,79890,87052,105820,105820,105820,105820,105820,105820,105820,105820,105820,105820,105820,105820,105820,105820,105820,105820,105820,105820,105820,105820,105820]},{"d":"Regional 12","peer":false,"start":55910,"ma10":91861,"top":119252,"ytm":13,"lba":[55910,57372,59471,62397,64628,66862,69093,71326,73554,75784,78019,82559,87172,91785,91785,91785,91785,91785,91785,91785,91785,91785,91785,91785,91785,91785,91785,91785,91785,91785,91785],"lma":[62326,64514,68524,71392,74315,77241,80164,83087,86009,88935,91861,97493,103084,108674,108674,108674,108674,108674,108674,108674,108674,108674,108674,108674,108674,108674,108674,108674,108674,108674,108674],"l6":[67282,69768,74370,77602,80886,84171,87461,90744,94031,97318,100604,106884,113068,119252,119252,119252,119252,119252,119252,119252,119252,119252,119252,119252,119252,119252,119252,119252,119252,119252,119252]},{"d":"Regional 13","peer":false,"start":63029,"ma10":101083,"top":111133,"ytm":11,"lba":[63029,65230,67430,69630,71828,74029,76228,78427,80629,82827,85028,88818,88818,88818,88818,88818,88818,88818,88818,88818,88818,88818,88818,88818,88818,88818,88818,88818,88818,88818,88818],"lma":[69808,72935,76062,79191,82318,85448,88574,91699,94827,97954,101083,106124,106124,106124,106124,106124,106124,106124,106124,106124,106124,106124,106124,106124,106124,106124,106124,106124,106124,106124,106124],"l6":[75836,78863,81892,84919,87950,90976,94004,97030,100058,103088,106114,111133,111133,111133,111133,111133,111133,111133,111133,111133,111133,111133,111133,111133,111133,111133,111133,111133,111133,111133,111133]},{"d":"Regional 14","peer":false,"start":48809,"ma10":88079,"top":106689,"ytm":11,"lba":[48809,50685,52656,54727,56896,59154,61024,63118,70089,70089,70089,70089,70089,70089,70089,70089,70089,70089,70089,70089,70089,70089,70089,70089,70089,70089,70089,70089,70089,70089,70089],"lma":[52418,54600,57024,59714,62700,66013,69694,73776,78310,83339,88079,102160,102160,102160,102160,102160,102160,102160,102160,102160,102160,102160,102160,102160,102160,102160,102160,102160,102160,102160,102160],"l6":[55722,57944,60412,63148,66188,69561,73308,77464,82077,87197,92064,106689,106689,106689,106689,106689,106689,106689,106689,106689,106689,106689,106689,106689,106689,106689,106689,106689,106689,106689,106689]},{"d":"Regional 15","peer":false,"start":55834,"ma10":98858,"top":111010,"ytm":11,"lba":[55834,57801,59825,61849,63874,65896,67924,71301,74677,78055,82606,87156,87156,87156,87156,87156,87156,87156,87156,87156,87156,87156,87156,87156,87156,87156,87156,87156,87156,87156,87156],"lma":[62510,65134,68305,71475,74641,77810,81067,85113,89240,93369,98858,104346,104346,104346,104346,104346,104346,104346,104346,104346,104346,104346,104346,104346,104346,104346,104346,104346,104346,104346,104346],"l6":[66364,69169,72412,75655,78897,82145,85693,90063,94556,99140,105075,111010,111010,111010,111010,111010,111010,111010,111010,111010,111010,111010,111010,111010,111010,111010,111010,111010,111010,111010,111010]},{"d":"Regional 16","peer":false,"start":50419,"ma10":81213,"top":106697,"ytm":11,"lba":[50419,51310,52511,53814,55107,57692,60500,63840,67716,71592,75468,93228,93228,93228,93228,93228,93228,93228,93228,93228,93228,93228,93228,93228,93228,93228,93228,93228,93228,93228,93228],"lma":[52217,53272,54516,55896,57396,60559,63970,67914,72347,76780,81213,100631,100631,100631,100631,100631,100631,100631,100631,100631,100631,100631,100631,100631,100631,100631,100631,100631,100631,100631,100631],"l6":[53934,55161,56399,58229,60624,64323,67881,71968,76679,81390,86101,106697,106697,106697,106697,106697,106697,106697,106697,106697,106697,106697,106697,106697,106697,106697,106697,106697,106697,106697,106697]},{"d":"Regional 17","peer":false,"start":52580,"ma10":98649,"top":104275,"ytm":9,"lba":[52580,54984,58177,60669,63593,66824,71898,76972,82046,87121,87121,87121,87121,87121,87121,87121,87121,87121,87121,87121,87121,87121,87121,87121,87121,87121,87121,87121,87121,87121,87121],"lma":[54552,57522,60959,64501,68159,72195,78809,85423,92037,98649,98649,98649,98649,98649,98649,98649,98649,98649,98649,98649,98649,98649,98649,98649,98649,98649,98649,98649,98649,98649,98649],"l6":[57465,60612,64235,67976,71843,76151,83182,90213,97244,104275,104275,104275,104275,104275,104275,104275,104275,104275,104275,104275,104275,104275,104275,104275,104275,104275,104275,104275,104275,104275,104275]},{"d":"Regional 18","peer":false,"start":60505,"ma10":87495,"top":110616,"ytm":13,"lba":[60505,61763,63907,66051,68196,70337,72483,74631,76867,78812,78812,78812,78812,78812,78812,78812,78812,78812,78812,78812,78812,78812,78812,78812,78812,78812,78812,78812,78812,78812,78812],"lma":[65944,67120,69269,71413,73555,75700,77844,79989,82134,84279,87495,90330,97324,104019,104019,104019,104019,104019,104019,104019,104019,104019,104019,104019,104019,104019,104019,104019,104019,104019,104019],"l6":[69207,70695,72842,74985,77131,79273,81420,83565,85709,87855,94089,97648,103358,110616,110616,110616,110616,110616,110616,110616,110616,110616,110616,110616,110616,110616,110616,110616,110616,110616,110616]},{"d":"Regional 19","peer":false,"start":53857,"ma10":80311,"top":105638,"ytm":14,"lba":[53857,56152,58371,60588,62808,65148,67504,69839,72144,74419,76877,79574,82520,82520,84961,84961,84961,84961,84961,84961,84961,84961,84961,84961,84961,84961,84961,84961,84961,84961,84961],"lma":[57052,59555,61771,63987,66209,68555,70917,73257,75566,77843,80311,83026,85701,89771,102041,102041,102041,102041,102041,102041,102041,102041,102041,102041,102041,102041,102041,102041,102041,102041,102041],"l6":[60656,62953,65169,67388,69606,71959,74332,76674,78985,81268,83743,86480,89174,93235,105638,105638,105638,105638,105638,105638,105638,105638,105638,105638,105638,105638,105638,105638,105638,105638,105638]},{"d":"Regional 20","peer":false,"start":53947,"ma10":93823,"top":117735,"ytm":14,"lba":[53947,56543,58384,60170,61039,62855,64784,69604,73897,78189,82293,85790,89436,93237,97200,97200,97200,97200,97200,97200,97200,97200,97200,97200,97200,97200,97200,97200,97200,97200,97200],"lma":[58089,60803,62588,64572,66144,69151,72441,77092,82741,88390,93823,97810,101967,106301,110818,110818,110818,110818,110818,110818,110818,110818,110818,110818,110818,110818,110818,110818,110818,110818,110818],"l6":[60642,63567,65581,67597,69435,72611,76809,81630,87723,93816,99679,103915,108331,112935,117735,117735,117735,117735,117735,117735,117735,117735,117735,117735,117735,117735,117735,117735,117735,117735,117735]},{"d":"Ridgefield","peer":false,"start":52870,"ma10":83319,"top":125534,"ytm":15,"lba":[52870,54955,57035,59140,61220,63310,65388,67473,69549,71649,73735,79417,86251,96082,96082,96082,96082,96082,96082,96082,96082,96082,96082,96082,96082,96082,96082,96082,96082,96082,96082],"lma":[59743,62098,64449,66827,69177,71538,73888,76245,78591,80963,83319,85675,95478,101745,111489,111489,111489,111489,111489,111489,111489,111489,111489,111489,111489,111489,111489,111489,111489,111489,111489],"l6":[65558,68143,70724,73334,75913,78502,81081,83669,86242,88845,91432,94015,99736,107857,114738,125534,125534,125534,125534,125534,125534,125534,125534,125534,125534,125534,125534,125534,125534,125534,125534]},{"d":"Rocky Hill","peer":false,"start":57155,"ma10":94524,"top":115730,"ytm":11,"lba":[57155,59349,62102,64847,67595,70342,73092,75840,78586,81336,84081,91425,91425,91425,91425,91425,91425,91425,91425,91425,91425,91425,91425,91425,91425,91425,91425,91425,91425,91425,91425],"lma":[62102,64300,67044,69796,72540,75840,79137,82434,86281,90129,94524,104153,104153,104153,104153,104153,104153,104153,104153,104153,104153,104153,104153,104153,104153,104153,104153,104153,104153,104153,104153],"l6":[73092,75290,78036,80784,83534,86830,90129,93426,97270,101118,105515,115730,115730,115730,115730,115730,115730,115730,115730,115730,115730,115730,115730,115730,115730,115730,115730,115730,115730,115730,115730]},{"d":"Salem","peer":true,"start":54710,"ma10":95164,"top":103732,"ytm":11,"lba":[54710,56666,58615,60549,62548,64865,67183,70542,74070,77352,79978,85082,85082,85082,85082,85082,85082,85082,85082,85082,85082,85082,85082,85082,85082,85082,85082,85082,85082,85082,85082],"lma":[61374,63528,65753,68054,70441,73964,78403,83341,88176,92052,95164,101222,101222,101222,101222,101222,101222,101222,101222,101222,101222,101222,101222,101222,101222,101222,101222,101222,101222,101222,101222],"l6":[64663,66886,69159,71479,73854,77548,81425,86065,90800,94553,97633,103732,103732,103732,103732,103732,103732,103732,103732,103732,103732,103732,103732,103732,103732,103732,103732,103732,103732,103732,103732]},{"d":"Salisbury","peer":true,"start":53853,"ma10":97877,"top":109636,"ytm":11,"lba":[53853,55884,57995,60182,62451,64806,67412,70125,73276,78609,83047,87746,87746,87746,87746,87746,87746,87746,87746,87746,87746,87746,87746,87746,87746,87746,87746,87746,87746,87746,87746],"lma":[59561,62262,65229,68507,71948,75565,79362,83345,87337,93160,97877,102902,102902,102902,102902,102902,102902,102902,102902,102902,102902,102902,102902,102902,102902,102902,102902,102902,102902,102902,102902],"l6":[61738,64844,68103,71563,75116,78893,84042,89528,93749,99723,104512,109636,109636,109636,109636,109636,109636,109636,109636,109636,109636,109636,109636,109636,109636,109636,109636,109636,109636,109636,109636]},{"d":"Seymour","peer":false,"start":53277,"ma10":89273,"top":110301,"ytm":13,"lba":[53277,55007,58468,60200,61931,63662,65392,67124,67124,67124,67124,67124,67124,67124,67124,67124,67124,67124,67124,67124,67124,67124,67124,67124,67124,67124,67124,67124,67124,67124,67124],"lma":[63163,64927,67631,70336,73041,75746,78452,81158,83862,86567,89273,91978,95528,102260,102260,102260,102260,102260,102260,102260,102260,102260,102260,102260,102260,102260,102260,102260,102260,102260,102260],"l6":[68845,70787,73662,76535,79408,82283,85154,88029,90903,93776,96650,99523,103196,110301,110301,110301,110301,110301,110301,110301,110301,110301,110301,110301,110301,110301,110301,110301,110301,110301,110301]},{"d":"Sharon","peer":true,"start":56006,"ma10":87231,"top":108263,"ytm":14,"lba":[56006,58728,61450,64173,66895,69617,72195,74773,77351,79929,82507,85085,87663,90241,97975,97975,97975,97975,97975,97975,97975,97975,97975,97975,97975,97975,97975,97975,97975,97975,97975],"lma":[61163,63885,66319,68897,71475,74197,76906,79209,81787,84509,87231,89954,92676,94677,102411,102411,102411,102411,102411,102411,102411,102411,102411,102411,102411,102411,102411,102411,102411,102411,102411],"l6":[68891,71325,73759,76192,78626,81060,83493,85927,88360,90794,93228,95661,98095,100529,108263,108263,108263,108263,108263,108263,108263,108263,108263,108263,108263,108263,108263,108263,108263,108263,108263]},{"d":"Shelton","peer":false,"start":60183,"ma10":88672,"top":116733,"ytm":14,"lba":[60183,62188,64188,65780,66743,67696,68659,74885,76714,80764,82730,85366,89146,96725,102757,102757,102757,102757,102757,102757,102757,102757,102757,102757,102757,102757,102757,102757,102757,102757,102757],"lma":[62916,65148,67380,68975,69937,76106,77941,81388,83342,86687,88672,89442,95286,103376,109748,109748,109748,109748,109748,109748,109748,109748,109748,109748,109748,109748,109748,109748,109748,109748,109748],"l6":[67021,69595,72169,73768,80728,82685,84640,87256,89218,92626,94605,97238,101460,110020,116733,116733,116733,116733,116733,116733,116733,116733,116733,116733,116733,116733,116733,116733,116733,116733,116733]},{"d":"Sherman","peer":true,"start":60391,"ma10":89116,"top":112828,"ytm":14,"lba":[60391,60981,61571,62452,63340,64223,65402,66576,67754,69229,70702,72173,73944,75708,80094,80094,80094,80094,80094,80094,80094,80094,80094,80094,80094,80094,80094,80094,80094,80094,80094],"lma":[69229,70553,71878,73500,75123,76741,78656,80572,82483,85801,89116,92427,96183,99937,107189,107189,107189,107189,107189,107189,107189,107189,107189,107189,107189,107189,107189,107189,107189,107189,107189],"l6":[72173,73649,75123,76888,78656,80419,82483,84548,86608,90139,93677,97219,101192,105169,112828,112828,112828,112828,112828,112828,112828,112828,112828,112828,112828,112828,112828,112828,112828,112828,112828]},{"d":"Simsbury","peer":false,"start":59088,"ma10":107463,"top":115196,"ytm":9,"lba":[59088,61314,64096,67437,70721,75081,80340,81521,81521,81521,81521,81521,81521,81521,81521,81521,81521,81521,81521,81521,81521,81521,81521,81521,81521,81521,81521,81521,81521,81521,81521],"lma":[62985,66101,69439,73781,79625,85468,91311,97920,105429,107463,107463,107463,107463,107463,107463,107463,107463,107463,107463,107463,107463,107463,107463,107463,107463,107463,107463,107463,107463,107463,107463],"l6":[65767,69106,73224,77677,84272,90867,97462,104735,112908,115196,115196,115196,115196,115196,115196,115196,115196,115196,115196,115196,115196,115196,115196,115196,115196,115196,115196,115196,115196,115196,115196]},{"d":"South Windsor","peer":false,"start":56055,"ma10":99061,"top":114845,"ytm":11,"lba":[56055,58039,59923,61792,64555,67849,72023,76666,81808,85649,89432,96820,96820,96820,96820,96820,96820,96820,96820,96820,96820,96820,96820,96820,96820,96820,96820,96820,96820,96820,96820],"lma":[59876,62427,64409,66701,68809,72398,76929,82018,86512,91003,99061,107120,107120,107120,107120,107120,107120,107120,107120,107120,107120,107120,107120,107120,107120,107120,107120,107120,107120,107120,107120],"l6":[66099,68155,70273,72497,75164,78802,83397,88555,93046,97541,106193,114845,114845,114845,114845,114845,114845,114845,114845,114845,114845,114845,114845,114845,114845,114845,114845,114845,114845,114845,114845]},{"d":"Southington","peer":false,"start":53150,"ma10":96364,"top":108208,"ytm":11,"lba":[53150,56115,59079,62043,65007,67972,70935,73899,76863,79828,87292,91791,91791,91791,91791,91791,91791,91791,91791,91791,91791,91791,91791,91791,91791,91791,91791,91791,91791,91791,91791],"lma":[57239,60611,63985,67358,70731,74104,77477,80850,84222,87596,96364,101759,101759,101759,101759,101759,101759,101759,101759,101759,101759,101759,101759,101759,101759,101759,101759,101759,101759,101759,101759],"l6":[61327,64905,68482,72060,75637,79215,82792,86370,89947,93525,102655,108208,108208,108208,108208,108208,108208,108208,108208,108208,108208,108208,108208,108208,108208,108208,108208,108208,108208,108208,108208]},{"d":"Sprague","peer":true,"start":51783,"ma10":84927,"top":98588,"ytm":12,"lba":[51783,53492,55189,56911,59970,63205,66616,70219,74026,78133,82473,87063,92995,92995,92995,92995,92995,92995,92995,92995,92995,92995,92995,92995,92995,92995,92995,92995,92995,92995,92995],"lma":[54194,55918,57640,59363,62465,65735,69182,72814,76643,80675,84927,89406,95235,95235,95235,95235,95235,95235,95235,95235,95235,95235,95235,95235,95235,95235,95235,95235,95235,95235,95235],"l6":[57693,59405,61120,62833,65953,69229,72681,76310,80129,84136,88352,92782,98588,98588,98588,98588,98588,98588,98588,98588,98588,98588,98588,98588,98588,98588,98588,98588,98588,98588,98588]},{"d":"Stafford","peer":false,"start":59105,"ma10":93977,"top":100818,"ytm":9,"lba":[59105,61072,63070,65055,67041,69025,71008,72996,76709,83691,83691,83691,83691,83691,83691,83691,83691,83691,83691,83691,83691,83691,83691,83691,83691,83691,83691,83691,83691,83691,83691],"lma":[62557,64645,66735,68824,71744,75090,78850,83233,86846,93977,93977,93977,93977,93977,93977,93977,93977,93977,93977,93977,93977,93977,93977,93977,93977,93977,93977,93977,93977,93977,93977],"l6":[66310,68607,71115,73618,76338,79675,83018,89076,93106,100818,100818,100818,100818,100818,100818,100818,100818,100818,100818,100818,100818,100818,100818,100818,100818,100818,100818,100818,100818,100818,100818]},{"d":"Stamford","peer":false,"start":53319,"ma10":92051,"top":128074,"ytm":13,"lba":[53319,55551,57781,60009,64465,66702,69887,74138,78446,82455,87666,87666,87666,95062,95062,95062,95062,95062,95062,95062,95062,95062,95062,95062,95062,95062,95062,95062,95062,95062,95062],"lma":[58934,61540,64137,66735,71946,74545,78323,82346,84946,88299,92051,95803,99917,114721,114721,114721,114721,114721,114721,114721,114721,114721,114721,114721,114721,114721,114721,114721,114721,114721,114721],"l6":[61701,64478,67257,70030,75590,78363,82419,86693,89468,92248,95019,102991,109475,128074,128074,128074,128074,128074,128074,128074,128074,128074,128074,128074,128074,128074,128074,128074,128074,128074,128074]},{"d":"Sterling","peer":true,"start":48356,"ma10":85023,"top":99891,"ytm":12,"lba":[48356,50084,52672,55258,57274,59837,62400,65276,68152,70741,75562,77077,77077,77077,77077,77077,77077,77077,77077,77077,77077,77077,77077,77077,77077,77077,77077,77077,77077,77077,77077],"lma":[53427,55884,58455,61144,63956,66771,69709,72776,75832,79017,85023,89274,93693,93693,93693,93693,93693,93693,93693,93693,93693,93693,93693,93693,93693,93693,93693,93693,93693,93693,93693],"l6":[58328,61128,64062,67009,70092,73176,76395,79604,82946,86264,89627,96085,99891,99891,99891,99891,99891,99891,99891,99891,99891,99891,99891,99891,99891,99891,99891,99891,99891,99891,99891]},{"d":"Stonington","peer":false,"start":50179,"ma10":93994,"top":101562,"ytm":11,"lba":[50179,52116,55259,58592,62126,65872,69844,74057,77614,81171,84184,87038,87038,87038,87038,87038,87038,87038,87038,87038,87038,87038,87038,87038,87038,87038,87038,87038,87038,87038,87038],"lma":[55886,58169,61681,65403,69352,73539,77979,82686,86658,90631,93994,97179,97179,97179,97179,97179,97179,97179,97179,97179,97179,97179,97179,97179,97179,97179,97179,97179,97179,97179,97179],"l6":[58345,60779,64450,68343,72472,76848,81490,86414,90566,94718,98232,101562,101562,101562,101562,101562,101562,101562,101562,101562,101562,101562,101562,101562,101562,101562,101562,101562,101562,101562,101562]},{"d":"Stratford","peer":false,"start":50482,"ma10":81917,"top":122921,"ytm":15,"lba":[50482,50482,50482,52473,55443,57804,60185,62565,65308,68082,71085,73620,76422,79576,84127,99841,99841,99841,99841,99841,99841,99841,99841,99841,99841,99841,99841,99841,99841,99841,99841],"lma":[56219,56219,58360,60734,63152,65525,67936,70725,73514,76317,79144,81917,85102,88296,93187,110425,110425,110425,110425,110425,110425,110425,110425,110425,110425,110425,110425,110425,110425,110425,110425],"l6":[60043,62863,65178,67888,70602,73318,76204,79091,82145,85198,88260,91651,95047,98454,103816,122921,122921,122921,122921,122921,122921,122921,122921,122921,122921,122921,122921,122921,122921,122921,122921]},{"d":"Suffield","peer":false,"start":51730,"ma10":101442,"top":106804,"ytm":10,"lba":[51730,54075,56455,58384,61907,69789,71083,72377,73671,74965,76259,76259,76259,76259,76259,76259,76259,76259,76259,76259,76259,76259,76259,76259,76259,76259,76259,76259,76259,76259,76259],"lma":[54792,57573,60495,63564,66789,70177,73736,77173,79905,84776,101442,101442,101442,101442,101442,101442,101442,101442,101442,101442,101442,101442,101442,101442,101442,101442,101442,101442,101442,101442,101442],"l6":[58810,61625,64574,67664,70902,74294,77847,81359,84182,89284,106804,106804,106804,106804,106804,106804,106804,106804,106804,106804,106804,106804,106804,106804,106804,106804,106804,106804,106804,106804,106804]},{"d":"Thomaston","peer":false,"start":47173,"ma10":94597,"top":101375,"ytm":10,"lba":[47173,49679,52319,55098,58026,61109,64356,67775,71376,75605,85696,85696,85696,85696,85696,85696,85696,85696,85696,85696,85696,85696,85696,85696,85696,85696,85696,85696,85696,85696,85696],"lma":[51965,54751,57685,60777,64034,67466,71082,74892,78906,83517,94597,94597,94597,94597,94597,94597,94597,94597,94597,94597,94597,94597,94597,94597,94597,94597,94597,94597,94597,94597,94597],"l6":[55390,58402,61577,64926,68455,72177,76102,80239,84603,89522,101375,101375,101375,101375,101375,101375,101375,101375,101375,101375,101375,101375,101375,101375,101375,101375,101375,101375,101375,101375,101375]},{"d":"Thompson","peer":false,"start":51041,"ma10":79693,"top":94820,"ytm":11,"lba":[51041,52569,53987,55420,56987,58812,61015,63718,67044,71114,76049,91159,91159,91159,91159,91159,91159,91159,91159,91159,91159,91159,91159,91159,91159,91159,91159,91159,91159,91159,91159],"lma":[53047,54753,56444,58270,60339,62733,65595,68612,72071,75801,79693,92986,92986,92986,92986,92986,92986,92986,92986,92986,92986,92986,92986,92986,92986,92986,92986,92986,92986,92986,92986],"l6":[54499,56443,58402,60429,62574,64888,67427,70237,73375,76890,80836,94820,94820,94820,94820,94820,94820,94820,94820,94820,94820,94820,94820,94820,94820,94820,94820,94820,94820,94820,94820]},{"d":"Torrington","peer":false,"start":44529,"ma10":80728,"top":107769,"ytm":13,"lba":[44529,46679,48802,50997,53307,55773,59380,63863,66678,69490,73194,76526,81946,90733,90733,90733,90733,90733,90733,90733,90733,90733,90733,90733,90733,90733,90733,90733,90733,90733,90733],"lma":[49079,51421,53764,56163,58697,61365,65405,70399,73468,76535,80728,84735,90736,100831,100831,100831,100831,100831,100831,100831,100831,100831,100831,100831,100831,100831,100831,100831,100831,100831,100831],"l6":[53074,55432,57790,60210,62768,65452,69723,75006,78218,81431,85930,90390,96791,107769,107769,107769,107769,107769,107769,107769,107769,107769,107769,107769,107769,107769,107769,107769,107769,107769,107769]},{"d":"Trumbull","peer":false,"start":54462,"ma10":84215,"top":126935,"ytm":17,"lba":[54462,56200,57994,59844,63625,66143,68255,70540,72681,75000,77393,79864,82413,85043,90617,99832,99832,99832,99832,99832,99832,99832,99832,99832,99832,99832,99832,99832,99832,99832,99832],"lma":[59615,61481,63405,65389,69480,72187,74446,76777,79179,81658,84215,86852,89568,92373,95263,100504,109852,116976,116976,116976,116976,116976,116976,116976,116976,116976,116976,116976,116976,116976,116976],"l6":[64307,66223,68196,70228,74512,77301,79604,81974,84419,86933,89524,92189,94937,97766,100678,106061,116174,126935,126935,126935,126935,126935,126935,126935,126935,126935,126935,126935,126935,126935,126935]},{"d":"Voluntown","peer":true,"start":53521,"ma10":82163,"top":96276,"ytm":14,"lba":[53521,55625,57729,59833,61937,64041,66145,68249,70353,72453,72453,72453,72453,72453,72453,72453,72453,72453,72453,72453,72453,72453,72453,72453,72453,72453,72453,72453,72453,72453,72453],"lma":[58173,58173,60572,62971,65370,67769,70168,72567,74966,77765,79764,82163,84563,86962,89361,91896,91896,91896,91896,91896,91896,91896,91896,91896,91896,91896,91896,91896,91896,91896,91896],"l6":[60393,60393,62801,65209,67617,70025,72433,74841,77168,79657,83966,86374,90265,92933,95601,96276,96276,96276,96276,96276,96276,96276,96276,96276,96276,96276,96276,96276,96276,96276,96276]},{"d":"Wallingford","peer":false,"start":56262,"ma10":88844,"top":112348,"ytm":12,"lba":[56262,57708,59682,61726,63840,66026,68286,70625,73045,75546,78132,80808,87048,87048,87048,87048,87048,87048,87048,87048,87048,87048,87048,87048,87048,87048,87048,87048,87048,87048,87048],"lma":[59598,61532,63997,66565,69240,73088,75988,79011,82156,85432,88844,92400,99479,99479,99479,99479,99479,99479,99479,99479,99479,99479,99479,99479,99479,99479,99479,99479,99479,99479,99479],"l6":[60012,62663,65835,69165,72666,76345,80209,84267,88534,93016,97723,102667,112348,112348,112348,112348,112348,112348,112348,112348,112348,112348,112348,112348,112348,112348,112348,112348,112348,112348,112348]},{"d":"Waterbury","peer":false,"start":61497,"ma10":89200,"top":102071,"ytm":14,"lba":[61497,63564,65699,67905,70187,72545,74982,77501,79692,81735,83616,85322,86842,89026,92830,92830,92830,92830,92830,92830,92830,92830,92830,92830,92830,92830,92830,92830,92830,92830,92830],"lma":[65604,67809,70085,72440,74874,77388,79989,82676,85014,87193,89200,91022,92642,94973,99028,99028,99028,99028,99028,99028,99028,99028,99028,99028,99028,99028,99028,99028,99028,99028,99028],"l6":[67620,69892,72240,74667,77564,79767,82446,85215,87626,89873,91941,93818,95489,97891,102071,102071,102071,102071,102071,102071,102071,102071,102071,102071,102071,102071,102071,102071,102071,102071,102071]},{"d":"Watertown","peer":false,"start":51809,"ma10":88907,"top":106918,"ytm":12,"lba":[51809,53322,54842,57875,60912,63189,65464,67739,70017,73970,77925,80877,88236,88236,88236,88236,88236,88236,88236,88236,88236,88236,88236,88236,88236,88236,88236,88236,88236,88236,88236],"lma":[55600,57875,60152,63189,66222,69256,72293,76085,79142,84025,88907,92379,100743,100743,100743,100743,100743,100743,100743,100743,100743,100743,100743,100743,100743,100743,100743,100743,100743,100743,100743],"l6":[57875,60912,63946,66981,70017,73809,77603,80638,84433,89511,94590,98187,106918,106918,106918,106918,106918,106918,106918,106918,106918,106918,106918,106918,106918,106918,106918,106918,106918,106918,106918]},{"d":"West Hartford","peer":false,"start":52844,"ma10":88580,"top":115350,"ytm":11,"lba":[52844,55344,57844,60344,62844,65344,67844,70344,72844,75344,78066,87220,87220,87220,87220,87220,87220,87220,87220,87220,87220,87220,87220,87220,87220,87220,87220,87220,87220,87220,87220],"lma":[57844,60344,62844,65344,67844,70344,72844,75344,77844,83212,88580,107736,107736,107736,107736,107736,107736,107736,107736,107736,107736,107736,107736,107736,107736,107736,107736,107736,107736,107736,107736],"l6":[63237,65737,68237,70737,73237,75737,78237,80737,83237,89179,95121,115350,115350,115350,115350,115350,115350,115350,115350,115350,115350,115350,115350,115350,115350,115350,115350,115350,115350,115350,115350]},{"d":"West Haven","peer":false,"start":45111,"ma10":96219,"top":102306,"ytm":9,"lba":[45111,47764,50417,53071,55449,59145,65482,69707,80123,90127,90127,90127,90127,90127,90127,90127,90127,90127,90127,90127,90127,90127,90127,90127,90127,90127,90127,90127,90127,90127,90127],"lma":[50948,53071,54910,59970,65482,71292,74987,78156,85538,96219,96219,96219,96219,96219,96219,96219,96219,96219,96219,96219,96219,96219,96219,96219,96219,96219,96219,96219,96219,96219,96219],"l6":[53071,55194,59970,66339,71819,74143,78156,81324,90950,102306,102306,102306,102306,102306,102306,102306,102306,102306,102306,102306,102306,102306,102306,102306,102306,102306,102306,102306,102306,102306,102306]},{"d":"Westbrook","peer":false,"start":57607,"ma10":97290,"top":102156,"ytm":9,"lba":[57607,60487,63368,66660,68930,71199,73469,75738,78008,83185,83185,83185,83185,83185,83185,83185,83185,83185,83185,83185,83185,83185,83185,83185,83185,83185,83185,83185,83185,83185,83185],"lma":[60487,63368,66660,70363,73655,77767,80940,86087,91235,97290,97290,97290,97290,97290,97290,97290,97290,97290,97290,97290,97290,97290,97290,97290,97290,97290,97290,97290,97290,97290,97290],"l6":[63368,66660,70363,73655,77767,82294,85303,90552,95799,102156,102156,102156,102156,102156,102156,102156,102156,102156,102156,102156,102156,102156,102156,102156,102156,102156,102156,102156,102156,102156,102156]},{"d":"Weston","peer":false,"start":57136,"ma10":94065,"top":129574,"ytm":16,"lba":[57136,59157,61298,65573,68426,71271,74122,85337,85337,85337,85337,85337,85337,85337,85337,85337,85337,85337,85337,85337,85337,85337,85337,85337,85337,85337,85337,85337,85337,85337,85337],"lma":[62721,64858,66994,71271,74122,76964,79818,86338,88778,91218,94065,96917,99762,102615,105461,120097,120097,120097,120097,120097,120097,120097,120097,120097,120097,120097,120097,120097,120097,120097,120097],"l6":[68426,71271,74122,76964,79818,82668,85522,88363,91218,96917,99762,102615,105461,108312,111161,123258,129574,129574,129574,129574,129574,129574,129574,129574,129574,129574,129574,129574,129574,129574,129574]},{"d":"Westport","peer":false,"start":56592,"ma10":93605,"top":131295,"ytm":14,"lba":[56592,59157,61837,64640,67566,70629,73828,77171,80668,84814,88960,92938,96917,100896,100896,100896,100896,100896,100896,100896,100896,100896,100896,100896,100896,100896,100896,100896,100896,100896,100896],"lma":[60643,63333,66142,69077,72140,75340,78686,82175,85821,89630,93605,97757,102749,107741,122165,122165,122165,122165,122165,122165,122165,122165,122165,122165,122165,122165,122165,122165,122165,122165,122165],"l6":[65172,67837,70610,73498,76504,79630,82886,86275,89804,93476,97297,101276,107904,114531,131295,131295,131295,131295,131295,131295,131295,131295,131295,131295,131295,131295,131295,131295,131295,131295,131295]},{"d":"Wethersfield","peer":false,"start":57847,"ma10":106289,"top":114618,"ytm":10,"lba":[57847,60286,63109,66111,68927,71749,75130,78693,82262,86855,86855,86855,86855,86855,86855,86855,86855,86855,86855,86855,86855,86855,86855,86855,86855,86855,86855,86855,86855,86855,86855],"lma":[61605,64236,69307,71372,73254,76065,80760,84514,90153,100670,106289,106289,106289,106289,106289,106289,106289,106289,106289,106289,106289,106289,106289,106289,106289,106289,106289,106289,106289,106289,106289],"l6":[65358,68365,71181,75501,78322,82262,89591,92032,99543,108557,114618,114618,114618,114618,114618,114618,114618,114618,114618,114618,114618,114618,114618,114618,114618,114618,114618,114618,114618,114618,114618]},{"d":"Wilton","peer":false,"start":52087,"ma10":92593,"top":133789,"ytm":14,"lba":[52087,54657,57267,59927,62631,65390,68932,72591,83171,85868,85868,85868,85868,85868,85868,85868,85868,85868,85868,85868,85868,85868,85868,85868,85868,85868,85868,85868,85868,85868,85868],"lma":[57879,60736,63620,66548,69542,72526,75576,78664,86254,87696,92593,99519,113302,116975,116975,116975,116975,116975,116975,116975,116975,116975,116975,116975,116975,116975,116975,116975,116975,116975,116975],"l6":[62385,65299,68258,71245,74273,77335,80439,83580,86756,90238,95207,103532,117251,129588,133789,133789,133789,133789,133789,133789,133789,133789,133789,133789,133789,133789,133789,133789,133789,133789,133789]},{"d":"Winchester","peer":true,"start":44456,"ma10":82974,"top":100709,"ytm":11,"lba":[44456,46292,48530,50860,53344,55930,58642,61490,65419,69465,73880,83710,83710,83710,83710,83710,83710,83710,83710,83710,83710,83710,83710,83710,83710,83710,83710,83710,83710,83710,83710],"lma":[49438,51516,54013,56630,59375,62257,65278,68450,73185,77920,82974,94118,94118,94118,94118,94118,94118,94118,94118,94118,94118,94118,94118,94118,94118,94118,94118,94118,94118,94118,94118],"l6":[52836,55083,57753,60554,63494,66577,69811,73205,78284,83362,88777,100709,100709,100709,100709,100709,100709,100709,100709,100709,100709,100709,100709,100709,100709,100709,100709,100709,100709,100709,100709]},{"d":"Windham","peer":false,"start":52802,"ma10":88707,"top":100852,"ytm":12,"lba":[52802,55442,58082,60722,63362,66003,68643,71283,73923,76563,79203,81843,86595,86595,86595,86595,86595,86595,86595,86595,86595,86595,86595,86595,86595,86595,86595,86595,86595,86595,86595],"lma":[62306,64946,67587,70227,72867,75507,78147,80787,83427,86067,88707,91347,96100,96100,96100,96100,96100,96100,96100,96100,96100,96100,96100,96100,96100,96100,96100,96100,96100,96100,96100],"l6":[65474,68115,70755,73395,76035,78675,81315,83955,86595,89235,91875,95044,100852,100852,100852,100852,100852,100852,100852,100852,100852,100852,100852,100852,100852,100852,100852,100852,100852,100852,100852]},{"d":"Windsor","peer":false,"start":55361,"ma10":95236,"top":108067,"ytm":11,"lba":[55361,57348,59743,62137,63791,69457,69457,69457,69457,69457,69457,69457,69457,69457,69457,69457,69457,69457,69457,69457,69457,69457,69457,69457,69457,69457,69457,69457,69457,69457,69457],"lma":[58341,61008,63800,66721,69774,72971,76317,79816,83479,89814,95236,102149,102149,102149,102149,102149,102149,102149,102149,102149,102149,102149,102149,102149,102149,102149,102149,102149,102149,102149,102149],"l6":[61123,63982,66978,70116,73401,76844,80449,84225,88180,94945,100717,108067,108067,108067,108067,108067,108067,108067,108067,108067,108067,108067,108067,108067,108067,108067,108067,108067,108067,108067,108067]},{"d":"Windsor Locks","peer":false,"start":51056,"ma10":89379,"top":112079,"ytm":12,"lba":[51056,53413,55120,56663,58367,60022,61955,63809,67335,71071,74461,79509,84909,84909,84909,84909,84909,84909,84909,84909,84909,84909,84909,84909,84909,84909,84909,84909,84909,84909,84909],"lma":[56450,58709,60414,63885,66239,68713,70757,73443,77994,84468,89379,95183,101647,101647,101647,101647,101647,101647,101647,101647,101647,101647,101647,101647,101647,101647,101647,101647,101647,101647,101647],"l6":[61527,63998,66060,68275,71518,74946,78690,82869,87900,94218,97837,104953,112079,112079,112079,112079,112079,112079,112079,112079,112079,112079,112079,112079,112079,112079,112079,112079,112079,112079,112079]},{"d":"Wolcott","peer":false,"start":47651,"ma10":90798,"top":106635,"ytm":11,"lba":[47651,50506,53531,56738,60140,63744,67562,71612,75902,81260,87183,96731,96731,96731,96731,96731,96731,96731,96731,96731,96731,96731,96731,96731,96731,96731,96731,96731,96731,96731,96731],"lma":[50638,53549,56628,59883,63325,66965,70816,74886,79190,84678,90798,100689,100689,100689,100689,100689,100689,100689,100689,100689,100689,100689,100689,100689,100689,100689,100689,100689,100689,100689,100689],"l6":[54238,57284,60501,63898,67487,71278,75280,79508,83973,89733,96187,106635,106635,106635,106635,106635,106635,106635,106635,106635,106635,106635,106635,106635,106635,106635,106635,106635,106635,106635,106635]},{"d":"Woodbridge","peer":true,"start":57163,"ma10":95126,"top":108766,"ytm":11,"lba":[57163,59039,60988,63947,67558,70733,73617,75929,80548,84301,85599,91575,91575,91575,91575,91575,91575,91575,91575,91575,91575,91575,91575,91575,91575,91575,91575,91575,91575,91575,91575],"lma":[60339,63514,67413,71166,73617,76507,80548,85166,89787,94262,95126,102965,102965,102965,102965,102965,102965,102965,102965,102965,102965,102965,102965,102965,102965,102965,102965,102965,102965,102965,102965],"l6":[64958,67990,71887,75206,78383,82280,86321,90507,95126,100036,102243,108766,108766,108766,108766,108766,108766,108766,108766,108766,108766,108766,108766,108766,108766,108766,108766,108766,108766,108766,108766]},{"d":"Woodstock","peer":true,"start":48347,"ma10":93603,"top":98661,"ytm":10,"lba":[48347,50425,52594,54857,57222,59690,62273,64965,67785,70723,88536,88536,88536,88536,88536,88536,88536,88536,88536,88536,88536,88536,88536,88536,88536,88536,88536,88536,88536,88536,88536],"lma":[51773,53927,56171,58512,60956,63504,66162,68932,71827,74843,93603,93603,93603,93603,93603,93603,93603,93603,93603,93603,93603,93603,93603,93603,93603,93603,93603,93603,93603,93603,93603],"l6":[55902,58087,60358,62723,65181,67738,70400,73170,76051,79045,98661,98661,98661,98661,98661,98661,98661,98661,98661,98661,98661,98661,98661,98661,98661,98661,98661,98661,98661,98661,98661]}]
+  const NS = 'http://www.w3.org/2000/svg'
+  const NEVER = 99
+  const $ = (s) => document.querySelector(s)
+  const el = (tag, attrs = {}, parent) => {
+    const e = document.createElementNS(NS, tag)
+    Object.entries(attrs).forEach(([k, v]) => e.setAttribute(k, v))
+    parent && parent.appendChild(e)
+    return e
+  }
+  const text = (attrs, str, parent) => {
+    const t = el('text', attrs, parent)
+    t.textContent = str
+    return t
+  }
+  const fmt = (v) => '$' + Math.round(v).toLocaleString('en-US')
+  const fmtK = (v) => '$' + Math.round(v / 1000) + 'K'
+  const fmtM = (v) => '$' + (v / 1e6).toFixed(2) + 'M'
+  const sorted = (a) => [...a].sort((x, y) => x - y)
+  const median = (a) => {
+    const s = sorted(a), n = s.length
+    return n % 2 ? s[(n - 1) / 2] : (s[n / 2 - 1] + s[n / 2]) / 2
+  }
+  const quant = (a, q) => {
+    const s = sorted(a), p = (s.length - 1) * q, i = Math.floor(p)
+    return s[i] + (s[Math.min(i + 1, s.length - 1)] - s[i]) * (p - i)
+  }
+  const range = (n, from = 0) => Array.from({ length: n }, (_, i) => i + from)
+
+  const state = { group: 'peer', cmp: '', maAt: 5, sixAt: 12, sortK: 'career', sortHigh: true }
+  const groupData = () => state.group === 'peer' ? DATA.filter((d) => d.peer) : DATA
+  const AND = DATA.find((d) => d.d === 'Andover')
+
+  const tip = $('#tip')
+  const showTip = (ev, html) => {
+    tip.innerHTML = html
+    tip.style.display = 'block'
+    tip.style.left = Math.min(ev.clientX + 14, innerWidth - tip.offsetWidth - 8) + 'px'
+    tip.style.top = Math.min(ev.clientY + 14, innerHeight - tip.offsetHeight - 8) + 'px'
+  }
+  const hideTip = () => { tip.style.display = 'none' }
+  const hover = (node, html) => {
+    node.addEventListener('mousemove', (ev) => showTip(ev, html()))
+    node.addEventListener('mouseleave', hideTip)
+  }
+
+  const MEASURES = [
+    { k: 'start', label: 'Starting salary', sub: "bachelor's, first year", f: fmt, high: true },
+    { k: 'ma10', label: 'Ten years in', sub: "master's column", f: fmt, high: true },
+    { k: 'top', label: 'Top salary', sub: 'sixth-year column', f: fmt, high: true },
+    { k: 'ytm', label: 'Years to the top', sub: 'fewer is faster', f: (v) => v + ' yrs', high: false },
+    { k: 'career', label: '30-year earnings', sub: '', f: fmtM, high: true },
+  ]
+  const rankOf = (rows, d, m) => 1 + rows.filter((r) => m.high ? r[m.k] > d[m.k] : r[m.k] < d[m.k]).length
+  const tipFor = (d) => {
+    const rows = groupData()
+    return `<b>${d.d}</b>${d.peer ? ' <span class="m">· peer</span>' : ''}<br>` +
+      MEASURES.map((m) => `${m.label}: <b>${m.f(d[m.k])}</b> <span class="m">#${rankOf(rows, d, m)} of ${rows.length}</span>`).join('<br>')
+  }
+  const legend = (id, items) => {
+    $(id).innerHTML = items.map(([kind, color, label]) =>
+      `<span><i class="k-${kind}" style="background:${color}"></i>${label}</span>`).join('')
+  }
+  const extraLegend = () => [
+    ...(state.group === 'all' ? [['dot', 'var(--other)', 'Other district']] : []),
+    ...(state.cmp ? [['dot', 'var(--ink)', state.cmp]] : []),
+  ]
+  const groupWord = () => state.group === 'peer' ? 'Peer' : 'State'
+
+  // Beeswarm: each dot takes the smallest offset that clears the dots already
+  // placed. Discrete values (years) get a compact grid per value instead.
+  const swarm = (items, r, maxSpread, discrete) => {
+    const gap = 2 * r + 1.5
+    if (discrete) {
+      const bins = items.reduce((acc, it) => ({ ...acc, [it.x]: [...(acc[it.x] || []), it] }), {})
+      Object.values(bins).forEach((b) => {
+        const perCol = Math.max(1, Math.floor(2 * maxSpread / gap) + 1)
+        const cols = Math.ceil(b.length / perCol)
+        b.forEach((it, i) => {
+          const c = Math.floor(i / perCol), n = Math.min(perCol, b.length - c * perCol)
+          it.dx = (c - (cols - 1) / 2) * gap
+          it.dy = (i % perCol - (n - 1) / 2) * gap
+        })
+      })
+      return items
+    }
+    const placed = []
+    ;[...items].sort((a, b) => a.x - b.x).forEach((it) => {
+      const clear = (dy) => !placed.some((p) => (p.x - it.x) ** 2 + (p.dy - dy) ** 2 < gap * gap)
+      const tries = range(400).map((k) => (k % 2 ? 1 : -1) * Math.ceil(k / 2) * (gap / 2))
+      const found = tries.find((dy) => Math.abs(dy) > maxSpread || clear(dy))
+      it.dx = 0
+      it.dy = Math.abs(found) > maxSpread ? Math.sign(found) * maxSpread : found
+      placed.push(it)
+    })
+    return items
+  }
+
+  // ---- career path -------------------------------------------------------
+  const applyPath = () => {
+    DATA.forEach((d) => {
+      d.curve = d.lba.map((_, y) => y < state.maAt ? d.lba[y] : y < state.sixAt ? d.lma[y] : d.l6[y])
+      d.career = d.curve.slice(0, 30).reduce((a, b) => a + b, 0)
+    })
+    MEASURES.find((m) => m.k === 'career').sub = state.sixAt >= NEVER
+      ? `BA, MA at yr ${state.maAt}` : `BA, MA yr ${state.maAt}, 6th yr ${state.sixAt}`
+    const path = `bachelor's at start, master's at year ${state.maAt}` +
+      (state.sixAt >= NEVER ? ', no sixth-year' : `, sixth-year at year ${state.sixAt}`)
+    $('#curve-note').textContent = `Salary by years in the district: ${path}. Today's schedule, one step a ` +
+      'year. The shaded band is the middle half of the comparison group.'
+  }
+  const fillYears = () => {
+    $('#maAt').innerHTML = range(16).map((y) =>
+      `<option value="${y}"${y === state.maAt ? ' selected' : ''}>${y}</option>`).join('')
+    $('#sixAt').innerHTML = range(31 - state.maAt, state.maAt).map((y) =>
+      `<option value="${y}"${y === state.sixAt ? ' selected' : ''}>${y}</option>`).join('') +
+      `<option value="${NEVER}"${state.sixAt >= NEVER ? ' selected' : ''}>never</option>`
+  }
+
+  // ---- 1. career curve ---------------------------------------------------
+  const drawCurve = () => {
+    const svg = $('#curve')
+    svg.innerHTML = ''
+    const W = 940, H = 400, L = 64, R = 150, T = 12, B = 36, rows = groupData(), ys = range(31)
+    const ymin = Math.floor(Math.min(...rows.map((r) => r.curve[0]), AND.curve[0]) / 10000) * 10000
+    const ymax = Math.ceil(Math.max(...rows.flatMap((r) => r.curve), ...AND.curve) / 10000) * 10000
+    const x = (v) => L + v / 30 * (W - L - R)
+    const y = (v) => T + (1 - (v - ymin) / (ymax - ymin)) * (H - T - B)
+    range((ymax - ymin) / 10000 + 1).map((i) => ymin + i * 10000).forEach((v) => {
+      el('line', { x1: L, x2: W - R, y1: y(v), y2: y(v), class: 'gridl' }, svg)
+      text({ x: L - 8, y: y(v) + 4, 'text-anchor': 'end', class: 'tick' }, fmtK(v), svg)
+    })
+    ;[0, 5, 10, 15, 20, 25, 30].forEach((v) =>
+      text({ x: x(v), y: H - B + 20, 'text-anchor': 'middle', class: 'tick' }, v === 0 ? 'Year 0' : String(v), svg))
+    el('line', { x1: L, x2: W - R, y1: H - B, y2: H - B, class: 'axisl' }, svg)
+    const at = (i) => rows.map((r) => r.curve[i])
+    const q1 = ys.map((i) => quant(at(i), .25)), q3 = ys.map((i) => quant(at(i), .75)), med = ys.map((i) => median(at(i)))
+    el('path', { d: 'M' + ys.map((i) => `${x(i)},${y(q3[i])}`).join('L') + 'L' +
+      [...ys].reverse().map((i) => `${x(i)},${y(q1[i])}`).join('L') + 'Z', fill: 'var(--band)' }, svg)
+    const line = (vals, color, w = 2) => el('path', { d: 'M' + vals.map((v, i) => `${x(i)},${y(v)}`).join('L'),
+      fill: 'none', stroke: color, 'stroke-width': w, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }, svg)
+    const medColor = state.group === 'peer' ? 'var(--peer)' : 'var(--state)'
+    const C = DATA.find((d) => d.d === state.cmp)
+    line(med, medColor)
+    C && line(C.curve, 'var(--muted)')
+    line(AND.curve, 'var(--andover)', 2.5)
+    const ends = [[AND.curve[30], 'Andover'], [med[30], groupWord() + ' median'], ...(C ? [[C.curve[30], C.d]] : [])]
+      .sort((a, b) => b[0] - a[0])
+    ends.reduce((lastY, [v, name]) => {
+      const ly = Math.max(y(v), lastY + 30)
+      Math.abs(ly - y(v)) > 2 && el('line', { x1: x(30) + 4, x2: x(30) + 12, y1: y(v), y2: ly - 4, stroke: 'var(--axis)' }, svg)
+      text({ x: x(30) + 14, y: ly - 2, class: 'lbl' }, name, svg)
+      text({ x: x(30) + 14, y: ly + 13, class: 'lbl2' }, fmt(v), svg)
+      return ly
+    }, -99)
+    const ti = AND.ytm
+    el('circle', { cx: x(ti), cy: y(AND.lma[ti]), r: 5, fill: 'var(--andover)', stroke: 'var(--surface)', 'stroke-width': 2 }, svg)
+    text({ x: x(ti), y: y(AND.lma[ti]) - 12, 'text-anchor': 'middle', class: 'lbl2' }, `Top step at year ${ti}`, svg)
+    legend('#curve-legend', [['line', 'var(--andover)', 'Andover'], ['line', medColor, groupWord() + ' median'],
+      ['band', '', 'Middle half of ' + (state.group === 'peer' ? 'peers' : 'districts')],
+      ...(C ? [['line', 'var(--muted)', C.d]] : [])])
+    const cross = el('line', { y1: T, y2: H - B, stroke: 'var(--axis)', visibility: 'hidden' }, svg)
+    const hit = el('rect', { x: L, y: T, width: W - L - R, height: H - T - B, fill: 'transparent' }, svg)
+    hit.addEventListener('mousemove', (ev) => {
+      const pt = svg.createSVGPoint()
+      pt.x = ev.clientX
+      pt.y = ev.clientY
+      const p = pt.matrixTransform(svg.getScreenCTM().inverse())
+      const i = Math.max(0, Math.min(30, Math.round((p.x - L) / (W - L - R) * 30)))
+      cross.setAttribute('x1', x(i))
+      cross.setAttribute('x2', x(i))
+      cross.setAttribute('visibility', 'visible')
+      showTip(ev, `<b>Year ${i}</b><br>Andover: <b>${fmt(AND.curve[i])}</b><br>${groupWord()} median: <b>${fmt(med[i])}</b>` +
+        (C ? `<br>${C.d}: <b>${fmt(C.curve[i])}</b>` : '') +
+        `<br><span class="m">Middle half: ${fmt(q1[i])} to ${fmt(q3[i])}</span>`)
+    })
+    hit.addEventListener('mouseleave', () => {
+      cross.setAttribute('visibility', 'hidden')
+      hideTip()
+    })
+  }
+
+  // ---- 2. strip plots ----------------------------------------------------
+  const drawStrips = () => {
+    const svg = $('#strips')
+    svg.innerHTML = ''
+    const W = 940, L = 190, R = 30, rowH = 94, rows = groupData()
+    MEASURES.forEach((m, mi) => {
+      const cy = mi * rowH + 48, vals = rows.map((d) => d[m.k])
+      const pad = (Math.max(...vals) - Math.min(...vals)) * .04
+      const lo = Math.min(...vals) - pad, hi = Math.max(...vals) + pad
+      const x = (v) => L + (v - lo) / (hi - lo) * (W - L - R)
+      text({ x: 0, y: cy - 4, class: 'rowlbl' }, m.label, svg)
+      text({ x: 0, y: cy + 13, class: 'lbl2' }, m.sub, svg)
+      el('line', { x1: L, x2: W - R, y1: cy + 22, y2: cy + 22, class: 'axisl' }, svg)
+      const med = median(vals)
+      el('line', { x1: x(med), x2: x(med), y1: cy - 24, y2: cy + 22, stroke: 'var(--muted)', 'stroke-width': 1 }, svg)
+      text({ x: x(med), y: cy + 38, 'text-anchor': 'middle', class: 'tick' }, 'median ' + m.f(med), svg)
+      const r = state.group === 'peer' ? 4 : 3
+      const shown = rows.filter((d) => d.d !== 'Andover')
+      swarm(shown.map((d) => ({ d, x: x(d[m.k]) })), r, 26, m.k === 'ytm').forEach(({ d, x: px, dx, dy }) => {
+        const isC = d.d === state.cmp
+        const c = el('circle', { cx: px + dx, cy: cy + dy, r: isC ? r + 2 : r,
+          fill: isC ? 'var(--ink)' : d.peer ? 'var(--peer)' : 'var(--other)',
+          stroke: 'var(--surface)', 'stroke-width': isC ? 2 : 1 }, svg)
+        hover(c, () => tipFor(d))
+      })
+      const a = el('circle', { cx: x(AND[m.k]), cy, r: 7, fill: 'var(--andover)', stroke: 'var(--surface)', 'stroke-width': 2 }, svg)
+      hover(a, () => tipFor(AND))
+      text({ x: x(AND[m.k]), y: cy - 28, 'text-anchor': 'middle', class: 'lbl' },
+        `Andover ${m.f(AND[m.k])} · #${rankOf(rows, AND, m)} of ${rows.length}`, svg)
+    })
+    legend('#strip-legend', [['dot', 'var(--andover)', 'Andover'], ['dot', 'var(--peer)', 'Elementary-only peer'], ...extraLegend()])
+  }
+
+  // ---- 3. scatter --------------------------------------------------------
+  const drawScatter = () => {
+    const svg = $('#scatter')
+    svg.innerHTML = ''
+    const W = 940, H = 440, L = 64, R = 30, T = 16, B = 40, rows = groupData()
+    const xs = rows.map((d) => d.ytm), tops = rows.map((d) => d.top)
+    const x0 = Math.min(...xs) - .5, x1 = Math.max(...xs) + .5
+    const y0 = Math.floor(Math.min(...tops) / 10000) * 10000, y1 = Math.ceil(Math.max(...tops) / 10000) * 10000
+    const x = (v) => L + (v - x0) / (x1 - x0) * (W - L - R)
+    const y = (v) => T + (1 - (v - y0) / (y1 - y0)) * (H - T - B)
+    range((y1 - y0) / 10000 + 1).map((i) => y0 + i * 10000).forEach((v) => {
+      el('line', { x1: L, x2: W - R, y1: y(v), y2: y(v), class: 'gridl' }, svg)
+      text({ x: L - 8, y: y(v) + 4, 'text-anchor': 'end', class: 'tick' }, fmtK(v), svg)
+    })
+    range(Math.floor(x1) - Math.ceil(x0) + 1, Math.ceil(x0)).forEach((v) =>
+      text({ x: x(v), y: H - B + 18, 'text-anchor': 'middle', class: 'tick' }, String(v), svg))
+    text({ x: (L + W - R) / 2, y: H - 4, 'text-anchor': 'middle', class: 'lbl2' }, 'Years to reach the top step', svg)
+    el('line', { x1: L, x2: W - R, y1: H - B, y2: H - B, class: 'axisl' }, svg)
+    const mx = median(xs), my = median(tops)
+    el('line', { x1: x(mx), x2: x(mx), y1: T, y2: H - B, stroke: 'var(--axis)', 'stroke-width': 1 }, svg)
+    el('line', { x1: L, x2: W - R, y1: y(my), y2: y(my), stroke: 'var(--axis)', 'stroke-width': 1 }, svg)
+    text({ x: W - R - 4, y: y(my) - 6, 'text-anchor': 'end', class: 'tick' }, 'median top ' + fmt(my), svg)
+    text({ x: x(mx) + 6, y: T + 12, class: 'tick' }, `median ${mx} yrs`, svg)
+    text({ x: L + 8, y: T + 12, class: 'lbl2' }, 'Fast, high ceiling', svg)
+    text({ x: L + 8, y: H - B - 8, class: 'lbl2' }, 'Fast, low ceiling', svg)
+    const items = rows.filter((d) => d.d !== 'Andover').map((d) => ({ d, x: y(d.top) }))
+    const byCol = items.reduce((acc, it) => ({ ...acc, [it.d.ytm]: [...(acc[it.d.ytm] || []), it] }), {})
+    Object.values(byCol).forEach((col) => swarm(col, 4.5, 30, false))
+    items.forEach(({ d, dy }) => {
+      const isC = d.d === state.cmp, cx = x(d.ytm) + dy, cy = y(d.top)
+      const c = el('circle', { cx, cy, r: isC ? 6 : 4.5, fill: isC ? 'var(--ink)' : d.peer ? 'var(--peer)' : 'var(--other)',
+        stroke: 'var(--surface)', 'stroke-width': 2 }, svg)
+      hover(c, () => tipFor(d))
+      isC && text({ x: cx - 10, y: cy + 4, 'text-anchor': 'end', class: 'lbl' }, d.d, svg)
+    })
+    const a = el('circle', { cx: x(AND.ytm), cy: y(AND.top), r: 7, fill: 'var(--andover)', stroke: 'var(--surface)', 'stroke-width': 2 }, svg)
+    hover(a, () => tipFor(AND))
+    text({ x: x(AND.ytm) + 12, y: y(AND.top) + 4, class: 'lbl' }, 'Andover', svg)
+    legend('#scatter-legend', [['dot', 'var(--andover)', 'Andover'], ['dot', 'var(--peer)', 'Elementary-only peer'], ...extraLegend()])
+  }
+
+  // ---- table -------------------------------------------------------------
+  const drawTable = () => {
+    const rows = groupData()
+    const m = MEASURES.find((mm) => mm.k === state.sortK)
+    const order = [...rows].sort((a, b) => state.sortK === 'd' ? a.d.localeCompare(b.d)
+      : m.high === state.sortHigh ? b[state.sortK] - a[state.sortK] : a[state.sortK] - b[state.sortK])
+    $('#tbl').innerHTML = '<thead><tr><th data-k="d">District</th>' +
+      MEASURES.map((mm) => `<th data-k="${mm.k}">${mm.label}</th><th>Rank</th>`).join('') + '</tr></thead><tbody>' +
+      order.map((d) => `<tr class="${d.d === 'Andover' ? 'andover' : ''}"><td>${d.d}${d.peer && state.group === 'all' ? ' ·' : ''}</td>` +
+        MEASURES.map((mm) => `<td>${mm.f(d[mm.k])}</td><td>${rankOf(rows, d, mm)}</td>`).join('') + '</tr>').join('') + '</tbody>'
+    ;[...document.querySelectorAll('#tbl th[data-k]')].forEach((th) => {
+      th.onclick = () => {
+        state.sortHigh = state.sortK === th.dataset.k ? !state.sortHigh : true
+        state.sortK = th.dataset.k
+        drawTable()
+      }
+    })
+  }
+
+  const drawAll = () => {
+    applyPath()
+    $('#nsub').textContent = state.group === 'peer'
+      ? `Comparing with the ${groupData().length} elementary-only peers that have a 2026-27 schedule.`
+      : `Comparing with all ${DATA.length} districts that have a 2026-27 schedule.`
+    drawCurve()
+    drawStrips()
+    drawScatter()
+    drawTable()
+  }
+
+  const setGroup = (g) => {
+    state.group = g
+    $('#g-peer').setAttribute('aria-pressed', String(g === 'peer'))
+    $('#g-all').setAttribute('aria-pressed', String(g === 'all'))
+    drawAll()
+  }
+  $('#cmp').innerHTML = '<option value="">(none)</option>' +
+    DATA.filter((d) => d.d !== 'Andover').map((d) => `<option>${d.d}</option>`).join('')
+  $('#cmp').onchange = (e) => { state.cmp = e.target.value; drawAll() }
+  $('#g-peer').onclick = () => setGroup('peer')
+  $('#g-all').onclick = () => setGroup('all')
+  $('#maAt').onchange = (e) => {
+    state.maAt = +e.target.value
+    state.sixAt = Math.max(state.sixAt, state.maAt)
+    fillYears()
+    drawAll()
+  }
+  $('#sixAt').onchange = (e) => { state.sixAt = +e.target.value; drawAll() }
+  $('#resetPath').onclick = () => {
+    state.maAt = 5
+    state.sixAt = 12
+    fillYears()
+    drawAll()
+  }
+  fillYears()
+  drawAll()
+})()
+</script>
+</div>
+<p class="page-note">Compiled December 14, 2026 · Data from the 2026–27 salary schedules in the teachers' collective bargaining agreements of 148 Connecticut school districts, collected from public district and town websites.</p>
+<footer class="site-footer">
+<div class="site-footer-inner"><strong>Personal work of Scott Sauyet</strong> <a href="mailto:scott@sauyet.com">scott@sauyet.com</a> · Independent civic reference, not official communication of the Town of Andover, Region 8 (RHAM), or any party or town committee, and not legal advice · Corrections welcome</div>
+</footer>
+</body>
+</html>

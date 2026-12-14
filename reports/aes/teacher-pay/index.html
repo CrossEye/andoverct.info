@@ -1,0 +1,1444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<title>Teacher Pay in Context — Town of Andover, CT</title>
+<style>/* Default civic-report theme.
+ *
+ * A theme is just this set of CSS custom properties. To experiment, copy this
+ * file to _build/themes/<name>.css, change what you like, and point at it from
+ * _build/report.config.json ({"theme":"<name>"}) for all reports, or from a
+ * single report's front matter (theme: <name>). A non-default theme is layered
+ * ON TOP of this one, so it only needs to list the variables it changes.
+ *
+ * Scope: colors, fonts, and small size/width/gap tweaks — not layout changes.
+ */
+:root {
+  /* ---- Palette ---- */
+  --bg:             #fafaf7;   /* page background */
+  --bg-page:        #ffffff;   /* the white content card */
+  --bg-soft:        #f5f3ed;   /* callouts, table headers, inline code */
+  --ink:            #1a1a1a;   /* body text, main headings */
+  --ink-soft:       #333333;   /* blockquote / methodology text */
+  --ink-mute:       #5a5a5a;   /* subtitle, card descriptions */
+  --ink-faint:      #888888;   /* attribution, footer, captions */
+  --rule:           #e0ddd5;   /* hairline borders */
+  --accent:         #b8a878;   /* gold accent rules */
+  --accent-2:       #2c3e50;   /* slate: h3, table-header & code text */
+  --banner-bg:      #2c3e50;   /* top banner background */
+  --banner-ink:     #ecf0f1;   /* top banner text */
+  --crumb-link:       #b9c4cf; /* breadcrumb links in the banner */
+  --crumb-link-hover: #ffffff;
+  --crumb-current:    #ffffff; /* deepest crumb (current page), not a link */
+  --link:           #1a5490;
+  --link-hover:     #0d3a6b;
+  --link-underline: #c5d3e2;
+  --anchor:         #b8b3a4;   /* the ¶ header anchor */
+  --anchor-hover:   #6c7480;
+  --confirm:        #5a8a5a;   /* green ✓ confirmation mark */
+  --confirm-strong: #2e7d32;
+
+  /* ---- Opinion pages (front-matter `kind: opinion`) ----
+     Paper tokens that _build/opinion.css swaps in for the ordinary --bg family.
+     The default theme passes its own paper through unchanged; a skin that wants
+     its op-ed page on different stock (bluegold: cream) overrides these. */
+  --opinion-bg:       var(--bg);
+  --opinion-bg-page:  var(--bg-page);
+  --opinion-bg-soft:  var(--bg-soft);
+  --opinion-rule:     var(--rule);
+
+  /* ---- Fonts ---- */
+  --font-serif: Georgia, "Times New Roman", serif;
+  --font-sans:  -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  --font-mono:  "SF Mono", Monaco, Menlo, Consolas, monospace;
+
+  /* ---- Sizes (small tweaks only; no layout restructuring) ---- */
+  --base-size:  11pt;    /* body text */
+  --measure:    780px;   /* content column width */
+  --gutter:     30px;    /* horizontal padding / banner & footer gaps */
+  --title-size: 28pt;
+  --h2-size:    18pt;
+  --h3-size:    13pt;
+}
+
+/* bluegold — mirrors the light-mode look of the 55th campaign site
+ * (C:\Users\scott\Dev\Andover\55th, e.g. localhost:8080/reports): cool
+ * blue-gray paper, a dark navy banner with a gold underline, navy serif
+ * headings over a sans body, gold accent rules, and blue links.
+ *
+ * Note the deliberate font swap: base.css uses --font-serif for body text and
+ * --font-sans for headings/labels, so to match the campaign look (sans body,
+ * serif display) we put the SANS stack in --font-serif and the SERIF stack in
+ * --font-sans.
+ *
+ * Layered on default.css. Uses --banner-border (in base.css) for the gold rule
+ * under the banner. */
+:root {
+  /* Palette */
+  --bg:             #f4f6f9;
+  --bg-page:        #ffffff;
+  --bg-soft:        #eef4fb;   /* blue-050 tint for callouts / table headers */
+  --rule:           #e3e8ef;   /* hairlines */
+  --ink:            #19222e;
+  --ink-soft:       #2b3744;
+  --ink-mute:       #5b6775;
+  --ink-faint:      #8a94a1;
+  --accent:         #e8a800;   /* signature gold rules */
+  --accent-2:       #0f2a4a;   /* blue-900: headings, table-header & code text */
+  --banner-bg:      linear-gradient(180deg, #0f2a4a, #143862);
+  --banner-border:  3px solid #e8a800;
+  --banner-ink:     #dde8f5;   /* blue-100 */
+  --crumb-link:       #e8a800; /* gold breadcrumb links */
+  --crumb-link-hover: #ffffff; /* hover to white + underline */
+  --crumb-current:    #ffffff; /* current page, not a link */
+  --link:           #245c95;   /* blue-600 */
+  --link-hover:     #1c4e80;   /* blue-700 */
+  --link-underline: #cfe0f2;
+  --confirm:        #2f8f5b;
+  --confirm-strong: #1f7d49;
+
+  /* Opinion pages: warm cream stock under the same navy-and-gold banner, so an
+     op-ed reads as this site's editorial page rather than another report. */
+  --opinion-bg:       #f6f2ea;
+  --opinion-bg-page:  #fffdf8;
+  --opinion-bg-soft:  #f3ecdf;
+  --opinion-rule:     #e6dfd2;
+
+  /* Type: sans body + serif display headings (see note above) */
+  --font-serif: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-sans:  Georgia, "Times New Roman", serif;
+
+  --measure: 860px;
+}
+
+/* Structural base styles for civic reports — theme-independent.
+ * Colors, fonts, and sizes come from the active theme (CSS custom properties
+ * in _build/themes/<name>.css), which is loaded BEFORE this file. */
+
+/* ---- Reset & base ---- */
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+    font-family: var(--font-serif);
+    font-size: var(--base-size);
+    line-height: 1.55;
+    color: var(--ink);
+    background: var(--bg);
+    margin: 0;
+    padding: 0;
+}
+
+/* ---- Layout ---- */
+.page-banner {
+    background: var(--banner-bg);
+    color: var(--banner-ink);
+    border-bottom: var(--banner-border, none);
+    padding: 14px 0;
+    font-family: var(--font-sans);
+    font-size: 9.5pt;
+    letter-spacing: 0.04em;
+}
+.page-banner-inner {
+    max-width: var(--measure);
+    margin: 0 auto;
+    padding: 0 var(--gutter);
+}
+.page-banner a { color: inherit; text-decoration: none; }
+.page-banner a:hover { text-decoration: underline; }
+
+/* ---- Breadcrumb (in the banner) ---- */
+.page-banner .crumbs a {
+    color: var(--crumb-link, var(--banner-ink));
+    border-bottom: none;
+}
+.page-banner .crumbs a:hover {
+    color: var(--crumb-link-hover, #fff);
+    text-decoration: underline;
+}
+.page-banner .crumbs .sep {
+    color: var(--banner-ink);
+    opacity: 0.5;
+    margin: 0 0.45em;
+}
+.page-banner .crumbs .current {
+    color: var(--crumb-current, #fff);
+}
+
+.container {
+    max-width: var(--measure);
+    margin: 0 auto;
+    padding: 40px var(--gutter) 60px;
+    background: var(--bg-page);
+    box-shadow: 0 0 0 1px rgba(0,0,0,0.04);
+}
+
+/* ---- Images / figures ---- */
+/* Scale charts and figures to the column (and the printed page box) rather
+   than overflowing at their intrinsic pixel/point size. */
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 1.5em auto;
+}
+
+/* ---- Lightbox (screen only; overlay is built at runtime by the viewer
+   script, so it never appears in the PDF). Click a chart to enlarge it. ---- */
+.container img { cursor: zoom-in; }
+.lightbox-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4vmin;
+    background: rgba(0, 0, 0, 0.85);
+    cursor: zoom-out;
+    opacity: 0;
+    transition: opacity 0.18s ease;
+}
+.lightbox-overlay.open { opacity: 1; }
+.lightbox-overlay img {
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    margin: 0;
+    cursor: zoom-out;
+    box-shadow: 0 4px 40px rgba(0, 0, 0, 0.5);
+    background: #fff;
+}
+
+/* ---- Title block ---- */
+.report-title {
+    font-family: var(--font-sans);
+    font-size: var(--title-size);
+    font-weight: 700;
+    line-height: 1.15;
+    margin: 0 0 8px 0;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+}
+.report-subtitle {
+    font-family: var(--font-sans);
+    font-size: 13pt;
+    color: var(--ink-mute);
+    margin: 0 0 8px 0;
+    font-weight: 400;
+}
+.report-attribution {
+    font-family: var(--font-sans);
+    font-size: 9.5pt;
+    color: var(--ink-faint);
+    margin: 0 0 24px 0;
+    font-weight: 400;
+    letter-spacing: 0.01em;
+}
+.report-attribution a {
+    color: var(--ink-faint);
+    border-bottom: 1px solid var(--rule);
+}
+.report-attribution a:hover {
+    color: var(--link);
+    border-bottom-color: var(--link);
+}
+.report-header-rule {
+    border: 0;
+    border-top: 2px solid var(--ink);
+    margin: 0 0 24px 0;
+}
+.methodology-header {
+    font-style: italic;
+    font-size: 10.5pt;
+    color: var(--ink-soft);
+    background: var(--bg-soft);
+    border-left: 3px solid var(--accent);
+    padding: 16px 20px;
+    margin: 0 0 36px 0;
+    line-height: 1.55;
+}
+
+/* ---- Section labels (small uppercase tags above h2) ---- */
+.section-label {
+    font-family: var(--font-sans);
+    font-size: 8.5pt;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--ink-faint);
+    margin: 36px 0 4px 0;
+    padding-top: 16px;
+    border-top: 1px solid var(--rule);
+    page-break-after: avoid;
+    break-after: avoid;
+}
+
+/* ---- Headings ---- */
+h2 {
+    font-family: var(--font-sans);
+    font-size: var(--h2-size);
+    font-weight: 700;
+    margin: 0 0 18px 0;
+    color: var(--ink);
+    line-height: 1.25;
+    page-break-after: avoid;
+    break-after: avoid;
+    position: relative;
+    scroll-margin-top: 16px;
+}
+h3 {
+    font-family: var(--font-sans);
+    font-size: var(--h3-size);
+    font-weight: 600;
+    margin: 28px 0 10px 0;
+    color: var(--accent-2);
+    line-height: 1.3;
+    page-break-after: avoid;
+    break-after: avoid;
+    position: relative;
+    scroll-margin-top: 16px;
+}
+
+/* ---- Header anchor links (HTML only; hidden in print) ---- */
+.header-anchor {
+    display: inline-block;
+    margin-left: 0.4em;
+    padding: 0 0.2em;
+    color: var(--anchor);
+    text-decoration: none;
+    opacity: 0;
+    transition: opacity 0.15s ease, color 0.15s ease;
+    font-weight: 400;
+    font-size: 0.85em;
+    vertical-align: baseline;
+    cursor: pointer;
+    user-select: none;
+}
+h2:hover .header-anchor,
+h3:hover .header-anchor,
+.header-anchor:focus {
+    opacity: 1;
+}
+.header-anchor:hover {
+    color: var(--anchor-hover);
+}
+.header-anchor.copied {
+    color: var(--confirm-strong);
+    opacity: 1;
+}
+.header-anchor.copied::after {
+    content: " copied";
+    font-size: 0.85em;
+    font-style: italic;
+    color: var(--confirm-strong);
+}
+@media print {
+    .header-anchor {
+        display: none;
+    }
+}
+
+/* ---- Body text ---- */
+p {
+    margin: 0 0 14px 0;
+    orphans: 3;
+    widows: 3;
+}
+p.intro-table {
+    page-break-after: avoid;
+    break-after: avoid;
+}
+strong { font-weight: 700; color: var(--ink); }
+em { font-style: italic; }
+
+/* ---- Links ---- */
+a {
+    color: var(--link);
+    text-decoration: none;
+    border-bottom: 1px solid var(--link-underline);
+    overflow-wrap: break-word;
+}
+a:hover {
+    color: var(--link-hover);
+    border-bottom-color: var(--link-hover);
+}
+
+/* ---- Lists ---- */
+ul, ol {
+    margin: 0 0 14px 0;
+    padding-left: 24px;
+}
+li {
+    margin: 0 0 6px 0;
+    line-height: 1.55;
+}
+
+/* ---- Tables ---- */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0 22px 0;
+    font-size: 10pt;
+    page-break-inside: avoid;
+    break-inside: avoid;
+    page-break-before: avoid;
+    break-before: avoid;
+}
+th, td {
+    padding: 8px 10px;
+    text-align: left;
+    border-bottom: 1px solid var(--rule);
+    vertical-align: top;
+}
+th {
+    background: var(--bg-soft);
+    font-family: var(--font-sans);
+    font-weight: 600;
+    font-size: 9.5pt;
+    color: var(--accent-2);
+    border-bottom: 2px solid var(--accent);
+}
+tbody tr:hover { background: var(--bg); }
+
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+tbody tr:last-child td {
+    border-bottom: 2px solid var(--accent);
+}
+
+/* ---- Blockquotes (source notes, verbatim quotes) ---- */
+blockquote {
+    margin: 14px 0 18px 0;
+    padding: 14px 20px;
+    background: var(--bg-soft);
+    border-left: 3px solid var(--accent);
+    font-size: 10.5pt;
+    color: var(--ink-soft);
+    page-break-inside: avoid;
+    break-inside: avoid;
+}
+blockquote p { margin: 0 0 8px 0; }
+blockquote p:last-child { margin-bottom: 0; }
+blockquote ol, blockquote ul {
+    margin: 8px 0;
+}
+
+/* ---- Stat panels (<div class="data-section" markdown="1">; see statPanels
+   in report.mjs). Navy rule rather than the blockquote's gold, so a panel of
+   headline figures never reads as a quotation. ---- */
+.data-section {
+    margin: 16px 0 22px 0;
+    padding: 16px 22px;
+    background: var(--bg-soft);
+    border-left: 3px solid var(--accent-2);
+    page-break-inside: avoid;
+    break-inside: avoid;
+}
+.data-section .stat {
+    margin: 6px 0 4px 0;
+    line-height: 1.35;
+}
+.data-section .stat-figure {
+    font-family: var(--font-sans);
+    font-size: 1.6em;
+    font-weight: 700;
+    color: var(--accent-2);
+    font-variant-numeric: tabular-nums;
+    margin-right: 0.35em;
+}
+.data-section .stat-label {
+    color: var(--ink-soft);
+}
+.data-section > p:not(.stat) {
+    margin: 10px 0 0 0;
+}
+.data-section > :first-child { margin-top: 0; }
+.data-section > :last-child { margin-bottom: 0; }
+
+/* ---- HR ---- */
+hr {
+    border: 0;
+    border-top: 1px solid var(--rule);
+    margin: 32px 0;
+}
+
+/* ---- Inline code ---- */
+code {
+    font-family: var(--font-mono);
+    font-size: 9.5pt;
+    background: var(--bg-soft);
+    padding: 2px 5px;
+    border-radius: 3px;
+    color: var(--accent-2);
+    overflow-wrap: break-word;
+}
+
+/* ---- Other Formats footer ---- */
+.formats-section {
+    margin-top: 40px;
+    padding-top: 24px;
+    border-top: 2px solid var(--ink);
+}
+.format-cards {
+    display: grid;
+    gap: 12px;
+    margin: 18px 0;
+    page-break-inside: avoid;
+    break-inside: avoid;
+}
+.format-cards.cols-3 { grid-template-columns: repeat(3, 1fr); }
+.format-cards.cols-4 { grid-template-columns: repeat(4, 1fr); }
+@media screen and (max-width: 700px) {
+    .format-cards.cols-3,
+    .format-cards.cols-4 { grid-template-columns: repeat(2, 1fr); }
+}
+.format-card {
+    border: 1px solid var(--rule);
+    background: var(--bg);
+    padding: 14px;
+    text-align: left;
+    border-radius: 4px;
+    page-break-inside: avoid;
+}
+.format-card-icon { font-size: 18pt; margin-bottom: 4px; }
+.format-card-title {
+    font-family: var(--font-sans);
+    font-weight: 700;
+    font-size: 10.5pt;
+    margin-bottom: 4px;
+}
+.format-card-desc { font-size: 9pt; color: var(--ink-mute); line-height: 1.4; }
+.format-card a { display: block; }
+
+/* ---- Footer ----
+   Two parts: .footer-id is the site-wide identity/disclaimer line, identical
+   on every page; .footer-note is the optional per-page line (sources, method,
+   "not a lawyer"). See siteFooterHtml() in _build/links.mjs. */
+/* @footer-css:start — generated from _build/footer.css; do not edit here, run: npm run sync:footer-css */
+.page-note {
+  /* Declared here, not inherited: this block is dropped into arbitrary
+     stylesheets and not all of them carry a global border-box reset (404.html
+     does not), and without it the 512px cap applies to the content box and the
+     wrap widens by the padding. */
+  box-sizing: border-box;
+  /* max-width + horizontal padding are px (not rem/ch) so a page's root
+     font-size can't rescale the wrap — the line breaks are identical everywhere. */
+  max-width: 512px;
+  margin: 3rem auto 2.5rem;
+  padding: 1.75rem 20px 0;
+  border-top: 1px solid var(--rule, rgba(0, 0, 0, 0.14));
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 13px;
+  line-height: 1.55;
+  font-style: italic;
+  text-align: center;
+  color: var(--ink-mute, var(--ink-faint, var(--faint, #6b7280)));
+}
+/* a[href] rather than a bare `a`: see the note on the bar's link rule below. */
+.page-note a[href] { color: inherit; }
+
+.site-footer {
+  background: var(--banner-bg, linear-gradient(180deg, #0f2a4a, #143862));
+  border-top: var(--banner-border, 3px solid #e8a800);
+  color: var(--banner-ink, #dde8f5);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 13px;
+  line-height: 1.55;
+}
+.site-footer-inner {
+  /* Declared here, not inherited: this block is dropped into arbitrary
+     stylesheets and not all of them carry a global border-box reset (404.html
+     does not), and without it the 512px cap applies to the content box and the
+     wrap widens by the padding. */
+  box-sizing: border-box;
+  max-width: 512px;
+  margin: 0 auto;
+  /* Horizontal padding is a LITERAL, like the wrap width above: with
+     box-sizing:border-box the text column is 512px minus this padding, so a
+     per-surface var here (--gutter is 30px on reports, 24px via style.css,
+     20px elsewhere) silently re-wraps the footer differently on every
+     surface. That is the drift this whole file exists to prevent. */
+  padding: 1.15rem 20px;
+  text-align: center;
+}
+.site-footer strong { color: var(--crumb-current, #ffffff); font-weight: 600; }
+/* Two classes deep on purpose. A host stylesheet's own link rule reaches (0,1,2)
+   easily -- style.css carries `body.bluegold a`, which the video transcript
+   pages opt into -- and that outranks a flat `.site-footer a` (0,1,1) whatever
+   the source order, repainting the footer's email link in the page's link
+   colour instead of the banner gold. Routing through the inner wrapper puts
+   these at (0,2,1), above any `body.<class> a`. */
+.site-footer .site-footer-inner a {
+  color: var(--crumb-link, #e8a800);
+  border-bottom: 1px solid transparent;
+  text-decoration: none;
+}
+.site-footer .site-footer-inner a:hover {
+  color: var(--crumb-link-hover, #ffffff);
+  border-bottom-color: currentColor;
+}
+
+/* Sticking: body becomes a column flex container and the bar takes
+   margin-top:auto, which absorbs only space that is genuinely free. So the bar
+   sits at the viewport bottom on a page shorter than the viewport, and simply
+   follows the content on a longer one — it never reserves scrolling space.
+   Screen only; print keeps plain block flow. */
+@media screen {
+  body {
+    min-height: 100vh;
+    min-height: 100svh;   /* excludes mobile browser chrome where supported */
+    display: flex;
+    flex-direction: column;
+  }
+  .site-footer { margin-top: auto; }
+}
+
+@media print {
+  /* On paper the split is undone: no full-bleed colour, and the note and the
+     identity close back up into the single quiet block the PDFs had before. */
+  .site-footer {
+    background: none;
+    border-top: 1px solid var(--rule, rgba(0, 0, 0, 0.14));
+    color: var(--ink-mute, var(--ink-faint, var(--faint, #6b7280)));
+  }
+  /* The note immediately above already drew that rule — a second one here
+     would stack two hairlines a few points apart. */
+  .page-note + .site-footer { border-top: none; }
+  .site-footer-inner { max-width: 512px; padding: 0; }
+  .page-note { margin-bottom: 0.6rem; }
+  .site-footer strong { color: var(--ink-soft, inherit); }
+  .site-footer .site-footer-inner a { color: inherit; }
+}
+/* @footer-css:end */
+
+/* ---- Confirmation glyphs ---- */
+h3 .conf-mark {
+    color: var(--confirm);
+    font-size: 11pt;
+    margin-right: 4px;
+}
+
+/* Draft watermark — loaded by the engine when a report's front matter
+ * contains `draft: true`. Adds a large diagonal "DRAFT" stamp behind the
+ * content (screen + print), plus a small persistent badge at the top right
+ * of every page. Selectors are gated on `body[data-draft="true"]` so this
+ * file is also safe to load unconditionally if a future engine variant
+ * decides to inline it.
+ *
+ * Customisation: a theme can override --draft-color, --draft-bg, and
+ * --draft-text by setting them in the theme's :root block.
+ */
+
+:root {
+  --draft-color: rgba(176, 30, 30, 0.10);
+  --draft-bg:    #b01e1e;
+  --draft-text:  #ffffff;
+}
+
+/* Diagonal stamp behind on-screen content. */
+body[data-draft="true"]::before {
+  content: "DRAFT";
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(-30deg);
+  font-family: var(--font-sans);
+  font-weight: 900;
+  font-size: 22vw;
+  letter-spacing: 0.05em;
+  color: var(--draft-color);
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+  white-space: nowrap;
+  line-height: 1;
+}
+
+/* Lift the navigation chrome (banner + footer) above the watermark — but NOT
+ * the main content container. Letting .container stay unpositioned puts the
+ * watermark above plain prose (so it reads as a watermark over the text) while
+ * still being covered by panels, blockquotes, and table headers that carry
+ * their own stacking context via backgrounds or shadows. Don't add .container
+ * to this rule — it produces the "watermark sits behind everything" bug. */
+body[data-draft="true"] .page-banner,
+body[data-draft="true"] .page-note,
+body[data-draft="true"] .site-footer {
+  position: relative;
+  z-index: 1;
+}
+
+/* Small persistent badge at the top-right corner so the draft flag is
+ * impossible to miss even on dense pages. */
+body[data-draft="true"]::after {
+  content: "DRAFT";
+  position: fixed;
+  top: 8px;
+  right: 12px;
+  background: var(--draft-bg);
+  color: var(--draft-text);
+  padding: 4px 10px;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  border-radius: 3px;
+  z-index: 9999;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.18);
+  pointer-events: none;
+}
+
+/* Print / PDF rules. WeasyPrint repeats fixed elements on every page, and
+ * honours @page backgrounds, so we get the diagonal band and the corner
+ * badge on every PDF page. */
+@media print {
+  @page {
+    background-image: linear-gradient(
+      -30deg,
+      transparent 38%,
+      var(--draft-color) 38%,
+      var(--draft-color) 62%,
+      transparent 62%
+    );
+  }
+
+  body[data-draft="true"]::before {
+    /* The @page gradient above gives the diagonal band on paper;
+       suppress the duplicate centred stamp so the page isn't muddy. */
+    display: none;
+  }
+
+  body[data-draft="true"]::after {
+    position: fixed;
+    top: 6mm;
+    right: 8mm;
+    font-size: 10pt;
+    padding: 2px 7px;
+  }
+}
+</style>
+</head>
+<body data-draft="true">
+<div class="page-banner">
+  <nav class="page-banner-inner crumbs">
+    <a href="/">Home</a><span class="sep">›</span><a href="/reports/">Reports</a><span class="sep">›</span><a href="/reports/aes/">Andover Elementary</a><span class="sep">›</span><span class="current">Teacher Pay in Context</span>
+  </nav>
+</div>
+<div class="container">
+<h1 class="report-title">Teacher Pay in Context</h1>
+<p class="report-subtitle">Andover, CT · teacher salary schedules across 148 Connecticut districts · 2026–27</p>
+<p class="report-attribution">A personal report by Scott Sauyet · <a href="mailto:scott@sauyet.com">scott@sauyet.com</a> · Not an official town document</p>
+<hr class="report-header-rule">
+<p class="methodology-header">This report compares Andover&#8217;s teacher salary schedule for 2026–27 with
+the schedules in the teachers&#8217; contracts of 148 Connecticut school
+districts, and in particular with the 37 elementary-only districts that
+make up Andover&#8217;s natural peer group. Every figure comes from a printed
+salary schedule in a signed contract. The comparison uses base salary
+only: no longevity payments, stipends, or benefits. Five measures are
+reported: starting salary, pay after ten years, top salary, years needed
+to reach the top, and earnings over a modeled 30-year career. An
+<a href="explore/">interactive version of the charts</a> lets readers change the
+comparison group and the career assumptions.</p>
+<p class="section-label">Introduction</p>
+<h2 id="overview">Overview<a class="header-anchor" href="#overview" aria-label="Link to this section">¶</a></h2>
+<p><strong>Andover&#8217;s salary schedule is unusual in shape rather than in level.</strong>
+It starts teachers at about the middle of the pack, moves them up
+faster than any other schedule in the state, and then stops at one of
+the lowest ceilings.</p>
+<p>Among the 37 elementary-only peers with a 2026–27 schedule:</p>
+<ul>
+<li><strong>Starting salary:</strong> $53,777 for a new teacher with a bachelor&#8217;s
+degree, <strong>17th of 37</strong>, almost exactly the peer median of $53,521.</li>
+<li><strong>After ten years:</strong> $96,765 on the master&#8217;s column, <strong>9th of 37</strong>,
+about $7,100 above the peer median.</li>
+<li><strong>Top salary:</strong> $100,460 on the sixth-year column, <strong>30th of 37</strong>,
+about $4,400 below the peer median of $104,830.</li>
+<li><strong>Years to the top:</strong> 9, <strong>tied for fastest</strong> with Canaan. The peer
+median is 12.</li>
+<li><strong>30-year earnings:</strong> $2.70 million on a typical career path,
+<strong>24th of 37</strong>, about $64,000 below the peer median.</li>
+</ul>
+<p>Statewide the pattern is the same, only sharper: 81st of 148 at the
+start, 38th at ten years, 129th at the top, and 114th over a career.
+Andover is one of eleven districts statewide that reach the top step in
+nine years, and none is faster.</p>
+<p>The fast climb is worth real money early in a career: a teacher who
+stays in Andover has earned more in total than the peer median through
+year 17. But from year 12 on, Andover&#8217;s annual salary sits below the
+median, a little over $4,000 a year once the peers reach their own
+tops, and over a full career that outweighs the early lead.</p>
+<p class="section-label">Methodology</p>
+<h2 id="how-this-was-measured">How this was measured<a class="header-anchor" href="#how-this-was-measured" aria-label="Link to this section">¶</a></h2>
+<h3 id="the-contracts">The contracts<a class="header-anchor" href="#the-contracts" aria-label="Link to this section">¶</a></h3>
+<p>Every Connecticut local and regional school district negotiates a
+contract with its teachers&#8217; union, and nearly every contract prints a
+salary schedule: a grid of steps (years of service) by columns
+(education levels). For this report, the 2026–27 schedule was
+transcribed from the contract of each district that had one in force,
+148 of the state&#8217;s 165 local and regional districts. The remaining 17
+had no current contract that could be found, only an expired one, or
+only a successor that begins in 2027.</p>
+<p>Each cell was read from the page image of the contract and checked
+against the PDF&#8217;s text layer or a separate OCR reading where one
+existed. Automated checks confirmed that pay rises down every column
+and across every row; the handful of exceptions are printed that way in
+the contracts themselves. A sample of cells was then checked by hand
+against the source pages.</p>
+<h3 id="the-peer-group">The peer group<a class="header-anchor" href="#the-peer-group" aria-label="Link to this section">¶</a></h3>
+<p>The peers are the 45 Connecticut districts that operate only elementary
+grades, the same group used in this site&#8217;s
+<a href="../superintendent-pay/">superintendent pay</a> and
+<a href="../peer-spending/">peer spending</a> reports, with Norwich excluded as
+structurally unlike the rest. Of those, 37 (including Andover) have a
+2026–27 schedule. Chaplin, Franklin, Union, and Willington have no
+current contract in hand; Hartland, Pomfret, and Scotland have only an
+expired one; Norfolk has only its 2027–30 successor.</p>
+<h3 id="the-five-measures">The five measures<a class="header-anchor" href="#the-five-measures" aria-label="Link to this section">¶</a></h3>
+<ul>
+<li><strong>Starting salary:</strong> the lowest step the district actually pays, on
+the bachelor&#8217;s column.</li>
+<li><strong>Ten years in:</strong> the master&#8217;s column after ten years of service.</li>
+<li><strong>Top salary:</strong> the highest step of the sixth-year column (a master&#8217;s
+plus 30 credits, or the nearest equivalent). This column is used
+rather than each district&#8217;s highest column because some districts add
+a doctorate column and others do not; the sixth-year column is common
+to nearly all of them.</li>
+<li><strong>Years to the top:</strong> how many years a teacher hired at the bottom
+takes to reach the top step of the sixth-year column.</li>
+<li><strong>30-year earnings:</strong> the sum of salary over 30 years on a typical
+career path, described below.</li>
+</ul>
+<h3 id="experience-one-step-a-year">Experience: one step a year<a class="header-anchor" href="#experience-one-step-a-year" aria-label="Link to this section">¶</a></h3>
+<p>All measures assume a teacher hired with no prior experience, placed on
+the lowest step the district pays, who moves up one step each year
+until the top. This is what most contracts provide, and it compares the
+schedules themselves on equal terms. Some contracts print a separate
+placement grid for new hires with outside experience; those grids are
+not used here. Half-steps and lettered steps (for example 12A) are
+skipped.</p>
+<h3 id="the-career-path">The career path<a class="header-anchor" href="#the-career-path" aria-label="Link to this section">¶</a></h3>
+<p>The 30-year figure follows a teacher who starts on the bachelor&#8217;s
+column, moves to the master&#8217;s column in year 5, and moves to the
+sixth-year column in year 12, keeping the same step at each change.
+Connecticut requires a master&#8217;s degree for the professional
+certificate, so most teachers earn one within their first several
+years. Every year is paid at the 2026–27 schedule, with no future
+raises, so the figure compares schedules rather than predicting
+anyone&#8217;s actual pay.</p>
+<p>The timing assumptions matter less than one might expect. Moving the
+master&#8217;s to year 3 or year 7, or the sixth-year to year 10 or year 15,
+leaves Andover between 23rd and 24th of 37 peers. Dropping the
+sixth-year entirely improves Andover&#8217;s rank to about 20th, because
+Andover&#8217;s advantage is concentrated in its master&#8217;s column. The
+<a href="explore/">interactive charts</a> allow any combination.</p>
+<p class="section-label before-part">Career curve</p>
+<h2 id="part-1-the-career-curve">Part 1: The career curve<a class="header-anchor" href="#part-1-the-career-curve" aria-label="Link to this section">¶</a></h2>
+<p><img src="curve.svg" alt="Salary by year of a modeled career, Andover against the peer median"></p>
+<p><em>Salary by year for a teacher who earns a master&#8217;s in year 5 and a
+sixth-year in year 12, at 2026–27 rates. The shaded band is the middle
+half of the 37 peers.</em></p>
+<p>The curve tells the whole story in one picture. Through year 8 Andover
+tracks the peer median closely. In year 9 it reaches the top of its
+master&#8217;s column, $96,765, two to four years before most peers reach
+theirs. For the next three years Andover pays well above the median.
+At year 12 the model teacher moves to the sixth-year column, and here
+Andover&#8217;s schedule gains only $3,695, to $100,460, while the peer
+median rises to $102,740 and keeps climbing to $104,830 by year 14.
+From then on Andover sits below the median and below most of the
+middle half of the peers.</p>
+<p>Cumulatively, a teacher on this path is ahead of the peer median by
+about $26,000 at year 11, still ahead at year 17, and behind from year
+18 on. After 30 years the gap is about $49,000 against the median
+year-by-year path and $64,000 against the median district&#8217;s total.</p>
+<p class="section-label before-part">Five measures</p>
+<h2 id="part-2-five-measures">Part 2: Five measures<a class="header-anchor" href="#part-2-five-measures" aria-label="Link to this section">¶</a></h2>
+<p><img src="strips.svg" alt="Five measures, one dot per peer district, with Andover highlighted"></p>
+<p class="intro-table"><em>Each row is its own scale. Further right is better, except years to
+the top, where left is faster. Andover is the large blue dot; each
+orange dot is one of the other 36 peers.</em></p>
+<table>
+<thead>
+<tr>
+<th>Measure</th>
+<th align="right" class="num">Andover</th>
+<th align="right" class="num">Rank, 37 peers</th>
+<th align="right" class="num">Peer median</th>
+<th align="right" class="num">Rank, 148 districts</th>
+<th align="right" class="num">State median</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Starting (BA)</td>
+<td align="right" class="num">$53,777</td>
+<td align="right" class="num">17</td>
+<td align="right" class="num">$53,521</td>
+<td align="right" class="num">81</td>
+<td align="right" class="num">$54,012</td>
+</tr>
+<tr>
+<td>MA, 10 years</td>
+<td align="right" class="num">$96,765</td>
+<td align="right" class="num">9</td>
+<td align="right" class="num">$89,664</td>
+<td align="right" class="num">38</td>
+<td align="right" class="num">$92,359</td>
+</tr>
+<tr>
+<td>Top (6th year)</td>
+<td align="right" class="num">$100,460</td>
+<td align="right" class="num">30</td>
+<td align="right" class="num">$104,830</td>
+<td align="right" class="num">129</td>
+<td align="right" class="num">$107,617</td>
+</tr>
+<tr>
+<td>Years to top</td>
+<td align="right" class="num">9</td>
+<td align="right" class="num">1</td>
+<td align="right" class="num">12</td>
+<td align="right" class="num">1</td>
+<td align="right" class="num">12</td>
+</tr>
+<tr>
+<td>30-year total</td>
+<td align="right" class="num">$2.70M</td>
+<td align="right" class="num">24</td>
+<td align="right" class="num">$2.77M</td>
+<td align="right" class="num">114</td>
+<td align="right" class="num">$2.81M</td>
+</tr>
+</tbody></table>
+<p>Ranks count from the best: highest pay, or fewest years to the top.
+Andover&#8217;s first place in years to the top is shared with Canaan among
+peers and with ten districts statewide.</p>
+<p class="section-label before-part">Speed and ceiling</p>
+<h2 id="part-3-speed-versus-ceiling">Part 3: Speed versus ceiling<a class="header-anchor" href="#part-3-speed-versus-ceiling" aria-label="Link to this section">¶</a></h2>
+<p><img src="scatter.svg" alt="Years to reach the top step against top salary, peer districts"></p>
+<p><em>Each dot is a peer district: years to reach the top of the sixth-year
+column across, top salary up. The gray lines mark the peer medians.</em></p>
+<p>Most schedules sit near the middle: 10 to 14 years to the top, and a
+top salary within about $5,000 of the median. Andover is in the corner
+of the chart that pairs a fast climb with a low ceiling. The peers that
+pay the most at the top, Redding and Marlborough above all, take 12 to
+13 years to get there, while the fastest schedules, Andover&#8217;s and
+Canaan&#8217;s, cap out lower. The trade-off is not absolute: Hebron,
+Columbia, and the three Region 4 towns (Chester, Deep River, Essex)
+reach the top in ten years and still pay more there than Andover.</p>
+<p class="section-label">At a glance</p>
+<h2 id="summary-table">Summary table<a class="header-anchor" href="#summary-table" aria-label="Link to this section">¶</a></h2>
+<h3 id="ranked-1-to-18">Ranked 1 to 18<a class="header-anchor" href="#ranked-1-to-18" aria-label="Link to this section">¶</a></h3>
+<table>
+<thead>
+<tr>
+<th>District</th>
+<th align="right" class="num">Start (BA)</th>
+<th align="right" class="num">MA, 10 yrs</th>
+<th align="right" class="num">Top (6th yr)</th>
+<th align="right" class="num">Years to top</th>
+<th align="right" class="num">30-yr earnings</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Redding</td>
+<td align="right" class="num">$56,095</td>
+<td align="right" class="num">$92,476</td>
+<td align="right" class="num">$130,580</td>
+<td align="right" class="num">13</td>
+<td align="right" class="num">$3.24M</td>
+</tr>
+<tr>
+<td>Marlborough</td>
+<td align="right" class="num">$61,273</td>
+<td align="right" class="num">$99,101</td>
+<td align="right" class="num">$117,820</td>
+<td align="right" class="num">12</td>
+<td align="right" class="num">$3.08M</td>
+</tr>
+<tr>
+<td>Mansfield</td>
+<td align="right" class="num">$60,973</td>
+<td align="right" class="num">$86,906</td>
+<td align="right" class="num">$113,114</td>
+<td align="right" class="num">13</td>
+<td align="right" class="num">$2.93M</td>
+</tr>
+<tr>
+<td>Easton</td>
+<td align="right" class="num">$56,168</td>
+<td align="right" class="num">$84,852</td>
+<td align="right" class="num">$116,996</td>
+<td align="right" class="num">15</td>
+<td align="right" class="num">$2.91M</td>
+</tr>
+<tr>
+<td>Sherman</td>
+<td align="right" class="num">$60,391</td>
+<td align="right" class="num">$89,116</td>
+<td align="right" class="num">$112,828</td>
+<td align="right" class="num">14</td>
+<td align="right" class="num">$2.91M</td>
+</tr>
+<tr>
+<td>Woodbridge</td>
+<td align="right" class="num">$57,163</td>
+<td align="right" class="num">$95,126</td>
+<td align="right" class="num">$108,766</td>
+<td align="right" class="num">11</td>
+<td align="right" class="num">$2.89M</td>
+</tr>
+<tr>
+<td>Salisbury</td>
+<td align="right" class="num">$53,853</td>
+<td align="right" class="num">$97,877</td>
+<td align="right" class="num">$109,636</td>
+<td align="right" class="num">11</td>
+<td align="right" class="num">$2.88M</td>
+</tr>
+<tr>
+<td>Preston</td>
+<td align="right" class="num">$59,884</td>
+<td align="right" class="num">$89,990</td>
+<td align="right" class="num">$109,636</td>
+<td align="right" class="num">13</td>
+<td align="right" class="num">$2.88M</td>
+</tr>
+<tr>
+<td>Kent</td>
+<td align="right" class="num">$51,175</td>
+<td align="right" class="num">$94,105</td>
+<td align="right" class="num">$109,684</td>
+<td align="right" class="num">11</td>
+<td align="right" class="num">$2.84M</td>
+</tr>
+<tr>
+<td>Sharon</td>
+<td align="right" class="num">$56,006</td>
+<td align="right" class="num">$87,231</td>
+<td align="right" class="num">$108,263</td>
+<td align="right" class="num">14</td>
+<td align="right" class="num">$2.81M</td>
+</tr>
+<tr>
+<td>Cornwall</td>
+<td align="right" class="num">$51,826</td>
+<td align="right" class="num">$94,803</td>
+<td align="right" class="num">$107,356</td>
+<td align="right" class="num">11</td>
+<td align="right" class="num">$2.81M</td>
+</tr>
+<tr>
+<td>Hebron</td>
+<td align="right" class="num">$56,428</td>
+<td align="right" class="num">$99,431</td>
+<td align="right" class="num">$105,604</td>
+<td align="right" class="num">10</td>
+<td align="right" class="num">$2.80M</td>
+</tr>
+<tr>
+<td>Columbia</td>
+<td align="right" class="num">$52,928</td>
+<td align="right" class="num">$102,093</td>
+<td align="right" class="num">$105,238</td>
+<td align="right" class="num">10</td>
+<td align="right" class="num">$2.80M</td>
+</tr>
+<tr>
+<td>Chester</td>
+<td align="right" class="num">$54,540</td>
+<td align="right" class="num">$99,837</td>
+<td align="right" class="num">$104,830</td>
+<td align="right" class="num">10</td>
+<td align="right" class="num">$2.80M</td>
+</tr>
+<tr>
+<td>Deep River</td>
+<td align="right" class="num">$54,540</td>
+<td align="right" class="num">$99,837</td>
+<td align="right" class="num">$104,830</td>
+<td align="right" class="num">10</td>
+<td align="right" class="num">$2.80M</td>
+</tr>
+<tr>
+<td>Essex</td>
+<td align="right" class="num">$54,540</td>
+<td align="right" class="num">$99,837</td>
+<td align="right" class="num">$104,830</td>
+<td align="right" class="num">10</td>
+<td align="right" class="num">$2.80M</td>
+</tr>
+<tr>
+<td>Canaan</td>
+<td align="right" class="num">$53,526</td>
+<td align="right" class="num">$97,427</td>
+<td align="right" class="num">$103,597</td>
+<td align="right" class="num">9</td>
+<td align="right" class="num">$2.78M</td>
+</tr>
+<tr>
+<td>Salem</td>
+<td align="right" class="num">$54,710</td>
+<td align="right" class="num">$95,164</td>
+<td align="right" class="num">$103,732</td>
+<td align="right" class="num">11</td>
+<td align="right" class="num">$2.77M</td>
+</tr>
+</tbody></table>
+<h3 id="ranked-19-to-37">Ranked 19 to 37<a class="header-anchor" href="#ranked-19-to-37" aria-label="Link to this section">¶</a></h3>
+<table>
+<thead>
+<tr>
+<th>District</th>
+<th align="right" class="num">Start (BA)</th>
+<th align="right" class="num">MA, 10 yrs</th>
+<th align="right" class="num">Top (6th yr)</th>
+<th align="right" class="num">Years to top</th>
+<th align="right" class="num">30-yr earnings</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Lisbon</td>
+<td align="right" class="num">$60,316</td>
+<td align="right" class="num">$89,664</td>
+<td align="right" class="num">$103,067</td>
+<td align="right" class="num">12</td>
+<td align="right" class="num">$2.77M</td>
+</tr>
+<tr>
+<td>Barkhamsted</td>
+<td align="right" class="num">$45,348</td>
+<td align="right" class="num">$84,080</td>
+<td align="right" class="num">$109,121</td>
+<td align="right" class="num">13</td>
+<td align="right" class="num">$2.74M</td>
+</tr>
+<tr>
+<td>Colebrook</td>
+<td align="right" class="num">$47,020</td>
+<td align="right" class="num">$83,342</td>
+<td align="right" class="num">$108,134</td>
+<td align="right" class="num">14</td>
+<td align="right" class="num">$2.73M</td>
+</tr>
+<tr>
+<td>New Hartford</td>
+<td align="right" class="num">$47,272</td>
+<td align="right" class="num">$87,750</td>
+<td align="right" class="num">$106,270</td>
+<td align="right" class="num">12</td>
+<td align="right" class="num">$2.72M</td>
+</tr>
+<tr>
+<td>North Canaan</td>
+<td align="right" class="num">$48,255</td>
+<td align="right" class="num">$92,242</td>
+<td align="right" class="num">$103,205</td>
+<td align="right" class="num">11</td>
+<td align="right" class="num">$2.70M</td>
+</tr>
+<tr>
+<td><strong>Andover</strong></td>
+<td align="right" class="num">$53,777</td>
+<td align="right" class="num">$96,765</td>
+<td align="right" class="num">$100,460</td>
+<td align="right" class="num">9</td>
+<td align="right" class="num">$2.70M</td>
+</tr>
+<tr>
+<td>Eastford</td>
+<td align="right" class="num">$53,414</td>
+<td align="right" class="num">$80,909</td>
+<td align="right" class="num">$102,740</td>
+<td align="right" class="num">12</td>
+<td align="right" class="num">$2.67M</td>
+</tr>
+<tr>
+<td>Orange</td>
+<td align="right" class="num">$51,916</td>
+<td align="right" class="num">$77,635</td>
+<td align="right" class="num">$105,623</td>
+<td align="right" class="num">14</td>
+<td align="right" class="num">$2.65M</td>
+</tr>
+<tr>
+<td>Hampton</td>
+<td align="right" class="num">$50,319</td>
+<td align="right" class="num">$81,957</td>
+<td align="right" class="num">$101,182</td>
+<td align="right" class="num">11</td>
+<td align="right" class="num">$2.64M</td>
+</tr>
+<tr>
+<td>Brooklyn</td>
+<td align="right" class="num">$52,144</td>
+<td align="right" class="num">$96,265</td>
+<td align="right" class="num">$98,211</td>
+<td align="right" class="num">10</td>
+<td align="right" class="num">$2.63M</td>
+</tr>
+<tr>
+<td>Canterbury</td>
+<td align="right" class="num">$49,820</td>
+<td align="right" class="num">$79,107</td>
+<td align="right" class="num">$102,751</td>
+<td align="right" class="num">14</td>
+<td align="right" class="num">$2.62M</td>
+</tr>
+<tr>
+<td>Bethany</td>
+<td align="right" class="num">$57,934</td>
+<td align="right" class="num">$78,401</td>
+<td align="right" class="num">$100,650</td>
+<td align="right" class="num">15</td>
+<td align="right" class="num">$2.61M</td>
+</tr>
+<tr>
+<td>Sterling</td>
+<td align="right" class="num">$48,356</td>
+<td align="right" class="num">$85,023</td>
+<td align="right" class="num">$99,891</td>
+<td align="right" class="num">12</td>
+<td align="right" class="num">$2.60M</td>
+</tr>
+<tr>
+<td>Bozrah</td>
+<td align="right" class="num">$49,878</td>
+<td align="right" class="num">$86,664</td>
+<td align="right" class="num">$98,485</td>
+<td align="right" class="num">12</td>
+<td align="right" class="num">$2.60M</td>
+</tr>
+<tr>
+<td>Sprague</td>
+<td align="right" class="num">$51,783</td>
+<td align="right" class="num">$84,927</td>
+<td align="right" class="num">$98,588</td>
+<td align="right" class="num">12</td>
+<td align="right" class="num">$2.59M</td>
+</tr>
+<tr>
+<td>Winchester</td>
+<td align="right" class="num">$44,456</td>
+<td align="right" class="num">$82,974</td>
+<td align="right" class="num">$100,709</td>
+<td align="right" class="num">11</td>
+<td align="right" class="num">$2.58M</td>
+</tr>
+<tr>
+<td>Woodstock</td>
+<td align="right" class="num">$48,347</td>
+<td align="right" class="num">$93,603</td>
+<td align="right" class="num">$98,661</td>
+<td align="right" class="num">10</td>
+<td align="right" class="num">$2.57M</td>
+</tr>
+<tr>
+<td>Voluntown</td>
+<td align="right" class="num">$53,521</td>
+<td align="right" class="num">$82,163</td>
+<td align="right" class="num">$96,276</td>
+<td align="right" class="num">14</td>
+<td align="right" class="num">$2.54M</td>
+</tr>
+<tr>
+<td>Ashford</td>
+<td align="right" class="num">$48,678</td>
+<td align="right" class="num">$79,708</td>
+<td align="right" class="num">$92,351</td>
+<td align="right" class="num">12</td>
+<td align="right" class="num">$2.43M</td>
+</tr>
+</tbody></table>
+<p>The 37 peers above are ordered by 30-year earnings on the career path.
+All 148 districts, with ranks within either group, are in the
+<a href="explore/">interactive table</a> and the <a href="teacher-pay-benchmarks.csv">measures CSV</a>.</p>
+<p class="section-label">Analysis</p>
+<h2 id="key-observations">Key observations<a class="header-anchor" href="#key-observations" aria-label="Link to this section">¶</a></h2>
+<ul>
+<li><strong>Andover&#8217;s schedule front-loads pay.</strong> Its ten-step schedule is tied
+with Canaan&#8217;s for the shortest among the peers. That favors teachers in their first decade:
+at ten years Andover pays more than three quarters of its peers.</li>
+<li><strong>The ceiling is low.</strong> At the top of the sixth-year column Andover
+ranks 30th of 37 among peers and 129th of 148 statewide. For a
+veteran teacher, that ceiling is the number that matters most, and it
+applies for every year after the first decade.</li>
+<li><strong>Over a career, the ceiling wins.</strong> On any reasonable career path
+Andover&#8217;s 30-year total lands in the bottom third of its peers, 20th
+to 24th of 37, depending mainly on whether the teacher ever moves to
+the sixth-year column.</li>
+<li><strong>The extra degree is worth little in Andover.</strong> Moving from the top
+of Andover&#8217;s master&#8217;s column to the top of its sixth-year column adds
+$3,695 a year. The same move is worth more at 30 of the other 36
+peers, so a
+teacher who invests in a sixth-year gains less from it in Andover
+than elsewhere.</li>
+<li><strong>Neighbors differ sharply.</strong> Marlborough pays more than Andover on
+every dollar measure and ranks first or second among peers on
+starting pay, top pay, and career earnings. Hebron and Columbia climb
+almost as fast as Andover (ten years) and top out about $5,000
+higher.</li>
+</ul>
+<p class="section-label">Caveats</p>
+<h2 id="what-this-report-does-not-show">What this report does not show<a class="header-anchor" href="#what-this-report-does-not-show" aria-label="Link to this section">¶</a></h2>
+<ul>
+<li><strong>Benefits.</strong> Health insurance premium shares, high-deductible plan
+funding, life insurance, and retirement extras differ widely between
+contracts and can be worth thousands of dollars a year. None are
+included.</li>
+<li><strong>Longevity pay and stipends.</strong> Many contracts pay longevity to
+long-serving teachers, though usually only to those hired before a
+cutoff date (Andover&#8217;s applies only to teachers hired before July 1,
+2021). Coaching, club, and leadership stipends are also excluded.</li>
+<li><strong>What actual teachers earn.</strong> These are schedules, not payrolls. A
+district&#8217;s real salary cost depends on where its teachers sit on the
+schedule, which this report does not measure. Districts that froze
+steps in past years may have veteran teachers below the step this
+model assigns them.</li>
+<li><strong>Future raises.</strong> Every year of the career path is paid at 2026–27
+rates. Many peer contracts, including Hebron&#8217;s, end in 2027 and will
+be renegotiated; Andover&#8217;s runs through 2029. The comparison will
+shift as new contracts are signed.</li>
+<li><strong>Experience credit for new hires.</strong> A district may place an
+experienced new hire well up its schedule, or not. Placement rules
+vary and are not modeled.</li>
+<li><strong>Cost of living.</strong> Fairfield County peers such as Easton and Redding
+have higher local costs than the eastern Connecticut towns that make
+up most of the group. All figures are nominal.</li>
+<li><strong>The missing districts.</strong> Eight peers and seventeen districts
+statewide have no 2026–27 schedule in hand. Their schedules could
+fall anywhere in the distribution.</li>
+<li><strong>A judgment about the right pay.</strong> This report describes where
+Andover&#8217;s schedule sits. Whether a front-loaded schedule with a low
+ceiling suits Andover&#8217;s needs, for recruiting or for retention, is a
+question for residents and the Board of Education.</li>
+</ul>
+<p class="section-label">Documentation</p>
+<h2 id="sources">Sources<a class="header-anchor" href="#sources" aria-label="Link to this section">¶</a></h2>
+<h3 id="contracts">Contracts<a class="header-anchor" href="#contracts" aria-label="Link to this section">¶</a></h3>
+<p>The salary schedules come from the teachers&#8217; collective bargaining
+agreements of each district, as posted on district and town websites in
+December 2026. Where a district site did not post its contract, the
+copy filed with the town clerk under CGS § 10-153d was used when the
+town posted it. Andover&#8217;s schedule is Appendix B of the
+<a href="https://www.andoverelementaryct.org/images/forms/AEA%20Contract%202025-2029%20C.pdf">agreement between the Andover Board of Education and the Andover
+Education Association, July 1, 2025 to June 30, 2029</a>.</p>
+<p>The <a href="teacher-pay-schedules.csv">salary schedules CSV</a> names the contract
+file and PDF page for every one of the 8,323 cells.
+The contracts themselves are in a single
+<a href="teacher-contracts-2026-27.zip">zip archive</a> (about 980 MB), one PDF per
+district with a manifest; the three Region 4 towns (Chester, Deep River,
+Essex) share one agreement, which appears under each name.</p>
+<h3 id="data-files">Data files<a class="header-anchor" href="#data-files" aria-label="Link to this section">¶</a></h3>
+<ul>
+<li><strong><a href="teacher-pay-benchmarks.csv">Measures</a>:</strong> the five measures for all
+148 districts, the salary columns used for each, and the peer flag.</li>
+<li><strong><a href="teacher-pay-schedules.csv">Salary schedules</a>:</strong> every 2026–27
+cell, with step, column, years of service, and source page.</li>
+<li><strong><a href="teacher-pay-career-path.csv">Career paths</a>:</strong> the modeled salary
+for each of the 30 years, by district.</li>
+</ul>
+<h3 id="column-choices">Column choices<a class="header-anchor" href="#column-choices" aria-label="Link to this section">¶</a></h3>
+<p>Contracts name their columns differently: &#8220;MA&#8221;, &#8220;Master&#8217;s&#8221;, &#8220;5th Year&#8221;,
+&#8220;Fifth&#8221;, &#8220;BA+30/MA&#8221;, or a level number. The bachelor&#8217;s, master&#8217;s, and
+sixth-year column chosen for each district is recorded in the measures
+file. Where a district has no sixth-year column, its highest column
+below a doctorate was used (MA+30 in Preston, New Hartford, and Sherman,
+for example). Where a contract prints two 2026–27 schedules, the one
+for current hires was used.</p>
+
+<p class="section-label">Download</p>
+<h2 id="other-formats">Other Formats<a class="header-anchor" href="#other-formats" aria-label="Link to this section">¶</a></h2>
+<p>This report is available in 6 formats, all located alongside this page:</p>
+
+<div class="format-cards ">
+  <div class="format-card">
+    <div class="format-card-icon">🌐</div>
+    <div class="format-card-title"><a href="./">HTML</a></div>
+    <div class="format-card-desc">Formatted version with tables and charts; best for on-screen reading and sharing.</div>
+  </div>
+  <div class="format-card">
+    <div class="format-card-icon">📊</div>
+    <div class="format-card-title"><a href="explore/">Explore the data</a></div>
+    <div class="format-card-desc">Interactive charts: switch between peers and the whole state, compare any district with Andover, and change when the model teacher earns each degree.</div>
+  </div>
+  <div class="format-card">
+    <div class="format-card-icon">📄</div>
+    <div class="format-card-title"><a href="report.md">Markdown</a></div>
+    <div class="format-card-desc">Plain-text version; readable in any editor, ideal for copying into other documents.</div>
+  </div>
+  <div class="format-card">
+    <div class="format-card-icon">📑</div>
+    <div class="format-card-title"><a href="report.pdf">PDF</a></div>
+    <div class="format-card-desc">Print-ready version with all tables and charts.</div>
+  </div>
+  <div class="format-card">
+    <div class="format-card-icon">📋</div>
+    <div class="format-card-title"><a href="teacher-pay-benchmarks.csv">Data (CSV)</a></div>
+    <div class="format-card-desc">The five measures for all 148 districts. Every transcribed salary cell and each modeled career path are linked under Sources.</div>
+  </div>
+  <div class="format-card">
+    <div class="format-card-icon">🗂</div>
+    <div class="format-card-title"><a href="teacher-contracts-2026-27.zip">Contracts (ZIP)</a></div>
+    <div class="format-card-desc">The contract PDF behind each district's 2026–27 schedule, with a manifest (about 980 MB).</div>
+  </div>
+</div>
+
+</div>
+<p class="page-note">Compiled December 14, 2026 · Data from the 2026–27 salary schedules in the teachers' collective bargaining agreements of 148 Connecticut school districts, collected from public district and town websites.</p>
+<footer class="site-footer">
+<div class="site-footer-inner"><strong>Personal work of Scott Sauyet</strong> <a href="mailto:scott@sauyet.com">scott@sauyet.com</a> · Independent civic reference, not official communication of the Town of Andover, Region 8 (RHAM), or any party or town committee, and not legal advice · Corrections welcome</div>
+</footer>
+<script>
+;(() => {
+  document.addEventListener('click', (e) => {
+    const anchor = e.target.closest('.header-anchor')
+    const id = anchor && anchor.parentElement.id
+    if (!id || !navigator.clipboard?.writeText) return
+    const url = window.location.origin + window.location.pathname + '#' + id
+    navigator.clipboard.writeText(url)
+      .then(() => {
+        anchor.classList.add('copied')
+        setTimeout(() => anchor.classList.remove('copied'), 1400)
+      })
+      .catch(() => {})
+  })
+})()
+</script>
+<script>
+;(() => {
+  const imgs = [...document.querySelectorAll('.container img')]
+  if (!imgs.length) return
+
+  let overlay = null
+
+  const onKey = (e) => e.key === 'Escape' && close()
+
+  const close = () => {
+    if (!overlay) return
+    const gone = overlay
+    overlay = null
+    gone.classList.remove('open')
+    document.removeEventListener('keydown', onKey)
+    setTimeout(() => gone.parentNode && gone.parentNode.removeChild(gone), 200)
+  }
+
+  const open = (src, alt) => {
+    overlay = document.createElement('div')
+    overlay.className = 'lightbox-overlay'
+    const big = document.createElement('img')
+    big.src = src
+    big.alt = alt || ''
+    overlay.appendChild(big)
+    overlay.addEventListener('click', close)
+    document.body.appendChild(overlay)
+    void overlay.offsetWidth // force reflow so the fade-in transition runs
+    overlay.classList.add('open')
+    document.addEventListener('keydown', onKey)
+  }
+
+  imgs.forEach((img) =>
+    img.addEventListener('click', () => open(img.currentSrc || img.src, img.alt)))
+})()
+</script>
+</body>
+</html>
