@@ -287,10 +287,10 @@ General Government budget by $16,783 and the AES budget by $50,000.
 **Results:**
 - General Government + Capital ($4,345,704): **APPROVED** — 412 Yes, 367 No
 - Andover Elementary School ($5,013,651): **DEFEATED** — 343 Yes, 431 No
-- RHAM Regional Budget: **DEFEATED** (second failure; first defeat was at the May 5 referendum)
+- RHAM Regional Budget: **DEFEATED** region-wide (417 Yes, 360 No in Andover; second failure, first defeat was at the May 5 referendum)
 - RHAM Regional Capital Improvement Plan: **APPROVED** (424 Yes, 350 No in Andover; approved by Marlborough as well; carried despite Hebron's rejection)
 
-Advisory question responses indicated 556 voters thought the AES budget was too
+Advisory question responses indicated 456 voters thought the AES budget was too
 high, 120 thought it too low, and 172 considered it just right.
 
 A third referendum was required for the AES and RHAM portions. The General
@@ -746,8 +746,9 @@ at the second referendum on May 26, 2026.
 **FY 2026-27: Three Referendums.** The May 5, 2026 first referendum defeated
 the entire budget in a single question. The May 26, 2026 second referendum
 split the budget into separate questions: General Government was approved
-(412–367) but AES was defeated 431–343 and the RHAM levy also failed. Advisory
-question results at the second referendum showed 556 voters considered the AES
+(412–367) but AES was defeated 431–343 and the RHAM levy failed region-wide
+(Andover voters approved it, 417–360). Advisory
+question results at the second referendum showed 456 voters considered the AES
 budget too high, with only 120 saying it was too low. The Board of Finance then
 revised AES downward from $5,013,651 to $4,839,390 (+6.0% over FY 2025-26), and
 on June 16, 2026 the third referendum approved it, 420–317. RHAM's revised
